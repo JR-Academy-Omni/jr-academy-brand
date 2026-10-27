@@ -99,7 +99,7 @@
 	--jc-s-7: 28px; --jc-s-8: 32px; --jc-s-10: 40px; --jc-s-12: 48px; --jc-s-14: 56px;
 	--jc-section: 96px;            /* marketing band padding, desktop */
 	--jc-section-sm: 64px;         /* marketing band padding, under 768px */
-	--jc-container: 1240px;
+	--jc-container: 1440px;
 	--jc-gutter: 24px;             /* side gutter; 16px minimum under 400px */
 
 	/* ---- Controls ---- */
