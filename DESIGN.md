@@ -32,6 +32,8 @@ Owner 选定“很像 Airbotix，只改几处”、主按钮用 Airbotix 浅珊�
 
 对网站与 CareerOS 网页端，本条取代本文 §0.0A Register A 精致软风、2026-09-04 JR Soft Craft 的网页数值，以及 2026-10-19 默认主按钮在网页与产品上的规定（改为 Airbotix 浅珊瑚 `#FF7A66` 胶囊按钮配白字，默认 40px；白字对比度 2.6:1 为 owner 认可的例外）。邮件按钮暂按 2026-10-19 规定，待 owner 确认。Register B（deck、海报、zine、课件）、Logo 件套与红线、牛小匠规范不变。
 
+**匠人品牌珊瑚统一为 `#FF7A66`**（Airbotix 浅珊瑚，owner 2026-10-27），取代 `#FB6A4A`。本文其他地方出现的 `#FB6A4A`（包括主按钮焦点描边）一律按 `#FF7A66` 执行；需要珊瑚色文字时用深版 `#C63D29`。
+
 ## 2026-09-07 · 学习中心 Product 白底工作区（用户认可）
 
 用户在实际学习中心确认“现在好看很多”。这套风格归属 **Soft Craft / Product**，不是第四档，也不是全站强制换底色。可视化基准：`index.html#learning-workspace`；实现参考：`jr-academy-web-zh/src/components/Pages/StudyCenterPage/StudySpace/`。当前为本地实现，认可视觉不等于全流程验收或部署。
@@ -144,7 +146,7 @@ HTML、第二套 token 或第四个 register。调整先修改本文件与 `inde
 
 1. 看 URL / 页面类型。只要落在 `/`、`/bootcamp`、`/program-course/*`、`/events`、`/events/*`、`/membership`、`/learn`、`/roadmaps`、`/career-community`、`/study-center` 或其他对外营销/产品页面，默认 **Register A**。
 2. 找现有 Register A 范本：`jr-academy-brand/homepage-soft.html`、`jr-academy-web-zh/src/components/Pages/HomePage/HomeBrandLanding*`、已经迁移过的 Study Center soft polished 页面。
-3. 只复用 soft token：`#FFFCF6` 奶油底、`#FB6A4A` 珊瑚、`#FF7A4D → #FF4F8F → #9B6BFF` 标志渐变、1px `#F1E8D8` 暖灰边、20-28px 圆角、多层柔阴影。
+3. 只复用 soft token：`#FFFCF6` 奶油底、`#FF7A66` 珊瑚、`#FF7A4D → #FF4F8F → #9B6BFF` 标志渐变、1px `#F1E8D8` 暖灰边、20-28px 圆角、多层柔阴影。
 4. 如果代码里出现 `3px solid #000`、`6px 6px 0 #000`、`border-radius: 0`、Bricolage 大标题、大片黄/红纯色块，先问：这是 deck/海报/campaign 吗？如果不是，改回 Register A。
 5. 不要从 `docs/UI_DESIGN_SYSTEM.md` 的旧色彩段、`tokens.css` 的 neo token、或旧 Bootcamp/Study Center 页面复制官网新 UI。
 
@@ -157,7 +159,7 @@ HTML、第二套 token 或第四个 register。调整先修改本文件与 `inde
 
 #### A1 调色 —— 一个主色 + 一条标志渐变 + 小剂量干净点缀
 - 底：奶油白 `#FFFCF6` / 纯白卡；深色区块 `#10162f`
-- 主色：**干净珊瑚 `#FB6A4A`**（编号/强调）；主 CTA 渐变 `#FF7A4D → #F2542E`
+- 主色：**珊瑚 `#FF7A66`**（编号/强调）；主 CTA 渐变 `#FF7A4D → #F2542E`
 - **标志性 AI 渐变 `#FF7A4D → #FF4F8F → #9B6BFF`**（珊瑚→品红→紫）——用在 hero 光晕 / 主 CTA / 结尾大区 / 重点，是品牌记忆点
 - 小剂量干净点缀（**只在小图标/标签/bullet**，不铺整卡）：violet `#7B61E8` / blue `#3E8EE0` / green `#34B37E` / amber `#F5B43C` / pink `#F0568C`
 - 区块底色**很浅地交替**：peach `#FFF3EB` / lav `#F4F0FC` / sky `#EDF4FA` / mint / warm
@@ -361,7 +363,7 @@ Remotion 实现前先冻结 `DESIGN_SPEC.md`，并用 2–3 张 styleframe 同�
 | 画布 | 奶油白 `#FFFCF6` / `#FFF7F1`，允许极淡珊瑚或紫色氛围光，不使用冷灰蓝大底 |
 | 信息面 | 白色圆角卡，18–28px 圆角、1px 暖灰边 `#F1E8D8`、柔多层阴影 |
 | 主文字 | 墨色 `#17182F`；正文不得使用细字重 |
-| 重点 | 珊瑚 `#FB6A4A`；数据关系可少量使用 `#9B6BFF`，不得大面积渐变铺字 |
+| 重点 | 珊瑚 `#FF7A66`；数据关系可少量使用 `#9B6BFF`，不得大面积渐变铺字 |
 | 字体 | 中文优先思源黑体 / Noto Sans SC；英文标签可用 DM Sans；不让生成模型绘制文字或 Logo |
 
 本节只组合现有 Register A token，不新增颜色、圆角或阴影 token。
