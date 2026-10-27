@@ -59,7 +59,7 @@
 	/* ---- Actions ---- */
 	--jc-primary: #ff7a66;         /* primary button fill = Airbotix coral (owner 2026-10-27) */
 	--jc-primary-hover: #ff5c46;   /* Airbotix pressed coral */
-	--jc-on-primary: #1f1b2d;      /* ink on coral 7.2:1 (hover 5.6:1); white on this coral is only 2.6:1 */
+	--jc-on-primary: #ffffff;      /* white, owner choice 2026-10-27; 2.6:1 on coral (3.0:1 on hover) is an accepted exception to 4.5:1 */
 	--jc-focus: #2563d6;           /* focus ring: 3px solid, 3px offset */
 	--jc-danger: #c63d29;          /* error text and border (always with an icon or word) */
 

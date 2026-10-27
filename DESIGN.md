@@ -30,7 +30,7 @@ Owner 选定“很像 Airbotix，只改几处”、主按钮用 Airbotix 浅珊�
 - 展示页：`jr-craft.html`（本地打开）
 - 字体：`assets/fonts/jr-craft/`（Bricolage Grotesque、DM Sans，OFL）
 
-对网站与 CareerOS 网页端，本条取代本文 §0.0A Register A 精致软风、2026-09-04 JR Soft Craft 的网页数值，以及 2026-10-19 默认主按钮在网页与产品上的规定（改为 Airbotix 浅珊瑚 `#FF7A66` 胶囊按钮配深墨字，默认 40px）。邮件按钮暂按 2026-10-19 规定，待 owner 确认。Register B（deck、海报、zine、课件）、Logo 件套与红线、牛小匠规范不变。
+对网站与 CareerOS 网页端，本条取代本文 §0.0A Register A 精致软风、2026-09-04 JR Soft Craft 的网页数值，以及 2026-10-19 默认主按钮在网页与产品上的规定（改为 Airbotix 浅珊瑚 `#FF7A66` 胶囊按钮配白字，默认 40px；白字对比度 2.6:1 为 owner 认可的例外）。邮件按钮暂按 2026-10-19 规定，待 owner 确认。Register B（deck、海报、zine、课件）、Logo 件套与红线、牛小匠规范不变。
 
 ## 2026-09-07 · 学习中心 Product 白底工作区（用户认可）
 
