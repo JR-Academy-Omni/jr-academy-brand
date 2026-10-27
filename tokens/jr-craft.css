@@ -24,7 +24,7 @@
 	--jc-ink-soft: #3d3851;        /* long-form body, lead, 10.9:1 */
 	--jc-slate: #6b6478;           /* secondary text, 5.6:1 on canvas */
 	--jc-steel: #9c95ab;           /* metadata on canvas only at 18px+ or non-essential; 2.8:1 */
-	--jc-on-dark: #fffef7;         /* text on ink and on primary */
+	--jc-on-dark: #fffef7;         /* text on ink */
 
 	/* ---- Night: the adult / tech register (AI, CareerOS, flow sections) ---- */
 	--jc-night: #17142a;           /* dark band and AI panels */
@@ -57,9 +57,9 @@
 	--jc-wash-bubblegum: #ffeaf3;
 
 	/* ---- Actions ---- */
-	--jc-primary: #c63d29;         /* primary button fill; white text 5.0:1 */
-	--jc-primary-hover: #ad3222;
-	--jc-on-primary: #ffffff;
+	--jc-primary: #ff7a66;         /* primary button fill = Airbotix coral (owner 2026-10-27) */
+	--jc-primary-hover: #ff5c46;   /* Airbotix pressed coral */
+	--jc-on-primary: #1f1b2d;      /* ink on coral 7.2:1 (hover 5.6:1); white on this coral is only 2.6:1 */
 	--jc-focus: #2563d6;           /* focus ring: 3px solid, 3px offset */
 	--jc-danger: #c63d29;          /* error text and border (always with an icon or word) */
 

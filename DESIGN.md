@@ -22,7 +22,7 @@
 
 ## 2026-10-27 · 官网与 CareerOS 网页端改用 JR Craft（Owner 已确认）
 
-Owner 选定“很像 Airbotix，只改几处”、主按钮“深一点的珊瑚”、“稍微成人科技”，并要求定义 AI 对话（SSE）与流程图虚线动画。网站与 CareerOS 网页端从此以下列文件为唯一真相源：
+Owner 选定“很像 Airbotix，只改几处”、主按钮用 Airbotix 浅珊瑚（先定深珊瑚，同日改回浅色）、“稍微成人科技”，并要求定义 AI 对话（SSE）与流程图虚线动画。网站与 CareerOS 网页端从此以下列文件为唯一真相源：
 
 - 规范：`WEB_DESIGN.md`（字体、文案、颜色、20 个组件、AI 对话 SSE 状态、流程图、动效、无障碍、实现要点）
 - token：`tokens/jr-craft.css`（`--jc-` 前缀）
@@ -30,7 +30,7 @@ Owner 选定“很像 Airbotix，只改几处”、主按钮“深一点的珊�
 - 展示页：`jr-craft.html`（本地打开）
 - 字体：`assets/fonts/jr-craft/`（Bricolage Grotesque、DM Sans，OFL）
 
-对网站与 CareerOS 网页端，本条取代本文 §0.0A Register A 精致软风、2026-09-04 JR Soft Craft 的网页数值，以及 2026-10-19 默认主按钮在网页与产品上的规定（改为深珊瑚 `#C63D29` 胶囊按钮，默认 40px）。邮件按钮暂按 2026-10-19 规定，待 owner 确认。Register B（deck、海报、zine、课件）、Logo 件套与红线、牛小匠规范不变。
+对网站与 CareerOS 网页端，本条取代本文 §0.0A Register A 精致软风、2026-09-04 JR Soft Craft 的网页数值，以及 2026-10-19 默认主按钮在网页与产品上的规定（改为 Airbotix 浅珊瑚 `#FF7A66` 胶囊按钮配深墨字，默认 40px）。邮件按钮暂按 2026-10-19 规定，待 owner 确认。Register B（deck、海报、zine、课件）、Logo 件套与红线、牛小匠规范不变。
 
 ## 2026-09-07 · 学习中心 Product 白底工作区（用户认可）
 
