@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>匠人 JR Craft 设计系统</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="tokens/jr-craft.css">
+<link rel="stylesheet" href="styles/jr-craft.css">
+<style>
+/* showcase-only chrome; components come from styles/jr-craft.css */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+.toc { position: sticky; top: 0; z-index: 10; background: rgba(255, 254, 247, 0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--jc-hairline); }
+.toc .jc-container { display: flex; flex-wrap: wrap; gap: 4px 18px; padding-block: 12px; font-size: 14px; font-weight: 700; }
+.toc a { color: var(--jc-ink-soft); text-decoration: none; }
+.toc a:hover { color: var(--jc-coral-deep); }
+.demo-label { font-size: 13px; color: var(--jc-slate); margin-bottom: 10px; }
+.grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.stack { display: flex; flex-direction: column; gap: 40px; }
+.table-wrap { overflow-x: auto; background: var(--jc-canvas-pure); border-radius: var(--jc-r-card); box-shadow: var(--jc-shadow-card); }
+table.ref { border-collapse: collapse; width: 100%; font-size: 14px; }
+table.ref th, table.ref td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--jc-hairline); vertical-align: top; }
+table.ref th { font-size: 12px; color: var(--jc-slate); }
+table.ref tr:last-child td { border-bottom: 0; }
+table.ref code { font-family: var(--jc-font-mono); font-size: 12px; background: var(--jc-surface); border-radius: 6px; padding: 1px 6px; }
+.sw { display: inline-block; width: 20px; height: 20px; border-radius: 6px; vertical-align: middle; margin-right: 6px; border: 1px solid rgba(31,27,45,0.08); }
+.swatch { padding: 16px; gap: 6px; }
+.swatch .chip { height: 48px; border-radius: 12px; border: 1px solid rgba(31,27,45,0.06); }
+.type-row { padding: 18px 0; border-bottom: 1px solid var(--jc-hairline); }
+.type-row:last-child { border-bottom: 0; }
+</style>
+</head>
+<body class="jc-page">
+
+<nav class="toc" aria-label="目录"><div class="jc-container">
+<a href="#colors">颜色</a><a href="#type">字体</a><a href="#buttons">按钮</a><a href="#cats">分类卡</a><a href="#cards">卡片</a><a href="#tech">科技区块</a><a href="#chat">AI 对话</a><a href="#flow">流程图</a><a href="#product">产品组件</a><a href="#content">文案</a><a href="#tokens">Token</a><a href="#diff">对照 Airbotix</a>
+</div></nav>
+
+<header class="jc-band jc-dots" style="padding-block: 80px 88px;">
+<span class="jc-blob" aria-hidden="true" style="width: 560px; height: 560px; right: -160px; top: -200px; background: var(--jc-wash-coral);"></span>
+<div class="jc-container" style="display: flex; flex-direction: column; gap: 22px;">
+<div class="row"><img src="assets/logo/logo-zh-full.svg" alt="匠人学院" style="height: 48px; width: auto;"><span class="jc-kicker">Design system · v1 · 2026-10-27</span></div>
+<h1 class="jc-hero-title" style="max-width: 900px;">匠人 JR Craft：明亮，但<span class="jc-squiggle">专业</span></h1>
+<p class="jc-lead">匠人学院网站和 CareerOS 网页端的设计系统。底子来自 Airbotix：暖白底、五个饱和色、淡色区块、渐变卡、大圆角。改了几处：按钮小一号、首屏字小一号、卡上用深色字、五个颜色对应五类差距、多一点成人科技感（夜间区块、等宽标签、点阵网格）。</p>
+<div class="row"><a class="jc-btn jc-btn--primary jc-btn--lg" href="#buttons">看看我适合什么</a><a class="jc-btn jc-btn--secondary jc-btn--lg" href="#cats">了解匠人的产品</a></div>
+</div>
+</header>
+
+<section class="jc-band jc-band--surface" id="colors">
+<div class="jc-container">
+<div class="jc-band__head"><span class="jc-eyebrow">颜色</span><h2 class="jc-section-title">五个颜色，对应五类差距</h2><p class="jc-lead">每个颜色固定代表一类差距，全站一致。饱和色只做填充，文字用各自的深色版。</p></div>
+<div class="jc-cat-grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
+<div class="jc-cat jc-cat--skill" style="min-height: 200px;"><div><div class="jc-cat__tag">技能 · coral</div><p class="jc-cat__title">#FF7A66</p><p class="jc-cat__desc">文字 #C63D29 · 课程、Lab</p></div><span class="jc-cat__blob" aria-hidden="true"></span></div>
+<div class="jc-cat jc-cat--evidence" style="min-height: 200px;"><div><div class="jc-cat__tag">证据 · sky</div><p class="jc-cat__title">#5DAEFF</p><p class="jc-cat__desc">文字 #2563D6 · 作品、证书</p></div><span class="jc-cat__blob" aria-hidden="true"></span></div>
+<div class="jc-cat jc-cat--experience" style="min-height: 200px;"><div><div class="jc-cat__tag">经验 · mint</div><p class="jc-cat__title">#3DD9A9</p><p class="jc-cat__desc">文字 #0F7A57 · P3、黑客松</p></div><span class="jc-cat__blob" aria-hidden="true"></span></div>
+<div class="jc-cat jc-cat--expression" style="min-height: 200px;"><div><div class="jc-cat__tag">表达 · sunshine</div><p class="jc-cat__title">#FFD43B</p><p class="jc-cat__desc">文字 #8A5F00 · 模拟面试</p></div><span class="jc-cat__blob" aria-hidden="true"></span></div>
+<div class="jc-cat jc-cat--position" style="min-height: 200px;"><div><div class="jc-cat__tag">定位 · bubblegum</div><p class="jc-cat__title">#FF6BA9</p><p class="jc-cat__desc">文字 #C2185B · 看清自己</p></div><span class="jc-cat__blob" aria-hidden="true"></span></div>
+</div>
+<div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-top: 28px;">
+<div class="jc-card swatch"><div class="chip" style="background: var(--jc-canvas);"></div><strong style="font-size: 14px;">canvas</strong><span class="jc-caption">页面底 #FFFEF7</span></div>
+<div class="jc-card swatch"><div class="chip" style="background: var(--jc-surface);"></div><strong style="font-size: 14px;">surface</strong><span class="jc-caption">奶油区块 #FFF8EE</span></div>
+<div class="jc-card swatch"><div class="chip" style="background: var(--jc-ink);"></div><strong style="font-size: 14px;">ink</strong><span class="jc-caption">标题正文 #1F1B2D</span></div>
+<div class="jc-card swatch"><div class="chip" style="background: var(--jc-slate);"></div><strong style="font-size: 14px;">slate</strong><span class="jc-caption">次要文字 #6B6478</span></div>
+<div class="jc-card swatch"><div class="chip" style="background: var(--jc-primary);"></div><strong style="font-size: 14px;">primary</strong><span class="jc-caption">主按钮 #C63D29</span></div>
+<div class="jc-card swatch"><div class="chip" style="background: var(--jc-night);"></div><strong style="font-size: 14px;">night</strong><span class="jc-caption">科技区块 #17142A</span></div>
+</div>
+</div>
+</section>
+
+<section class="jc-band" id="type">
+<div class="jc-container">
+<div class="jc-band__head"><span class="jc-eyebrow">字体</span><h2 class="jc-section-title">JR Craft：Bricolage Grotesque + DM Sans</h2><p class="jc-lead">中文回退思源黑体、苹方。等宽 JetBrains Mono 只排英文、数字和代码。</p></div>
+<div class="jc-card" style="gap: 0; padding: 4px 28px;">
+<div class="type-row"><div class="jc-kicker">hero · 64/40 · 700</div><div class="jc-hero-title">先看清你在哪</div></div>
+<div class="type-row"><div class="jc-kicker">section · 40/30 · 700</div><div class="jc-section-title">匠人有什么</div></div>
+<div class="type-row"><div class="jc-kicker">h3 · 28 · 700</div><div style="font-family: var(--jc-font-heading); font-size: 28px; font-weight: 700;">AI 训练营与课程</div></div>
+<div class="type-row"><div class="jc-kicker">lead · 19 · 400</div><p class="jc-lead">说说你的背景和目标，我们对照岗位要求列出你已经有什么、还差什么。</p></div>
+<div class="type-row"><div class="jc-kicker">body · 17/1.7 · 400</div><div>简历里没有 SQL，岗位要求写了。先用公开财务数据写 10 个查询。</div></div>
+<div class="type-row"><div class="jc-kicker">body-app · 15/1.7 · 400</div><div style="font-size: 15px;">第 1 周 / 共 4 周 · 每周 8 小时 · 已用 3 小时</div></div>
+<div class="type-row"><div class="jc-kicker">kicker · mono 12 · 500</div><span class="jc-kicker">STEP 02 · ASSESS · SSE STREAM</span></div>
+</div>
+</div>
+</section>
+
+<section class="jc-band jc-band--coral" id="buttons">
+<div class="jc-container">
+<div class="jc-band__head"><span class="jc-eyebrow">按钮</span><h2 class="jc-section-title">胶囊按钮，比 Airbotix 小一号</h2><p class="jc-lead">默认 40px；48px 只给营销页首屏主按钮。主按钮深珊瑚配白字。</p></div>
+<div class="jc-card" style="gap: 24px;">
+<div class="row"><a class="jc-btn jc-btn--primary jc-btn--lg" href="#">看看我适合什么</a><a class="jc-btn jc-btn--secondary jc-btn--lg" href="#">了解全部产品</a><span class="jc-kicker">lg · 48 · hero only</span></div>
+<div class="row"><button class="jc-btn jc-btn--primary" type="button">保存我的档案</button><button class="jc-btn jc-btn--secondary" type="button">上传简历</button><button class="jc-btn jc-btn--text" type="button">为什么推荐</button><button class="jc-btn jc-btn--primary" type="button" aria-busy="true">正在保存</button><button class="jc-btn jc-btn--primary" type="button" disabled>先聊两句</button><span class="jc-kicker">md · 40 · default</span></div>
+<div class="row"><button class="jc-btn jc-btn--primary jc-btn--sm" type="button">继续学</button><button class="jc-btn jc-btn--secondary jc-btn--sm" type="button">活动详情</button><span class="jc-kicker">sm · 32 · in card</span></div>
+<div class="row" style="padding: 22px; border-radius: var(--jc-r-card); background: var(--jc-grad-bubblegum);"><a class="jc-btn jc-btn--on-color" href="#">彩色卡上用这个</a><span style="font-size: 13px; font-weight: 700;">on-color</span></div>
+<div class="row"><span class="jc-tag jc-tag--skill">技能</span><span class="jc-tag jc-tag--evidence">证据</span><span class="jc-tag jc-tag--experience">经验</span><span class="jc-tag jc-tag--expression">表达</span><span class="jc-tag jc-tag--position">定位</span><span class="jc-tag">依据：你自己说的</span><span class="jc-tag">示例 · 虚构</span></div>
+<div class="row"><a class="jc-chip" href="#">我是学生，想找工作</a><a class="jc-chip" href="#" aria-current="true">在职，想用 AI 提效</a><a class="jc-chip" href="#">想转行，还没定方向</a></div>
+</div>
+</div>
+</section>
+
+<section class="jc-band" id="cats">
+<div class="jc-container">
+<div class="jc-band__head"><span class="jc-eyebrow">分类卡</span><h2 class="jc-section-title">一类差距一张渐变卡</h2><p class="jc-lead">Airbotix 的渐变和同色光晕，卡上用深墨字。贴纸每屏最多一个。</p></div>
+<div class="jc-cat-grid">
+<a class="jc-cat jc-cat--skill" href="#"><span class="jc-sticker">热门</span><div><div class="jc-cat__tag">学技能</div><p class="jc-cat__title">AI 训练营与课程</p><p class="jc-cat__desc">AI 工程、RAG、Agent、数据分析，带项目和导师。</p></div><span class="jc-cat__cta">看课程 →</span><span class="jc-cat__blob" aria-hidden="true"></span></a>
+<a class="jc-cat jc-cat--evidence" href="#"><div><div class="jc-cat__tag">证明自己</div><p class="jc-cat__title">考证匠与作品档案</p><p class="jc-cat__desc">AWS、Azure 等认证备考；CareerOS 把项目整理成作品。</p></div><span class="jc-cat__cta">去备考 →</span><span class="jc-cat__blob" aria-hidden="true"></span></a>
+<a class="jc-cat jc-cat--experience" href="#"><div><div class="jc-cat__tag">攒经验</div><p class="jc-cat__title">P3 团队实战</p><p class="jc-cat__desc">像实习一样和真人协作，PR 被评审，做 Demo Day。</p></div><span class="jc-cat__cta">看项目 →</span><span class="jc-cat__blob" aria-hidden="true"></span></a>
+<a class="jc-cat jc-cat--expression" href="#"><div><div class="jc-cat__tag">练表达</div><p class="jc-cat__title">AI 模拟面试</p><p class="jc-cat__desc">用真实题练一次，看讲项目时差在哪。</p></div><span class="jc-cat__cta">开始练 →</span><span class="jc-cat__blob" aria-hidden="true"></span></a>
+<a class="jc-cat jc-cat--position" href="#"><div><div class="jc-cat__tag">看清自己</div><p class="jc-cat__title">我现在在哪</p><p class="jc-cat__desc">对照岗位要求，列出你已经有的和还差的。</p></div><span class="jc-cat__cta">免费开始 →</span><span class="jc-cat__blob" aria-hidden="true"></span></a>
+</div>
+</div>
+</section>
+
+<section class="jc-band jc-band--mint" id="cards">
+<div class="jc-container">
+<div class="jc-band__head"><span class="jc-eyebrow jc-eyebrow--mint">卡片</span><h2 class="jc-section-title">白卡讲内容，数字卡只放事实</h2></div>
+<div class="grid">
+<a class="jc-card" href="#"><span class="jc-card__icon" style="background: var(--jc-wash-coral);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c63d29" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 4-6"/></svg></span><h3 class="jc-card__title">AI 职业影响地图</h3><p class="jc-card__text">查你的工作会被 AI 影响多少，以及可以往哪转。</p></a>
+<a class="jc-card" href="#"><span class="jc-card__icon" style="background: var(--jc-wash-sky);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563d6" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg></span><h3 class="jc-card__title">考证匠</h3><p class="jc-card__text">AWS、Azure、CKA 等认证的备考、模考和错题本。</p></a>
+<a class="jc-card" href="#"><span class="jc-card__icon" style="background: var(--jc-wash-bubblegum);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c2185b" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><h3 class="jc-card__title">1v1 导师</h3><p class="jc-card__text">按小时约 AI 和求职导师，聊方向、改简历、练面试。</p></a>
+</div>
+<div class="grid" style="margin-top: 28px;">
+<div class="jc-stat jc-stat--skill"><div class="jc-stat__num" style="color: var(--jc-coral-deep);">6</div><div class="jc-stat__label">个职业阶段</div></div>
+<div class="jc-stat jc-stat--evidence"><div class="jc-stat__num" style="color: var(--jc-sky-deep);">5</div><div class="jc-stat__label">类差距</div></div>
+<div class="jc-stat jc-stat--experience"><div class="jc-stat__num" style="color: var(--jc-mint-deep);">免费</div><div class="jc-stat__label">网页评估与规划</div></div>
+</div>
+</div>
+</section>
+
+<section class="jc-band jc-band--night jc-dots" id="tech">
+<div class="jc-container">
+<div class="jc-band__head"><span class="jc-eyebrow jc-eyebrow--latin">CareerOS</span><h2 class="jc-section-title">网页帮你看清，桌面帮你做到</h2><p class="jc-lead">夜间区块：成人科技感的那一面。每页最多一个，用在 AI、CareerOS 和流程介绍。</p></div>
+<div class="grid">
+<div class="jc-panel-night"><div class="jc-kicker">01 · Assess · Web</div><h3 style="font-family: var(--jc-font-heading); font-size: 22px; margin: 8px 0 6px;">评估</h3><p style="margin: 0; color: var(--jc-on-night-muted); font-size: 15px;">对照岗位原文，列出已有与缺少，每条带依据。</p></div>
+<div class="jc-panel-night"><div class="jc-kicker">02 · Plan · Web</div><h3 style="font-family: var(--jc-font-heading); font-size: 22px; margin: 8px 0 6px;">规划</h3><p style="margin: 0; color: var(--jc-on-night-muted); font-size: 15px;">按每周时间排计划，只推荐补得上缺口的内容。</p></div>
+<div class="jc-panel-night"><div class="jc-kicker">03–06 · Desktop</div><h3 style="font-family: var(--jc-font-heading); font-size: 22px; margin: 8px 0 6px;">行动到成长</h3><p style="margin: 0; color: var(--jc-on-night-muted); font-size: 15px;">在 CareerOS 桌面版做真实任务，留下能核对的作品。</p></div>
+</div>
+<div style="margin-top: 28px;" class="row"><a class="jc-btn jc-btn--on-color" href="#">申请 CareerOS 试点</a><span class="jc-kicker">macOS · 试点中</span></div>
+</div>
+</section>
+
+<section class="jc-band" id="chat">
+<div class="jc-container">
+<div class="jc-band__head"><span class="jc-eyebrow">AI 对话</span><h2 class="jc-section-title">SSE 流式对话的完整状态</h2><p class="jc-lead">思考中 → 步骤事件 → 逐字输出（带光标）→ 完成（来源、操作、追问）。也包括停止和出错。点下面的按钮看一遍流式过程（示例数据）。</p></div>
+<div class="row" style="margin-bottom: 18px;"><button class="jc-btn jc-btn--secondary jc-btn--sm" type="button" id="replay">演示流式输出</button><span class="jc-caption">示例 · 本地模拟，不调用模型</span></div>
+
+<div class="jc-chat" aria-label="AI 对话示例">
+<div class="jc-chat__head"><span class="jc-msg__avatar" aria-hidden="true">AI</span><span class="jc-chat__title">看清自己 · 职业顾问</span><span class="jc-kicker">示例</span></div>
+<div class="jc-chat__thread" id="thread">
+<div class="jc-msg jc-msg--user"><div class="jc-msg__body">我是悉尼的会计硕士，明年毕业，想找数据相关的工作，每周 8 小时。</div></div>
+<div class="jc-msg jc-msg--ai">
+<span class="jc-msg__avatar" aria-hidden="true">AI</span>
+<div class="jc-msg__body">
+<div id="thinking" class="jc-thinking" hidden><span class="jc-thinking__dots" aria-hidden="true"><span></span><span></span><span></span></span>正在思考</div>
+<ul class="jc-steps" id="steps">
+<li class="jc-step jc-step--done" data-step="0"><span class="jc-step__icon" aria-hidden="true">✓</span>读取你的情况<span class="jc-step__time">0.4s</span></li>
+<li class="jc-step jc-step--done" data-step="1"><span class="jc-step__icon" aria-hidden="true">✓</span>对照 Junior Data Analyst 岗位要求<span class="jc-step__time">1.8s</span></li>
+<li class="jc-step jc-step--done" data-step="2"><span class="jc-step__icon" aria-hidden="true">✓</span>匹配可补差距的课程<span class="jc-step__time">0.9s</span></li>
+</ul>
+<div id="answer">
+<h4>先往 Junior Data Analyst 走</h4>
+<p>你懂财务数字，这是做数据分析的业务底子。按岗位要求看，最大的差距是 <code>SQL</code> 和一份能打开的分析作品。</p>
+<ul><li><strong>技能</strong>：SQL 查询与表连接，岗位要求写了，你没提到。</li><li><strong>证据</strong>：还没有可以给雇主看的分析作品。</li></ul>
+<p>第 1 周先用公开财务数据写 10 个查询，大约 3 小时。</p>
+</div>
+<div class="jc-sources" id="sources"><a class="jc-source" href="#"><span class="jc-source__n">1</span>Junior Data Analyst 岗位要求</a><a class="jc-source" href="#"><span class="jc-source__n">2</span>[对应课程] · 第 3 课</a></div>
+<div class="jc-msg__actions" id="actions"><button type="button">复制</button><button type="button">重新生成</button><button type="button">有用</button></div>
+</div>
+</div>
+<div class="jc-suggest" id="suggest"><a class="jc-chip" href="#">我还不确定要不要转数据</a><a class="jc-chip" href="#">上传简历让结果更准</a></div>
+</div>
+<div class="jc-composer">
+<label class="jc-composer__box" for="composer">
+<span class="jc-icon-btn" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.5l-8.5 8.5a5 5 0 01-7-7l9-9a3.5 3.5 0 015 5l-9 9a2 2 0 01-3-3l8-8"/></svg></span>
+<textarea class="jc-composer__input" id="composer" rows="1" placeholder="继续说，或问一个问题"></textarea>
+<button class="jc-icon-btn jc-icon-btn--send" id="sendbtn" type="button" aria-label="发送"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+</label>
+<div class="jc-composer__meta"><span>回车发送，Shift+回车换行</span><span class="jc-mono">AI credits · 12 left</span></div>
+</div>
+</div>
+<p class="jc-caption" id="chat-status" aria-live="polite" style="margin-top: 10px;">状态：回答完成</p>
+
+<div class="grid" style="margin-top: 32px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+<div class="jc-card jc-card--app"><div class="jc-kicker">State · stopped</div><p style="margin: 6px 0 0; font-size: 15px;">第 1 周先用公开财务数据写 10 个查询……</p><div class="jc-msg__stopped">已停止，以上是部分回答</div></div>
+<div class="jc-card jc-card--app"><div class="jc-kicker">State · error</div><div class="jc-notice jc-notice--error"><strong>没收到完整回答：</strong>网络断开了，已收到的内容还在。<button class="jc-btn jc-btn--secondary jc-btn--sm" type="button" style="margin-left: auto;">重试</button></div></div>
+<div class="jc-card jc-card--app"><div class="jc-kicker">Code block</div><div class="jc-code"><button class="jc-code__copy" type="button">复制</button>SELECT account, SUM(amount)<br>FROM ledger<br>GROUP BY account;</div></div>
+</div>
+</div>
+</section>
+
+<section class="jc-band jc-band--sky" id="flow">
+<div class="jc-container">
+<div class="jc-band__head"><span class="jc-eyebrow jc-eyebrow--sky">流程图</span><h2 class="jc-section-title">流程图与虚线流动</h2><p class="jc-lead">流动的虚线表示“正在往这边走”，一张图只有一段在流动。已完成是实线，没开始是静止虚线。</p></div>
+<p class="jc-caption" style="margin-bottom: 14px;">顺序：读简历 → 对照岗位（进行中）→ 找差距 → 排计划 → 在 CareerOS 桌面版行动。</p>
+<div class="jc-flow">
+<div class="jc-flow__node jc-flow__node--done"><span class="jc-kicker">Step 01</span><strong>读简历</strong><span class="jc-flow__status">已完成</span></div>
+<svg class="jc-flow__edge" viewBox="0 0 80 24" preserveAspectRatio="none" aria-hidden="true"><line class="jc-edge--done" x1="4" y1="12" x2="76" y2="12"/></svg>
+<div class="jc-flow__node jc-flow__node--active"><span class="jc-kicker">Step 02</span><strong>对照岗位</strong><span class="jc-flow__status">进行中</span></div>
+<svg class="jc-flow__edge" viewBox="0 0 80 24" preserveAspectRatio="none" aria-hidden="true"><line class="jc-edge--active" x1="4" y1="12" x2="76" y2="12"/></svg>
+<div class="jc-flow__node jc-flow__node--pending"><span class="jc-kicker">Step 03</span><strong>找差距</strong><span class="jc-flow__status">等待中</span></div>
+<svg class="jc-flow__edge" viewBox="0 0 80 24" preserveAspectRatio="none" aria-hidden="true"><line class="jc-edge--pending" x1="4" y1="12" x2="76" y2="12"/></svg>
+<div class="jc-flow__node jc-flow__node--pending"><span class="jc-kicker">Step 04</span><strong>排计划</strong><span class="jc-flow__status">等待中</span></div>
+<svg class="jc-flow__edge" viewBox="0 0 80 24" preserveAspectRatio="none" aria-hidden="true"><line class="jc-edge--pending" x1="4" y1="12" x2="76" y2="12"/></svg>
+<div class="jc-flow__node jc-flow__node--desktop"><span class="jc-kicker">Step 05 · Desktop</span><strong>行动</strong><span class="jc-flow__status">在 CareerOS 桌面版</span></div>
+</div>
+
+<div class="jc-band--night" style="margin-top: 32px; padding: 28px; border-radius: var(--jc-r-feature); background: var(--jc-dot-grid-night), var(--jc-night);">
+<p class="jc-kicker" style="margin: 0 0 14px;">Night variant · web → desktop handoff</p>
+<div class="jc-flow">
+<div class="jc-panel-night" style="min-width: 160px;"><span class="jc-kicker">Web</span><div style="font-weight: 700;">档案与计划</div></div>
+<svg class="jc-flow__edge" viewBox="0 0 80 24" preserveAspectRatio="none" aria-hidden="true"><line class="jc-edge--night" x1="4" y1="12" x2="76" y2="12"/></svg>
+<div class="jc-panel-night" style="min-width: 160px;"><span class="jc-kicker">Desktop</span><div style="font-weight: 700;">CareerOS 任务</div></div>
+<svg class="jc-flow__edge" viewBox="0 0 80 24" preserveAspectRatio="none" aria-hidden="true"><line class="jc-edge--pending" x1="4" y1="12" x2="76" y2="12"/></svg>
+<div class="jc-panel-night" style="min-width: 160px; border-style: dashed;"><span class="jc-kicker">Evidence</span><div style="font-weight: 700;">作品档案</div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="jc-band" id="product">
+<div class="jc-container stack">
+<div class="jc-band__head" style="margin: 0;"><span class="jc-eyebrow">产品组件</span><h2 class="jc-section-title">顶栏、六阶段、差距列表、表单、桥接入口、FAQ</h2></div>
+
+<div><div class="demo-label">网站顶栏</div>
+<header class="jc-header"><a class="jc-header__logo" href="#"><img src="assets/logo/logo-zh-full.svg" alt="匠人学院"></a><nav class="jc-nav" aria-label="示例导航"><a href="#" aria-current="page">看清自己</a><a href="#">学技能</a><a href="#">证明自己</a><a href="#">找工作</a><a href="#">社区活动</a></nav><div class="jc-header__actions"><a class="jc-btn jc-btn--secondary" href="#">申请 CareerOS 试点</a><a class="jc-btn jc-btn--primary" href="#">登录</a></div></header></div>
+
+<div><div class="demo-label">登录后：档案 + 六阶段</div>
+<nav class="jc-stages" aria-label="示例阶段"><button class="jc-profile" type="button"><span class="jc-avatar">林</span><span><strong>林晓（虚构）</strong> · Junior Data Analyst</span></button>
+<a class="jc-stage" href="#">评估 Assess</a><span class="jc-stage-arrow" aria-hidden="true">→</span><a class="jc-stage" href="#" aria-current="step">规划 Plan</a><span class="jc-stage-arrow" aria-hidden="true">→</span><a class="jc-stage jc-stage--desktop" href="#">行动 Act ↓</a><span class="jc-stage-arrow" aria-hidden="true">→</span><a class="jc-stage jc-stage--desktop" href="#">证明 Prove ↓</a><span class="jc-stage-arrow" aria-hidden="true">→</span><a class="jc-stage jc-stage--desktop" href="#">连接 Connect ↓</a><span class="jc-stage-arrow" aria-hidden="true">→</span><a class="jc-stage jc-stage--desktop" href="#">成长 Grow ↺</a></nav></div>
+
+<div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));">
+<div class="jc-card"><div class="row" style="gap: 8px;"><h3 class="jc-card__title">差在哪</h3><span class="jc-tag">示例 · 虚构</span></div>
+<ul class="jc-gaps">
+<li><span class="jc-tag jc-tag--skill">技能</span><span>SQL 查询与表连接 <a href="#">→ 对应课程</a><span class="jc-gap__src">岗位要求写了，简历里没有</span></span></li>
+<li><span class="jc-tag jc-tag--evidence">证据</span><span>没有能打开看的分析作品 <a href="#">→ CareerOS 任务</a><span class="jc-gap__src">简历只列了 Excel，没有链接</span></span></li>
+<li><span class="jc-tag jc-tag--experience">经验</span><span>只有课程作业，没有团队项目 <a href="#">→ P3</a><span class="jc-gap__src">来自简历第 2 段</span></span></li>
+<li><span class="jc-tag jc-tag--expression">表达</span><span>能不能用英文讲清一个分析结论<span class="jc-gap__src">做完一次模拟面试后可判断</span></span></li>
+</ul></div>
+<form class="jc-card" onsubmit="event.preventDefault()"><h3 class="jc-card__title">保存你的档案</h3>
+<div class="jc-field"><label class="jc-field__label" for="name">怎么称呼你</label><input class="jc-input" id="name" type="text" value="林晓"><span class="jc-field__hint">只用于页面里的称呼。</span></div>
+<div class="jc-field"><label class="jc-field__label" for="email">邮箱</label><input class="jc-input" id="email" type="email" value="" aria-invalid="true" aria-describedby="email-err"><span class="jc-field__error" id="email-err">出错：请填写邮箱，用来保存你的档案</span></div>
+<div><button class="jc-btn jc-btn--primary" type="submit">保存我的档案</button></div></form>
+</div>
+
+<div><div class="demo-label">桥接入口（SEO 内容页正文之后）</div>
+<aside class="jc-bridge"><span class="jc-cat__blob" aria-hidden="true"></span><div class="jc-bridge__text"><p class="jc-bridge__title">你离 Data Analyst 还差什么？</p><p style="margin: 0; font-size: 15px;">说说你的背景，对照这个岗位的要求逐条看。不用注册。</p></div><a class="jc-btn jc-btn--on-color" href="#">对照我的情况</a></aside></div>
+
+<div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+<div class="jc-faq"><details open><summary>网页版和 CareerOS 桌面版有什么区别？</summary><p>网页上免费完成评估和规划；在真实项目里动手、留下作品证据，需要用 CareerOS 桌面版。</p></details><details><summary>学 AI 需要编程基础吗？</summary><p>[沿用现有答案]</p></details></div>
+<div class="stack" style="gap: 12px;"><div class="jc-notice jc-notice--info"><strong>提示：</strong>上传简历后，判断依据会从“你自己说的”升级为“来自简历”。</div><div class="jc-notice jc-notice--success"><strong>已保存：</strong>你的档案已保存为第 1 版。</div></div>
+</div>
+</div>
+</section>
+
+<section class="jc-band jc-band--surface" id="content">
+<div class="jc-container">
+<div class="jc-band__head"><span class="jc-eyebrow">文案</span><h2 class="jc-section-title">文案：具体、直接、有依据</h2></div>
+<div class="table-wrap"><table class="ref">
+<thead><tr><th>场景</th><th>这样写</th><th>不要这样写</th></tr></thead>
+<tbody>
+<tr><td>主按钮</td><td>看看我适合什么 · 保存我的档案 · 对照我的情况</td><td>点击这里 · 立即开启你的旅程</td></tr>
+<tr><td>判断</td><td>SQL：岗位要求写了，简历里没有（依据：来自简历）</td><td>你的数据能力评分 62 分，超过 70% 的人</td></tr>
+<tr><td>没有依据</td><td>做完一次模拟面试后可判断</td><td>未知</td></tr>
+<tr><td>数字</td><td>6 个职业阶段 · 5 类差距</td><td>10000+ 学员 · 95% 就业率（无法核对）</td></tr>
+<tr><td>承诺</td><td>学完能独立做出一份可展示的分析作品</td><td>保证拿到 offer · 月入过万</td></tr>
+<tr><td>出错</td><td>没收到完整回答：网络断开了，已收到的内容还在。</td><td>出错了，请稍后再试。</td></tr>
+<tr><td>示例</td><td>林晓（虚构）· 示例</td><td>真实学员姓名、未授权截图</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="jc-band" id="tokens">
+<div class="jc-container">
+<div class="jc-band__head"><span class="jc-eyebrow">Token</span><h2 class="jc-section-title">Token 速查</h2><p class="jc-lead">完整定义在 <code style="font-family: var(--jc-font-mono); font-size: 0.85em;">tokens/jr-craft.css</code>，网站代码只引用这些名字。</p></div>
+<div class="table-wrap"><table class="ref">
+<thead><tr><th>类别</th><th>Token</th><th>值</th></tr></thead>
+<tbody>
+<tr><td>底色</td><td><code>--jc-canvas</code> <code>--jc-canvas-pure</code> <code>--jc-surface</code> <code>--jc-surface-soft</code></td><td>#FFFEF7 · #FFFFFF · #FFF8EE · #FFF1DE</td></tr>
+<tr><td>文字</td><td><code>--jc-ink</code> <code>--jc-ink-soft</code> <code>--jc-slate</code></td><td>#1F1B2D · #3D3851 · #6B6478</td></tr>
+<tr><td>夜间</td><td><code>--jc-night</code> <code>--jc-night-2</code> <code>--jc-on-night</code> <code>--jc-on-night-muted</code></td><td>#17142A · #221E38 · #F4F1FB · #B5AECB</td></tr>
+<tr><td>五色</td><td><code>--jc-coral</code> <code>--jc-sky</code> <code>--jc-mint</code> <code>--jc-sunshine</code> <code>--jc-bubblegum</code></td><td><span class="sw" style="background:#ff7a66"></span><span class="sw" style="background:#5daeff"></span><span class="sw" style="background:#3dd9a9"></span><span class="sw" style="background:#ffd43b"></span><span class="sw" style="background:#ff6ba9"></span></td></tr>
+<tr><td>深色文字</td><td><code>--jc-*-deep</code></td><td>#C63D29 · #2563D6 · #0F7A57 · #8A5F00 · #C2185B</td></tr>
+<tr><td>淡底</td><td><code>--jc-wash-*</code></td><td>#FFEFE9 · #E8F2FF · #DCF6EC · #FFF7D6 · #FFEAF3</td></tr>
+<tr><td>主按钮 / 焦点</td><td><code>--jc-primary</code> <code>--jc-focus</code></td><td>#C63D29 · #2563D6</td></tr>
+<tr><td>圆角</td><td><code>--jc-r-input</code> <code>--jc-r-app</code> <code>--jc-r-card</code> <code>--jc-r-feature</code> <code>--jc-r-program</code> <code>--jc-r-pill</code></td><td>14 · 20 · 24 · 32 · 40 · 9999</td></tr>
+<tr><td>按钮高</td><td><code>--jc-btn-sm</code> <code>--jc-btn-md</code> <code>--jc-btn-lg</code></td><td>32 · 40 · 48</td></tr>
+<tr><td>字号</td><td><code>--jc-fs-hero</code> <code>--jc-fs-section</code> <code>--jc-fs-h3</code> <code>--jc-fs-card</code> <code>--jc-fs-body</code> <code>--jc-fs-body-app</code></td><td>64/40 · 40/30 · 28 · 22 · 17 · 15</td></tr>
+<tr><td>动效</td><td><code>--jc-ease</code> <code>--jc-dash-speed</code></td><td>cubic-bezier(0.22, 1, 0.36, 1) · 1.2s</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="jc-band jc-band--surface" id="diff">
+<div class="jc-container">
+<div class="jc-band__head"><span class="jc-eyebrow">对照</span><h2 class="jc-section-title">和 Airbotix 的区别</h2></div>
+<div class="table-wrap"><table class="ref">
+<thead><tr><th>项</th><th>Airbotix</th><th>匠人 JR Craft</th></tr></thead>
+<tbody>
+<tr><td>按钮</td><td>48px 胶囊，珊瑚底白字</td><td>32／40／48px 胶囊，深珊瑚 #C63D29 底白字</td></tr>
+<tr><td>首屏字号</td><td>96px</td><td>64px</td></tr>
+<tr><td>渐变卡文字</td><td>白字</td><td>深墨色字</td></tr>
+<tr><td>五色含义</td><td>课程类别</td><td>五类差距</td></tr>
+<tr><td>字体</td><td>Plus Jakarta Sans + Caveat</td><td>Bricolage Grotesque + DM Sans + JetBrains Mono</td></tr>
+<tr><td>成人科技感</td><td>—</td><td>夜间区块、点阵网格、等宽标签、产品界面 20px 圆角</td></tr>
+<tr><td>个性元素</td><td>每屏 ≤2，含儿童角色</td><td>每屏 ≤1，产品界面不用贴纸</td></tr>
+<tr><td>区块间距</td><td>120–160px</td><td>96px</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<script>
+(function () {
+	var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	var btn = document.getElementById('replay');
+	var thinking = document.getElementById('thinking');
+	var steps = Array.prototype.slice.call(document.querySelectorAll('#steps .jc-step'));
+	var answer = document.getElementById('answer');
+	var sources = document.getElementById('sources');
+	var actions = document.getElementById('actions');
+	var suggest = document.getElementById('suggest');
+	var status = document.getElementById('chat-status');
+	var send = document.getElementById('sendbtn');
+	var finalHTML = answer.innerHTML;
+	var timers = [];
+	var running = false;
+
+	function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+	function clearAll() { timers.forEach(clearTimeout); timers = []; }
+	function setStep(i, state, time) {
+		var li = steps[i];
+		li.className = 'jc-step jc-step--' + state;
+		li.querySelector('.jc-step__icon').textContent = state === 'done' ? '✓' : '';
+		li.querySelector('.jc-step__time').textContent = time || '';
+	}
+	function setSend(stop) {
+		send.className = 'jc-icon-btn ' + (stop ? 'jc-icon-btn--stop' : 'jc-icon-btn--send');
+		send.setAttribute('aria-label', stop ? '停止生成' : '发送');
+		send.innerHTML = stop
+			? '<svg width="14" height="14" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></svg>'
+			: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+	}
+	function finish(stopped) {
+		running = false;
+		clearAll();
+		var caret = answer.querySelector('.jc-caret');
+		if (caret) caret.remove();
+		setSend(false);
+		if (stopped) {
+			var note = document.createElement('div');
+			note.className = 'jc-msg__stopped';
+			note.textContent = '已停止，以上是部分回答';
+			answer.appendChild(note);
+			status.textContent = '状态：已停止';
+		} else {
+			sources.hidden = false; actions.hidden = false; suggest.hidden = false;
+			status.textContent = '状态：回答完成';
+		}
+	}
+	function play() {
+		if (running) return;
+		running = true;
+		clearAll();
+		sources.hidden = true; actions.hidden = true; suggest.hidden = true;
+		answer.innerHTML = '';
+		steps.forEach(function (_, i) { setStep(i, 'pending', ''); });
+		setSend(true);
+		thinking.hidden = false;
+		status.textContent = '状态：正在思考';
+		if (reduce) { thinking.hidden = true; steps.forEach(function (_, i) { setStep(i, 'done', ''); }); answer.innerHTML = finalHTML; finish(false); return; }
+		later(function () { setStep(0, 'running'); }, 500);
+		later(function () { setStep(0, 'done', '0.4s'); setStep(1, 'running'); }, 1100);
+		later(function () { setStep(1, 'done', '1.8s'); setStep(2, 'running'); }, 2400);
+		later(function () { setStep(2, 'done', '0.9s'); thinking.hidden = true; status.textContent = '状态：正在回答'; stream(); }, 3200);
+	}
+	function stream() {
+		var tmp = document.createElement('div');
+		tmp.innerHTML = finalHTML;
+		var blocks = Array.prototype.slice.call(tmp.children);
+		var caret = document.createElement('span');
+		caret.className = 'jc-caret';
+		caret.setAttribute('aria-hidden', 'true');
+		var bi = 0;
+		function nextBlock() {
+			if (!running) return;
+			if (bi >= blocks.length) { finish(false); return; }
+			var src = blocks[bi++];
+			var el = src.cloneNode(true);
+			var full = el.innerHTML;
+			el.innerHTML = '';
+			answer.appendChild(el);
+			var text = full.replace(/<[^>]+>/g, '');
+			var n = 0;
+			function tick() {
+				if (!running) return;
+				n = Math.min(text.length, n + 3);
+				el.textContent = text.slice(0, n);
+				el.appendChild(caret);
+				if (n < text.length) { later(tick, 40); } else { el.innerHTML = full; el.appendChild(caret); later(nextBlock, 180); }
+			}
+			tick();
+		}
+		nextBlock();
+	}
+	btn.addEventListener('click', play);
+	send.addEventListener('click', function () { if (running) finish(true); });
+})();
+</script>
+</body>
+</html>
