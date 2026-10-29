@@ -1,1186 +1,462 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>JR Soft Craft v6 / 匠人学院 Design System</title><meta name="description" content="匠人学院 JR Soft Craft 设计系统：Product、Editorial、Campaign 三档表达强度，22 模块 UI、Motion、Logo、牛小匠与插画资产库。" /><link rel="stylesheet" href="tokens/tokens.css?v=6.0.0-learning-20260907" /><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" /><link rel="stylesheet" href="styles/zine.css" /><style>
-    :root{--dark:#10162f;--ink:#000;--red:#ff5757;--red-aa:#D92D20;--red-text:#B42318;--purple:#CB6CE6;--yellow:#FFDE59;--green:#7ED957;--blue:#38B6FF;--orange:#FF914D;--n900:#1a1a2e;--n600:#5b5750;--n300:#cfc6b8;--n100:#f3ece2;--n50:#fff8f0;--paper:#fff1e7;--panel:#ffffff;--line:#000;--purple-soft:#F4E3FB;--yellow-soft:#FFF6CC;--green-soft:#E6F9DC;--red-soft:#FFE3E3;--blue-soft:#DEF1FF;--shadow:6px 6px 0 #000;--shadow-sm:4px 4px 0 #000;--border:3px solid #000;--radius:0;--r8:0}*{box-sizing:border-box}html,body{margin:0;min-height:100%}body{background:radial-gradient(circle at 28px 28px,rgba(255,200,77,.12) 0 1px,transparent 1px),linear-gradient(180deg,var(--paper),#FFF8EA);background-size:42px 42px,auto;color:var(--dark);font-family:var(--jr-font-sans);-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}.page{width:min(1512px,calc(100vw - 32px));margin:0 auto;padding:12px 0 44px}.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px 0;background:linear-gradient(180deg,rgba(255,252,246,.96),rgba(255,252,246,.76));backdrop-filter:blur(10px)}.topbar img{width:138px;height:auto}.topbar strong{font-size:13px}.toplinks{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}.toplinks a{min-height:34px;display:inline-flex;align-items:center;padding:0 13px;border:1px solid var(--line);border-radius:var(--r8);background:#fff;font-size:12px;font-weight:900}.toplinks a.primary{background:var(--dark);color:#fff;border-color:var(--dark)}.board-grid{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:10px}.panel{position:relative;overflow:hidden;padding:16px 18px;background:rgba(255,253,248,.94);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.brand{grid-column:span 10;min-height:330px}.colors{grid-column:span 6;min-height:330px}.type{grid-column:span 8;min-height:330px}.buttons{grid-column:span 5;min-height:252px}.inputs{grid-column:span 6;min-height:252px}.chips{grid-column:span 7;min-height:252px}.icons{grid-column:span 6;min-height:252px}.nav{grid-column:span 5;min-height:220px}.cards{grid-column:span 7;min-height:220px}.feedback{grid-column:span 5;min-height:220px}.progress{grid-column:span 7;min-height:220px}.table{grid-column:span 9;min-height:250px}.product{grid-column:span 15;min-height:250px}.title,.section-head{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:14px;font-weight:900;line-height:1}.num{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:28px;padding:0 8px;border-radius:9px;background:var(--red-aa);color:#fff;font-weight:900;box-shadow:inset 0 -2px 0 rgba(13,15,18,.12)}.en{font-size:12px;font-weight:800}.label{margin:0 0 7px;font-size:11px;font-weight:900}.small{color:var(--n600);font-size:11px;line-height:1.45}.brand-logo{width:270px;max-width:55%;height:auto}.brand-word{margin:22px 0 0;font-size:42px;font-weight:900;line-height:1.05}.brand-word b{color:var(--red)}.underline{width:250px;height:12px;margin:-2px 0 12px 92px;background:var(--yellow);border-radius:50%;transform:rotate(-4deg)}.brand-copy{max-width:430px;margin:0 0 16px;color:var(--n900);font-size:16px;line-height:1.55;font-weight:700}.brand-pills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:560px}.brand-pill{display:grid;grid-template-columns:36px 1fr;gap:8px;align-items:center}.pill-ico{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(13,15,18,.08);color:var(--dark)}.pill-ico.y{background:var(--yellow-soft)}.pill-ico.p{background:var(--purple-soft)}.pill-ico.g{background:var(--green-soft)}.pill-ico.r{background:var(--red-soft)}.brand-pill strong{display:block;white-space:nowrap;font-size:13px}.brand-pill span span{display:block;margin-top:2px;color:var(--n600);white-space:nowrap;font-size:11px}.brand-mascot{position:absolute;right:28px;top:58px;width:190px;max-height:240px;object-fit:contain;filter:contrast(1.12) drop-shadow(0 18px 20px rgba(13,15,18,.18))}.doodle{position:absolute;pointer-events:none;color:var(--dark);font-weight:900}.color-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 20px}.box{height:68px;border-radius:10px;margin-bottom:8px;box-shadow:inset 0 0 0 1px rgba(13,15,18,.08),0 9px 20px rgba(13,15,18,.08)}.box.dark{background:var(--dark)}.box.red{background:var(--red)}.box.purple{background:var(--purple)}.box.yellow{background:var(--yellow)}.box.green{background:var(--green)}.swatch strong,.neutral strong{display:block;font-size:11px}.swatch code,.neutral code{color:var(--n600);font-family:var(--jr-font-mono);font-size:10px}.neutral-row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:14px}.nbox{height:36px;border-radius:8px;margin-bottom:6px;border:1px solid rgba(13,15,18,.08)}.type-head{display:grid;grid-template-columns:112px 1fr;gap:20px;align-items:center;margin-bottom:14px}.aa{font-size:62px;line-height:.9;font-weight:900}.font-line{font-size:13px;font-weight:800;line-height:1.8}.type-table{border:1px solid var(--line);border-radius:12px;overflow:hidden}.type-row{display:grid;grid-template-columns:1fr 96px 1.2fr;gap:12px;align-items:center;min-height:42px;padding:0 16px;border-bottom:1px solid #F0E2CF}.type-row:last-child{border-bottom:0}.type-row strong,.type-row span{font-size:12px}.btn-stack{display:grid;gap:10px;max-width:210px}.ui-btn{height:38px;padding:0 20px;border:1px solid var(--dark);border-radius:var(--r8);background:var(--dark);color:#fff;font-weight:900}.ui-btn.outline{background:transparent;color:var(--dark)}.ui-btn.text{height:28px;border-color:transparent;background:transparent;color:var(--dark)}.ui-btn.danger{height:28px;width:fit-content;border-color:transparent;background:transparent;color:var(--red);padding:0}.form{display:grid;grid-template-columns:86px 1fr;gap:9px 14px;align-items:start}.form label{padding-top:9px;font-size:11px;font-weight:900}.field,textarea,select{width:100%;height:36px;padding:0 14px;border:1px solid var(--n300);border-radius:var(--r8);background:#fff;color:var(--dark);outline:0;box-shadow:inset 0 1px 2px rgba(13,15,18,.04)}.field.focus{border-color:var(--purple);box-shadow:0 0 0 3px var(--jr-focus-ring);color:#3F2BA8}textarea{height:64px;padding-top:10px;resize:none}.count{margin-top:-22px;padding-right:10px;text-align:right;color:var(--n600);font-size:11px}.chip-section{margin-bottom:11px}.chips-row{display:flex;flex-wrap:wrap;gap:10px}.tag{display:inline-flex;align-items:center;gap:6px;min-height:24px;padding:0 14px;border:1px solid #D6CEFF;border-radius:999px;background:var(--purple-soft);color:#3F2BA8;font-size:12px;font-weight:900;white-space:nowrap}.status.blue{background:#EAF3FF;border-color:#BBD7FF;color:#0969DA}.status.green{background:var(--green-soft);border-color:#BDECCB;color:#15803D}.status.gray{background:var(--n100);border-color:var(--n300);color:var(--n600)}.status.red{background:var(--red-soft);border-color:#FFC2C2;color:var(--red-text)}.tag.sm{min-height:22px;padding:0 12px;background:#fff;border-color:var(--n300);color:var(--n900)}.icon-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px 18px;padding-top:8px}.icon-grid--lucide .icon-item,.icon-item{display:grid;justify-items:center;gap:5px;color:var(--dark);font-size:11px;font-weight:900;text-align:center}.icon-grid--lucide .icon-item svg,.icon-item svg{width:24px;height:24px}.topnav{display:flex;align-items:center;gap:14px;height:34px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:#fff}.topnav img{width:76px;height:auto}.nav-item{font-size:10px;font-weight:900}.nav-item.active{color:var(--red-text)}.tabs,.bottom-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:10px;padding:4px;border:1px solid var(--line);border-radius:8px;background:#fff}.tabs span,.bottom-nav span{display:grid;place-items:center;min-height:30px;font-size:11px;font-weight:900;border-radius:6px}.tabs .active{background:var(--red-soft);color:var(--red-text)}.mini-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.mini-card{min-height:150px;padding:12px;border:1px solid var(--line);border-radius:var(--r8);background:#fff;overflow:hidden}.mini-card:nth-child(2){background:#FFF7FB}.mini-card:nth-child(3){background:#F8F4FF}.mini-card:nth-child(4){background:#FFF8E8}.mini-title{margin-bottom:10px;font-size:11px;font-weight:900}.mini-card b{font-size:13px;line-height:1.25}.metric{margin:8px 0;font-size:28px;font-weight:900}.avatars{display:flex;margin-top:24px}.avatars span{width:20px;height:20px;margin-right:-5px;border:2px solid #fff;border-radius:50%;background:var(--dark)}.cta{display:inline-flex;align-items:center;justify-content:center;min-height:30px;padding:0 12px;border-radius:var(--r8);background:var(--dark);color:#fff;font-size:11px;font-weight:900;white-space:nowrap}.alerts{display:grid;gap:9px}.alert{display:grid;grid-template-columns:22px 1fr 16px;align-items:center;min-height:34px;padding:0 12px;border:1px solid;border-radius:8px;font-size:12px;font-weight:900}.alert.success{background:var(--green-soft);border-color:#BDECCB;color:#166534}.alert.warn{background:#FFF7D7;border-color:#F5D66A;color:#854D0E}.alert.error{background:var(--red-soft);border-color:#FFC2C2;color:var(--red-text)}.alert.info{background:#EEF5FF;border-color:#BBD7FF;color:#1D4ED8}.mark{width:18px;height:18px;border-radius:50%;background:currentColor}.steps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin:8px 0 16px}.steps::before{content:"";position:absolute;left:12%;right:12%;top:14px;border-top:1px dashed var(--n300)}.step{position:relative;z-index:1;display:grid;justify-items:center;gap:8px;font-size:11px;font-weight:900}.bubble{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#fff;border:1px solid var(--n300)}.step.active .bubble{background:var(--red);border-color:var(--red);color:#fff}.progress-line{display:grid;grid-template-columns:1fr 52px;align-items:center;gap:14px}.track{height:8px;border-radius:999px;background:var(--n300);overflow:hidden}.track span{display:block;width:68%;height:100%;border-radius:inherit;background:var(--red)}.badges{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}.badge{min-height:42px;display:grid;place-items:center;padding:5px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:10px;font-weight:900;text-align:center}.data-layout{display:grid;grid-template-columns:1.1fr 1.15fr 1fr;gap:16px}table{width:100%;border-collapse:collapse;overflow:hidden;border:1px solid #E5E7EB;border-radius:8px;background:#fff;font-size:11px}th,td{padding:8px;border-bottom:1px solid #E5E7EB;text-align:left}th{background:#F9FAFB;font-weight:900}tr:last-child td{border-bottom:0}.list{display:grid;gap:6px}.list-item{display:grid;grid-template-columns:40px 1fr auto;gap:8px;align-items:center;min-height:42px;padding:5px;border:1px solid #E5E7EB;border-radius:8px;background:#fff;font-size:11px}.thumb{width:40px;height:32px;border-radius:6px;background:linear-gradient(135deg,#0F172A,#FF4D4F)}.empty-state{display:grid;justify-items:center;align-content:center;gap:6px;min-height:150px;text-align:center}.empty-state img{width:72px;height:54px;object-fit:contain;filter:grayscale(1) contrast(1.1)}.product-grid{display:grid;grid-template-columns:1.05fr 1.1fr 1.05fr;gap:14px}.product-card{position:relative;min-height:184px;padding:16px;overflow:hidden;border:1px solid var(--line);border-radius:var(--r8);background:#fff}.product-card.purple{background:linear-gradient(135deg,#F3EEFF,#FFFDF8)}.product-card.green{background:linear-gradient(135deg,#EFFBF4,#FFFDF8)}.product-card h3{margin:6px 0 8px;font-size:22px;line-height:1.12}.score{color:var(--red);font-size:24px;font-weight:900}.radar{width:100px;height:100px;margin:0 auto;background:conic-gradient(from 0deg,rgba(255,77,79,.2),rgba(255,77,79,.08),rgba(255,77,79,.24));clip-path:polygon(50% 0,96% 35%,78% 92%,22% 92%,4% 35%);border:2px solid var(--red)}.product-mascot{position:absolute;right:-6px;bottom:-14px;width:104px;max-height:132px;object-fit:contain;filter:drop-shadow(0 12px 14px rgba(13,15,18,.16))}.check-list{display:grid;gap:5px;margin:8px 0 10px;font-size:11px;font-weight:800}.check-list span::before{content:"✓";color:var(--green);margin-right:7px}.asset-library{margin-top:18px}.library-hero{padding:22px 24px;border:1px solid var(--line);border-radius:16px;background:rgba(255,253,248,.94);box-shadow:var(--shadow)}.library-hero h1{margin:0 0 8px;font-size:30px;line-height:1.15}.library-hero p{margin:0;color:var(--n600);font-size:14px;line-height:1.6}.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.toc a{padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:12px;font-weight:900}.asset-section{margin-top:12px;padding:18px;border:1px solid var(--line);border-radius:16px;background:rgba(255,253,248,.94);box-shadow:var(--shadow)}.section-head{align-items:flex-start;margin-bottom:14px}.section-head h2{margin:0 0 5px;font-size:16px}.section-head p{margin:0;color:var(--n600);font-size:12px;line-height:1.45}.section-head b{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:24px;border-radius:999px;background:var(--n100);color:var(--n600);font-size:11px}.asset-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.asset-card{margin:0;min-height:184px;padding:10px;display:grid;grid-template-rows:124px auto;gap:8px;border:1px solid var(--line);border-radius:10px;background:#fff;text-align:center;overflow:hidden}.asset-stage{position:relative;display:grid;place-items:center;overflow:hidden;border-radius:8px;background:#FFFDF8}.asset-stage::before{content:"";position:absolute;inset:18% 14%;border-radius:50%;background:radial-gradient(circle at 50% 60%,rgba(255,200,77,.34),rgba(255,200,77,.1) 48%,transparent 72%);filter:blur(5px)}.dark-stage{background:var(--dark)}.dark-stage::before{background:radial-gradient(circle,rgba(255,255,255,.16),transparent 70%)}.asset-stage img{position:relative;z-index:1;max-width:90%;max-height:90%;object-fit:contain}.asset-card strong{display:block;margin-bottom:5px;font-size:12px;line-height:1.25}.asset-card code{display:inline-block;max-width:100%;padding:2px 6px;border-radius:4px;background:var(--n100);color:var(--n600);font-family:var(--jr-font-mono);font-size:10px;line-height:1.25;word-break:break-all}
-.brand::after{content:"";position:absolute;right:30px;top:74px;width:172px;height:172px;border-radius:50%;background:radial-gradient(circle,rgba(255,200,77,.15),transparent 66%);filter:blur(2px)}.brand-logo{width:272px}.tagline-art{display:block;width:376px;max-width:62%;height:auto;margin:18px 0 8px -4px}.brand-mascot{right:42px;top:58px;width:166px;max-height:176px;z-index:2;filter:contrast(1.12) drop-shadow(0 16px 18px rgba(13,15,18,.18))}.brand-pill .pill-ico svg{width:20px;height:20px;stroke-width:2.2}.brand-pill strong{font-size:13px}.doodle.spark2{right:168px;top:55px;font-size:18px}.doodle.spark3{right:228px;top:132px;font-size:18px}.doodle.lines{right:32px;top:126px;font-size:28px;letter-spacing:3px;transform:rotate(15deg)}.buttons .squiggle{position:absolute;right:34px;top:22px;width:52px;height:34px}.buttons .trash-icon{width:16px;height:16px;vertical-align:-3px;margin-left:52px}.ui-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-width:214px}.ui-btn.text{justify-content:flex-start;min-width:190px}.colors .curve-arrow,.icons .corner-star,.progress .curve-arrow{position:absolute;pointer-events:none}.colors .curve-arrow{right:34px;bottom:86px;width:70px;height:70px}.icons .corner-star{right:22px;top:20px;width:48px;height:48px}.progress .curve-arrow{right:16px;bottom:12px;width:60px;height:60px}.mini-card{position:relative}.mini-card .tiny-icon{width:30px;height:30px;display:grid;place-items:center;border:1px solid #D6CEFF;border-radius:8px;background:var(--purple-soft);color:var(--purple);margin:2px 0 10px}.mini-card .tiny-icon svg{width:18px;height:18px}.starscore{position:absolute;right:10px;bottom:10px;color:var(--red-text);font-size:11px;font-weight:900}.badge{min-height:56px;gap:4px}.badge svg{width:25px;height:25px}.badge.purple svg{color:#6D5BD0}.badge.gold svg{color:#D68A00}.badge.blue svg{color:#2F73D9}.badge.red svg{color:#E35231}.badge.yellow svg{color:#F5A400}.product-card h3{font-size:23px}.product-card.purple .product-mascot{width:112px;right:4px;bottom:8px}.product-card.green .product-mascot{width:130px;right:-2px;bottom:10px}.meta-dots{display:flex;gap:14px;margin:10px 0 14px;font-size:11px;font-weight:800;color:var(--n600)}.meta-dots span{display:inline-flex;align-items:center;gap:4px}.meta-dots i{width:10px;height:10px;border:1px solid currentColor;border-radius:50%}.speech{position:absolute;right:12px;bottom:8px;max-width:178px;padding:8px 10px;border:1px solid var(--dark);border-radius:18px;background:#fff;font-size:11px;line-height:1.45;font-weight:800;transform:rotate(-4deg)}.radar-wrap{display:grid;grid-template-columns:1fr 128px;gap:8px;align-items:center}.axis-note{font-size:10px;color:var(--n600);line-height:1.9}.axis-note b{color:var(--dark)}
-.motion,.spacing,.elevation,.states{grid-column:span 6;min-height:238px}.rules{grid-column:span 12;min-height:238px}.motion-grid,.token-grid,.state-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.motion-demo,.token-card,.state-card,.rule-card{position:relative;min-height:74px;padding:12px;border:1px solid var(--line);border-radius:var(--r8);background:#fff;overflow:hidden}.motion-orbit{width:50px;height:50px;border:1px dashed var(--n300);border-radius:50%;display:grid;place-items:center}.motion-orbit::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--red);animation:jr-orbit 1.8s ease-in-out infinite}.motion-lift{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:8px;background:var(--dark);color:#fff;font-size:11px;font-weight:900;animation:jr-lift 2.2s ease-in-out infinite}.motion-spark{position:absolute;right:14px;top:12px;color:var(--yellow);font-size:28px;text-shadow:1px 1px 0 var(--dark);animation:jr-pop 1.6s cubic-bezier(.2,.8,.2,1) infinite}.motion-line{position:absolute;left:12px;right:12px;bottom:16px;height:4px;border-radius:999px;background:var(--n100);overflow:hidden}.motion-line::after{content:"";display:block;width:42%;height:100%;border-radius:inherit;background:var(--red);animation:jr-progress 2.4s ease-in-out infinite}.token-card b,.state-card b,.rule-card b{display:block;margin-bottom:6px;font-size:13px}.token-card code,.state-card code,.rule-card code{font-size:10px}.scale-row{display:flex;align-items:end;gap:6px;height:32px}.scale-row span{display:block;width:18px;background:var(--purple);border-radius:4px}.shadow-sample{height:42px;border-radius:8px;background:#fff;border:1px solid var(--line)}.shadow-sample.s1{box-shadow:0 4px 10px rgba(13,15,18,.06)}.shadow-sample.s2{box-shadow:0 10px 24px rgba(13,15,18,.10)}.shadow-sample.s3{box-shadow:0 18px 40px rgba(13,15,18,.16)}.state-card.disabled{opacity:.48}.state-card.loading::after{content:"";position:absolute;right:12px;top:12px;width:16px;height:16px;border:2px solid var(--n300);border-top-color:var(--red);border-radius:50%;animation:jr-spin .9s linear infinite}.state-card.focused{box-shadow:0 0 0 3px var(--jr-focus-ring);border-color:var(--purple)}.rules-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.rule-list{display:grid;gap:6px;margin:0;padding:0;list-style:none;font-size:11px;line-height:1.45;color:var(--n600);font-weight:800}.rule-list li::before{content:"";display:inline-block;width:6px;height:6px;margin-right:7px;border-radius:50%;background:var(--red);vertical-align:1px}@keyframes jr-orbit{0%,100%{transform:translateX(-12px) scale(.9)}50%{transform:translateX(12px) scale(1.08)}}@keyframes jr-lift{0%,100%{transform:translateY(0);box-shadow:0 6px 12px rgba(13,15,18,.12)}50%{transform:translateY(-4px);box-shadow:0 14px 22px rgba(13,15,18,.18)}}@keyframes jr-pop{0%,100%{transform:scale(.86) rotate(-8deg);opacity:.62}50%{transform:scale(1.08) rotate(8deg);opacity:1}}@keyframes jr-progress{0%,100%{transform:translateX(-10%);width:28%}50%{transform:translateX(120%);width:54%}}@keyframes jr-spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}@media(max-width:1100px){.board-grid{grid-template-columns:repeat(12,minmax(0,1fr))}.brand,.colors,.type,.buttons,.inputs,.chips,.icons,.nav,.cards,.feedback,.progress,.table,.product,.motion,.spacing,.elevation,.states,.rules{grid-column:span 12}.brand-mascot{opacity:.25}}@media(max-width:720px){.page{width:min(100vw - 20px,560px)}.topbar{align-items:flex-start;flex-direction:column}.toplinks{margin-left:0}.panel{padding:15px}.brand-logo{max-width:76%}.brand-word{font-size:34px}.brand-mascot{position:static;width:150px;opacity:1;margin:4px auto 0;display:block}.brand-pills,.color-grid,.neutral-row,.mini-cards,.data-layout,.product-grid,.badges,.type-head,.type-row,.form,.motion-grid,.token-grid,.state-grid,.rules-grid{grid-template-columns:1fr}.icon-grid{grid-template-columns:repeat(3,1fr)}.asset-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}}
-
-/* panel 19 · Zine 表达层 */
-.zine-panel{grid-column:span 24;min-height:auto}
-.zp-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px}
-.zp-card{position:relative;min-height:96px;padding:12px;border:1px solid var(--line);border-radius:var(--r8);background:#fff;overflow:hidden}
-.zp-card b{display:block;margin-bottom:8px;font-size:13px}
-.zp-block{font-family:'Anton',sans-serif;display:inline-block;background:var(--dark);color:var(--paper);padding:2px 10px 4px;transform:rotate(-1.2deg);font-size:22px;letter-spacing:.01em}
-.zp-hl{background:linear-gradient(transparent 58%,rgba(255,200,77,.75) 58%,rgba(255,200,77,.75) 92%,transparent 92%);padding:0 2px;font-weight:900;font-size:13px}
-.zp-stick{display:inline-block;font-size:11px;font-weight:900;background:var(--red);color:#fff;padding:3px 11px;border-radius:999px;transform:rotate(-2deg);box-shadow:0 4px 10px rgba(13,15,18,.14);margin:2px 4px 0 0}
-.zp-diecut{display:inline-block;font-weight:900;font-size:21px;color:var(--dark);transform:rotate(-4deg);text-shadow:-5px -5px 0 #fff,5px -5px 0 #fff,-5px 5px 0 #fff,5px 5px 0 #fff,-7px 0 0 #fff,7px 0 0 #fff,0 -7px 0 #fff,0 7px 0 #fff;filter:drop-shadow(0 3px 5px rgba(13,15,18,.2))}
-.zp-holo{position:relative;display:inline-grid;place-items:center;width:58px;height:58px;border-radius:50%;font-size:28px;background:conic-gradient(from 220deg,#f6c5db,#c5e2f6,#f6eec2,#cdf0d4,#dccff4,#f6c5db);box-shadow:0 4px 10px rgba(13,15,18,.14),inset 0 0 14px rgba(255,255,255,.55);transform:rotate(-6deg);margin-right:6px}
-.zp-holo::after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 28%,rgba(255,255,255,.8) 40%,transparent 52%,rgba(255,255,255,.45) 66%,transparent 78%);mix-blend-mode:screen}
-.zp-holo.sq{border-radius:9px}
-.zp-mq{background:var(--dark);color:var(--paper);overflow:hidden;border-radius:6px;transform:rotate(-.6deg)}
-.zp-mq .t{display:flex;width:max-content;animation:zp-mq 16s linear infinite}
-.zp-mq span{font-family:'Anton',sans-serif;font-size:12px;letter-spacing:.12em;padding:6px 0;white-space:nowrap}
-.zp-mq i{color:var(--red);font-style:normal;padding:0 10px}
-.zp-ghost{position:absolute;right:6px;bottom:-8px;font-family:'Anton',sans-serif;font-size:74px;line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(13,15,18,.09);pointer-events:none}
-@keyframes zp-mq{to{transform:translateX(-50%)}}
-@media(max-width:720px){.zp-grid{grid-template-columns:1fr}}
-@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
-
-/* ============================================================
-   v5 Neo-Brutalism skin — 统一对齐 curriculum 讲课 deck
-   黑 3px 边 + 直角 + 偏移硬阴影 + hover 位移 / Bricolage+DM Sans+Space Mono
-   ============================================================ */
-body{background:radial-gradient(circle at 24px 24px,rgba(0,0,0,.05) 0 1.4px,transparent 1.4px),var(--paper);background-size:30px 30px,auto;font-family:var(--jr-font-sans);color:var(--dark)}
-.title,.section-head,.section-head h2,.brand-word,.library-hero h1,.product-card h3,.aa,.metric,.score,.mini-card b,.zp-block,h1,h2,h3{font-family:var(--jr-font-heading);font-weight:800}
-.label,.swatch code,.neutral code,.en,.type-row span,.font-line,.count,.axis-note,code{font-family:var(--jr-font-mono)}
-.panel,.library-hero,.asset-section{background:var(--panel);border:var(--border);border-radius:0;box-shadow:var(--shadow)}
-.toplinks a{border:2px solid #000;border-radius:0;box-shadow:3px 3px 0 #000;background:#fff;font-family:var(--jr-font-mono);font-weight:700;transition:transform .12s,box-shadow .12s}
-.toplinks a:hover{transform:translate(3px,3px);box-shadow:0 0 0 #000}
-.toplinks a.primary{background:var(--dark);color:#fff}
-.num{background:var(--red);color:#000;border:2px solid #000;border-radius:0;box-shadow:none;font-family:var(--jr-font-heading)}
-.ui-btn{border:var(--border);border-radius:0;box-shadow:var(--shadow-sm);background:var(--dark);color:#fff;font-family:var(--jr-font-heading);transition:transform .12s,box-shadow .12s}
-.ui-btn:hover{transform:translate(3px,3px);box-shadow:0 0 0 #000}
-.ui-btn.outline{background:var(--yellow);color:#000}
-.ui-btn.text{border:0;box-shadow:none;background:transparent;color:var(--dark)}
-.ui-btn.text:hover{transform:none}
-.ui-btn.danger{border:0;box-shadow:none;background:transparent;color:var(--red-text)}
-.ui-btn.danger:hover{transform:none}
-.field,textarea,select{border:2px solid #000;border-radius:0;background:#fff;color:var(--dark);box-shadow:none}
-.field.focus{border-color:#000;box-shadow:4px 4px 0 var(--blue);color:#000}
-.tag{border:2px solid #000;border-radius:999px;background:var(--purple-soft);color:#000;font-weight:700}
-.tag.status.blue{background:var(--blue-soft);color:#0b4a78}
-.tag.status.green{background:var(--green-soft);color:#1f5e16}
-.tag.status.gray{background:var(--n100);color:var(--n600)}
-.tag.status.red{background:var(--red-soft);color:var(--red-text)}
-.tag.sm{background:#fff;color:#000}
-.box{border:3px solid #000;border-radius:0;box-shadow:4px 4px 0 #000}
-.box.blue{background:var(--blue)}
-.nbox{border:2px solid #000;border-radius:0}
-.type-table{border:3px solid #000;border-radius:0}
-.type-row{border-bottom:2px solid #000}
-.topnav,.tabs,.bottom-nav{border:2px solid #000;border-radius:0;background:#fff;box-shadow:3px 3px 0 #000}
-.tabs span,.bottom-nav span{border-radius:0}
-.tabs .active{background:var(--red);color:#000}
-.mini-card{border:3px solid #000;border-radius:0;background:#fff;box-shadow:5px 5px 0 #000;transition:transform .12s,box-shadow .12s}
-.mini-card:hover{transform:translate(3px,3px);box-shadow:0 0 0 #000}
-.mini-card:nth-child(2){background:var(--red-soft)}.mini-card:nth-child(3){background:var(--purple-soft)}.mini-card:nth-child(4){background:var(--yellow-soft)}
-.mini-card .tiny-icon{border:2px solid #000;border-radius:0;background:var(--purple-soft);color:#000}
-.cta{border:2px solid #000;border-radius:0;background:var(--dark);color:#fff;box-shadow:3px 3px 0 #000}
-.avatars span{border:2px solid #000;background:var(--dark)}
-.alert{border:2px solid #000;border-radius:0;box-shadow:3px 3px 0 #000}
-.alert.success{background:var(--green-soft);color:#1f5e16}
-.alert.warn{background:var(--yellow-soft);color:#7a5600}
-.alert.error{background:var(--red-soft);color:var(--red-text)}
-.alert.info{background:var(--blue-soft);color:#0b4a78}
-.bubble{border:2px solid #000;border-radius:50%;background:#fff;color:#000}
-.step.active .bubble{background:var(--red);color:#000}
-.steps::before{border-top:2px dashed #000}
-.track{border:2px solid #000;border-radius:999px;background:#fff;height:14px}
-.track span{background:var(--red);border-radius:0}
-.badge{border:2px solid #000;border-radius:0;background:#fff;box-shadow:3px 3px 0 #000}
-table{border:3px solid #000;border-radius:0}
-th{background:var(--yellow);border-bottom:2px solid #000;font-family:var(--jr-font-heading);color:#000}
-td{border-bottom:2px solid #000}
-.list-item{border:2px solid #000;border-radius:0;background:#fff;box-shadow:3px 3px 0 #000}
-.thumb{border:2px solid #000;border-radius:0;background:linear-gradient(135deg,var(--dark),var(--red))}
-.product-card{border:3px solid #000;border-radius:0;background:#fff;box-shadow:6px 6px 0 #000}
-.product-card.purple{background:var(--purple-soft)}
-.product-card.green{background:var(--green-soft)}
-.score{color:var(--red-text)}
-.radar{border:3px solid #000}
-.speech{border:2px solid #000;border-radius:0;box-shadow:3px 3px 0 #000}
-.toc a,.section-head b{border:2px solid #000;border-radius:0;background:#fff;font-family:var(--jr-font-mono)}
-/* 密集画廊 = 安静：细边 + 无静态阴影，hover 才浮起，让插画/内容说话 */
-.asset-card{border:1.5px solid #000;border-radius:0;box-shadow:none;transition:transform .12s,box-shadow .12s}
-.asset-card:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 #000}
-.asset-stage{border:1px solid rgba(0,0,0,.14);border-radius:0}
-.asset-card code{border:0;border-radius:0;background:var(--n100)}
-.section-head b{box-shadow:none}
-.toc a{box-shadow:none}
-.motion-demo,.token-card,.state-card,.rule-card{border:2px solid #000;border-radius:0;background:#fff;box-shadow:3px 3px 0 #000}
-.motion-lift{border:2px solid #000;border-radius:0;background:var(--dark)}
-.scale-row span{background:var(--purple);border-radius:0;border:1px solid #000}
-.shadow-sample{border:2px solid #000;border-radius:0;background:#fff}
-.shadow-sample.s1{box-shadow:2px 2px 0 #000}.shadow-sample.s2{box-shadow:4px 4px 0 #000}.shadow-sample.s3{box-shadow:7px 7px 0 #000}
-.state-card.focused{box-shadow:4px 4px 0 var(--blue);border-color:#000}
-.motion-line{border:1px solid #000;border-radius:0}
-.zp-card{border:2px solid #000;border-radius:0;background:#fff;box-shadow:3px 3px 0 #000}
-.zp-stick{border:1.5px solid #000}
-.underline{background:var(--yellow)}
-/* —— 09 卡片系统重设计 —— */
-.card-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.jcard{border:3px solid #000;background:#fff;box-shadow:5px 5px 0 #000;display:flex;flex-direction:column;overflow:hidden;transition:transform .12s,box-shadow .12s}
-.jcard:hover{transform:translate(3px,3px);box-shadow:0 0 0 #000}
-.jcard h4{margin:0;font-family:var(--jr-font-heading);font-size:14px;font-weight:800;line-height:1.15;color:var(--dark)}
-.jcard.course .cover{height:46px;background:repeating-linear-gradient(-45deg,var(--purple) 0 9px,#bf63da 9px 18px);border-bottom:3px solid #000;display:flex;align-items:center;justify-content:space-between;padding:0 8px}
-.cpill{font-family:var(--jr-font-mono);font-size:9px;font-weight:700;background:#fff;border:2px solid #000;padding:1px 6px;color:#000}
-.cpill.red{background:var(--red)}
-.jcard .cbody{padding:9px 10px;display:flex;flex-direction:column;gap:5px;flex:1}
-.jcard .ctag{align-self:flex-start;font-family:var(--jr-font-mono);font-size:9px;font-weight:700;background:var(--yellow);border:2px solid #000;padding:1px 7px;color:#000}
-.jcard .cmeta{display:flex;gap:10px;font-family:var(--jr-font-mono);font-size:10px;color:var(--n600);margin-top:auto}
-.jcard .cmeta b{color:var(--red-text)}
-.jcard .cfoot{display:flex;align-items:center;justify-content:space-between;border-top:2px solid #000;padding-top:7px;margin-top:3px}
-.jcard .price{font-family:var(--jr-font-heading);font-size:16px;font-weight:800;color:var(--dark)}
-.mini-btn{font-family:var(--jr-font-mono);font-size:10px;font-weight:700;background:var(--dark);color:#fff;border:2px solid #000;padding:4px 9px;white-space:nowrap;cursor:pointer}
-.mini-btn.dark{background:#000}
-.jcard.stat{padding:12px;justify-content:center;gap:7px;background:var(--blue-soft)}
-.jcard .slabel{font-family:var(--jr-font-mono);font-size:10px;font-weight:700;color:var(--n600)}
-.jcard .snum{font-family:var(--jr-font-mono);font-size:38px;font-weight:700;line-height:.95;color:#000}
-.jcard .trend{align-self:flex-start;font-family:var(--jr-font-mono);font-size:10px;font-weight:700;border:2px solid #000;padding:2px 7px;color:#0c3d05}
-.jcard .trend.up{background:var(--green)}
-.jcard.feat{padding:12px;gap:8px;background:var(--purple-soft)}
-.jcard .ficon{width:38px;height:38px;display:grid;place-items:center;background:#fff;border:2px solid #000;color:#000}
-.jcard .ficon svg{width:20px;height:20px}
-.jcard.feat p{margin:0;font-size:11px;line-height:1.45;color:var(--n900)}
-.jcard.cta-card{padding:12px;gap:6px;justify-content:center;background:var(--red)}
-.jcard.cta-card h4,.jcard.cta-card p{color:#000}
-.jcard.cta-card p{margin:0;font-size:11px;font-weight:600}
-.jcard.cta-card .mini-btn{align-self:flex-start;margin-top:3px}
-/* —— 08 导航重设计 —— */
-.navblock+.navblock{margin-top:14px}
-.nav .topnav{height:auto;padding:9px 12px;gap:16px}
-.nav-item{font-family:var(--jr-font-mono);font-size:11px;font-weight:700;color:var(--n600);position:relative;padding-bottom:3px}
-.nav-item.active{color:#000}
-.nav-item.active::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:3px;background:var(--red)}
-.tabs span{font-family:var(--jr-font-mono);font-weight:700}
-.botnav{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid #000;background:#fff;box-shadow:3px 3px 0 #000}
-.botnav .bn{display:grid;justify-items:center;gap:4px;padding:9px 2px;font-family:var(--jr-font-mono);font-size:10px;font-weight:700;color:var(--n600);border-right:2px solid #000}
-.botnav .bn:last-child{border-right:0}
-.botnav .bn svg{width:18px;height:18px}
-.botnav .bn.active{background:var(--yellow);color:#000}
-/* —— 12 表格/列表/空状态 layout 重排（table 顶部全宽 + 下方 list/empty 两栏）—— */
-.data-stack{display:flex;flex-direction:column;gap:14px}
-.data-row{display:grid;grid-template-columns:1.5fr 1fr;gap:14px}
-.data-block{min-width:0}
-.table .empty-state{height:100%;min-height:120px;border:2px dashed #000;border-radius:0;background:var(--n50);padding:14px;justify-content:center}
-/* —— 19 Zine showcase（克制框：细边 + hover 才出阴影，让 zine 元素当主角）—— */
-.zshow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;grid-auto-flow:dense}
-.zcell{position:relative;border:1.5px solid #000;border-radius:0;background:#fff;padding:14px;min-height:140px;overflow:hidden;display:flex;flex-direction:column;gap:10px;transition:transform .12s,box-shadow .12s}
-.zcell:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 #000}
-.zcell.wide{grid-column:span 2}
-.zlabel{font-family:var(--jr-font-mono);font-size:10px;font-weight:700;color:var(--n600)}
-@media(max-width:1100px){.zshow{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:720px){.zshow{grid-template-columns:1fr}.zcell.wide{grid-column:span 1}}
-/* —— 20 版式表达 / Layout Expression（讲课 deck 同款词汇）—— */
-.express{grid-column:span 24}
-.ex-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-bottom:14px}
-.eyebrow{display:inline-block;background:var(--dark);color:#fff;font-family:var(--jr-font-mono);font-size:11px;font-weight:700;letter-spacing:.04em;padding:5px 12px;margin-bottom:12px}
-.mark-title{font-family:var(--jr-font-heading);font-size:clamp(24px,2.6vw,34px);font-weight:800;line-height:1.12;margin:0 0 10px;color:var(--dark)}
-.mk{background:var(--yellow);padding:0 8px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.lede{color:var(--n600);font-size:14px;line-height:1.6;margin:0;max-width:560px}
-.cmp-card{border:3px solid #000;background:#fff;box-shadow:6px 6px 0 #000;padding:14px}
-.cmp-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:2px}
-.cmp-head b{font-family:var(--jr-font-heading);font-size:18px}
-.cmp-pill{font-family:var(--jr-font-mono);font-size:11px;font-weight:700;border:2px solid #000;padding:2px 10px;color:#000}
-.cmp-pill.good{background:var(--green)}.cmp-pill.bad{background:var(--red)}.cmp-pill.info{background:var(--blue)}
-.cmp-sub{color:var(--n600);font-size:12px;margin-bottom:8px}
-.cmp-rule{height:5px;width:48px;margin-bottom:10px}
-.cmp-rule.g{background:var(--green)}.cmp-rule.r{background:var(--red)}.cmp-rule.b{background:var(--blue)}
-.pro{color:#1f7a12;font-weight:700;font-size:12px;line-height:1.5;margin:0 0 6px}
-.con{color:var(--red-text);font-weight:700;font-size:12px;line-height:1.5;margin:0}
-.callout{position:relative;background:var(--dark);color:#fff;border:3px solid #000;box-shadow:6px 6px 0 #000;padding:16px 20px;margin-bottom:14px}
-.callout p{margin:6px 0 0;font-size:15px;font-weight:600;line-height:1.6}
-.zlabel.light{color:rgba(255,255,255,.6)}
-.kw-g{color:#7ED957;font-weight:800;font-family:var(--jr-font-mono)}
-.kw-b{color:#38B6FF;font-weight:800;font-family:var(--jr-font-mono)}
-.kw-r{color:#ff8a8a;font-weight:800;font-family:var(--jr-font-mono)}
-.code-note{font-family:var(--jr-font-mono);font-size:12px;color:var(--n600);margin:0}
-@media(max-width:1100px){.ex-grid{grid-template-columns:1fr}}
-/* —— 21 整页版式 / Slide Layouts —— */
-.slides{grid-column:span 24}
-.slide-demo{display:grid;grid-template-columns:1.15fr 1fr;gap:32px;align-items:start;background:var(--paper);border:2px solid #000;box-shadow:6px 6px 0 #000;padding:30px}
-.eyebrow.red{background:var(--red);color:#fff}
-.eyebrow.yellow{background:var(--yellow);color:#000}
-.hero-title{font-family:var(--jr-font-heading);font-weight:800;font-size:clamp(32px,4vw,56px);line-height:1.05;margin:14px 0 16px;color:var(--dark)}
-.hero-title.light{color:#fff}
-.sd-body{font-size:16px;line-height:1.7;color:var(--n600);max-width:560px;margin:0 0 16px}
-.sd-body b{color:var(--dark)}
-.conclusion{color:var(--red-text);font-weight:800;font-size:16px;line-height:1.5;margin:0}
-.sd-right{display:flex;flex-direction:column;gap:14px}
-.quote-card{border:3px solid #000;background:#fff;box-shadow:5px 5px 0 #000;padding:15px 17px}
-.qlabel{display:block;font-family:var(--jr-font-mono);font-size:11px;color:var(--n600);margin-bottom:6px}
-.quote-card b{display:block;font-family:var(--jr-font-heading);font-size:18px;color:var(--dark);margin-bottom:6px}
-.qsub{display:block;font-size:12px;color:var(--n600)}
-.sd-hl{margin-bottom:0}
-.hl-y{color:var(--yellow);font-weight:800}
-/* 深色整页 */
-.slide-demo.dark{display:block;background:var(--dark);border-color:#000;color:#fff}
-.slide-demo.dark .hero-title{font-size:clamp(28px,3.4vw,46px);margin:12px 0 20px}
-.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
-.trio-card{background:#fff;border:3px solid #000;box-shadow:5px 5px 0 rgba(0,0,0,.55);padding:16px}
-.tlabel{font-family:var(--jr-font-mono);font-size:12px;font-weight:700;letter-spacing:.08em;display:block;margin-bottom:6px}
-.tlabel.r{color:var(--red)}.tlabel.b{color:#1f8fd0}.tlabel.g{color:#3a9e23}.tlabel.o{color:#c96a14}
-.trio-card b{display:block;font-family:var(--jr-font-heading);font-size:23px;color:var(--dark);margin-bottom:8px}
-.trio-card p{font-size:13px;line-height:1.6;color:var(--n600);margin:0 0 10px}
-.eg{font-family:var(--jr-font-mono);font-size:11px;line-height:1.5;color:var(--n600);background:var(--n100);border-left:3px solid var(--n300);padding:8px 10px}
-.trio-card:nth-child(1) .eg{border-left-color:var(--red)}
-.trio-card:nth-child(2) .eg{border-left-color:#38B6FF}
-.trio-card:nth-child(3) .eg{border-left-color:#7ED957}
-.dark-callout{background:#1c2340;border:2px solid #000;border-left:5px solid var(--red);box-shadow:4px 4px 0 rgba(0,0,0,.5);padding:12px 16px;font-size:14px;line-height:1.6;color:#e3e3ee;margin-bottom:14px}
-.dark-callout b{color:#fff}
-.dark-conclusion{text-align:center;color:var(--yellow);font-weight:800;font-size:15px;margin:0}
-.flow3{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:center;margin-bottom:16px}
-.flow-card{background:#161d38;border:2px solid #000;border-right:5px solid #000;box-shadow:4px 4px 0 rgba(0,0,0,.5);padding:14px}
-.flow-card.edge-g{border-right-color:var(--green)}.flow-card.edge-o{border-right-color:var(--orange)}.flow-card.edge-b{border-right-color:var(--blue)}
-.fc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
-.fc-head b{font-family:var(--jr-font-heading);font-size:15px;color:#fff}
-.flow-card p{font-size:12px;line-height:1.5;color:#b9b9c8;margin:0}
-.flow-arrow{color:var(--yellow);font-weight:800;font-size:20px;font-family:var(--jr-font-mono)}
-@media(max-width:1100px){.slide-demo{grid-template-columns:1fr}.trio{grid-template-columns:1fr}.flow3{grid-template-columns:1fr}.flow-arrow{transform:rotate(90deg);justify-self:center}}
-/* —— 13 section cards 带牛小匠：补色板 + speech 不压吉祥物 —— */
-.product-grid.six{grid-template-columns:repeat(3,1fr);gap:14px}
-.product-card{min-height:190px}
-.product-card.yellow{background:var(--yellow-soft)}
-.product-card.blue{background:var(--blue-soft)}
-.product-card.dark{background:var(--dark);color:#fff}
-.product-card.dark .label{color:#cfcfda}
-.product-card.dark h3{color:#fff}
-.product-card.dark .small{color:#cfcfda}
-.product-card.dark .cta{background:var(--yellow);color:#000}
-.product-mascot.sm{width:86px}
-.product-card .speech{right:8px;bottom:auto;top:40px;max-width:122px}
-.product-card.dark .speech{background:#fff;color:#000}
-/* —— 22 表单控件 + 浮层 —— */
-.forms{grid-column:span 24}
-.fc-rows{display:flex;flex-direction:column;gap:11px}
-.opt{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600;color:var(--dark);cursor:pointer}
-.nb-check{width:20px;height:20px;border:2px solid #000;background:#fff;display:inline-grid;place-items:center;font-size:13px;font-weight:900;color:#fff;flex:none;line-height:1}
-.nb-check.on{background:#000}
-.nb-check.ind{background:var(--yellow);color:#000}
-.nb-radio{width:20px;height:20px;border:2px solid #000;background:#fff;display:inline-grid;place-items:center;flex:none}
-.nb-radio.on::after{content:"";width:10px;height:10px;background:var(--red)}
-.nb-toggle{width:44px;height:24px;border:2px solid #000;background:#fff;display:inline-flex;align-items:center;padding:2px;flex:none}
-.nb-toggle i{width:16px;height:16px;background:#000;display:block;transition:transform .15s}
-.nb-toggle.on{background:var(--green)}
-.nb-toggle.on i{transform:translateX(18px)}
-.nb-slider{position:relative;height:10px;border:2px solid #000;background:#fff}
-.nb-slider .fill{position:absolute;left:0;top:0;bottom:0;width:65%;background:var(--red)}
-.nb-slider .knob{position:absolute;left:65%;top:50%;transform:translate(-50%,-50%);width:18px;height:18px;border:2px solid #000;background:var(--yellow)}
-.nb-stepper{display:inline-flex;border:2px solid #000;box-shadow:3px 3px 0 #000}
-.nb-stepper button{width:32px;height:32px;border:0;background:var(--dark);color:#fff;font-size:16px;font-weight:900;cursor:pointer;line-height:1}
-.nb-stepper span{width:42px;display:grid;place-items:center;font-family:var(--jr-font-mono);font-weight:700;border-left:2px solid #000;border-right:2px solid #000}
-.nb-select{display:flex;align-items:center;justify-content:space-between;gap:8px;height:38px;padding:0 12px;border:2px solid #000;background:#fff;box-shadow:3px 3px 0 #000;font-size:13px;font-weight:600;color:var(--dark);cursor:pointer}
-.nb-select svg{width:16px;height:16px;flex:none}
-.nb-menu{border:2px solid #000;background:#fff;box-shadow:4px 4px 0 #000;padding:4px;display:flex;flex-direction:column}
-.nb-menu a{padding:7px 10px;font-size:13px;font-weight:600;color:var(--dark);cursor:pointer}
-.nb-menu a:hover{background:var(--n100)}
-.nb-menu a.active{background:var(--yellow)}
-.nb-menu a.danger{color:var(--red-text)}
-.menu-div{height:2px;background:#000;margin:4px 0}
-.nb-ac-input{height:38px;padding:0 12px;border:2px solid #000;background:#fff;box-shadow:3px 3px 0 #000;display:flex;align-items:center;font-family:var(--jr-font-mono);font-size:13px;color:var(--dark)}
-.caret-blink{display:inline-block;width:2px;height:14px;background:#000;margin-left:1px;animation:cb 1s steps(1) infinite}
-@keyframes cb{50%{opacity:0}}
-.nb-ac-list{margin-top:6px;border:2px solid #000;background:#fff;box-shadow:4px 4px 0 #000;padding:4px}
-.nb-ac-list a{display:block;padding:7px 10px;font-size:13px;cursor:pointer;color:var(--n600)}
-.nb-ac-list a:hover{background:var(--n100)}
-.nb-ac-list a b{color:#000;background:var(--yellow);padding:0 1px;font-weight:700}
-.nb-tip-wrap{position:relative;display:inline-block}
-.nb-tip{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);white-space:nowrap;background:#000;color:#fff;font-size:11px;font-weight:700;padding:5px 9px}
-.nb-tip::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:#000}
-.nb-page{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.nb-page button{min-width:32px;height:32px;border:2px solid #000;background:#fff;font-weight:700;font-family:var(--jr-font-mono);cursor:pointer}
-.nb-page button.on{background:var(--red);color:#000;box-shadow:2px 2px 0 #000}
-.nb-page span{font-family:var(--jr-font-mono);color:var(--n600)}
-/* 修原生 select 的丑箭头 —— 统一自定义 caret */
-select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='4 6 8 10 12 6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:34px}
-/* 牛小匠白描边（深色背景用）—— 8 方向 drop-shadow 沿透明 PNG 剪影描边，不改图片 */
-.product-mascot.outline,.mascot-outline{filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(1.5px 1.5px 0 #fff) drop-shadow(-1.5px 1.5px 0 #fff) drop-shadow(1.5px -1.5px 0 #fff) drop-shadow(-1.5px -1.5px 0 #fff)}
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>匠人 JR Craft 设计系统</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="tokens/jr-craft.css">
+<link rel="stylesheet" href="styles/jr-craft.css">
+<style>
+/* showcase-only chrome; components come from styles/jr-craft.css */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+.toc { position: sticky; top: 0; z-index: 10; background: rgba(255, 254, 247, 0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--jc-hairline); }
+.toc .jc-container { display: flex; flex-wrap: wrap; gap: 4px 18px; padding-block: 12px; font-size: 14px; font-weight: 700; }
+.toc a { color: var(--jc-ink-soft); text-decoration: none; }
+.toc a:hover { color: var(--jc-coral-deep); }
+.demo-label { font-size: 13px; color: var(--jc-slate); margin-bottom: 10px; }
+.grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.stack { display: flex; flex-direction: column; gap: 40px; }
+.table-wrap { overflow-x: auto; background: var(--jc-canvas-pure); border-radius: var(--jc-r-card); box-shadow: var(--jc-shadow-card); }
+table.ref { border-collapse: collapse; width: 100%; font-size: 14px; }
+table.ref th, table.ref td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--jc-hairline); vertical-align: top; }
+table.ref th { font-size: 12px; color: var(--jc-slate); }
+table.ref tr:last-child td { border-bottom: 0; }
+table.ref code { font-family: var(--jc-font-mono); font-size: 12px; background: var(--jc-surface); border-radius: 6px; padding: 1px 6px; }
+.sw { display: inline-block; width: 20px; height: 20px; border-radius: 6px; vertical-align: middle; margin-right: 6px; border: 1px solid rgba(31,27,45,0.08); }
+.swatch { padding: 16px; gap: 6px; }
+.swatch .chip { height: 48px; border-radius: 12px; border: 1px solid rgba(31,27,45,0.06); }
+.type-row { padding: 18px 0; border-bottom: 1px solid var(--jc-hairline); }
+.type-row:last-child { border-bottom: 0; }
+/* materials preview: fixed-canvas frames scaled with container units; at native size they equal --jc-fs-slide-* / --jc-fs-poster-* */
+.jc-material-row { display: grid; gap: 28px; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; }
+.jc-material { margin: 0; display: flex; flex-direction: column; gap: 10px; container-type: inline-size; }
+.jc-slide, .jc-poster { position: relative; overflow: hidden; box-shadow: var(--jc-shadow-card); }
+.jc-slide { aspect-ratio: 16 / 9; border-radius: var(--jc-r-card); background: var(--jc-canvas); padding: 4.2cqw 5cqw; display: flex; flex-direction: column; gap: 2.4cqw; }
+.jc-slide__top, .jc-poster__top { display: flex; justify-content: space-between; align-items: center; }
+.jc-slide__top .jc-kicker { font-size: 1.15cqw; }
+.jc-slide__logo { height: 2.6cqw; width: auto; }
+.jc-slide__title { margin: 0; font-family: var(--jc-font-heading); font-size: 3.75cqw; line-height: 1.12; letter-spacing: -0.02em; }
+.jc-slide__cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6cqw; margin-top: auto; }
+.jc-slide__card { border-radius: 1.6cqw; padding: 1.8cqw; font-size: 1.46cqw; line-height: 1.45; color: var(--jc-on-gradient); }
+.jc-slide__card p { margin: 0.8cqw 0 0; font-weight: 700; }
+.jc-slide__card--coral { background: var(--jc-grad-coral); } .jc-slide__card--sky { background: var(--jc-grad-sky); } .jc-slide__card--mint { background: var(--jc-grad-mint); }
+.jc-slide__tag { display: inline-block; padding: 0.3cqw 1cqw; border-radius: var(--jc-r-pill); background: rgba(255,255,255,0.25); font-size: 1.15cqw; font-weight: 700; }
+.jc-poster { aspect-ratio: 1242 / 1660; border-radius: var(--jc-r-tile); background: var(--jc-night); color: var(--jc-on-night); padding: 7cqw; display: flex; flex-direction: column; gap: 3.4cqw; background-image: radial-gradient(rgba(255,255,255,0.10) 1px, transparent 1px); background-size: 5cqw 5cqw; }
+.jc-poster__logo { height: 7cqw; width: auto; }
+.jc-poster__top .jc-kicker { color: var(--jc-sky); font-size: 2.4cqw; }
+.jc-poster__eyebrow { margin: auto 0 0; font-size: 3.2cqw; font-weight: 700; color: var(--jc-sunshine); }
+.jc-poster__title { margin: 0; font-family: var(--jc-font-heading); font-size: 9cqw; line-height: 1.1; letter-spacing: -0.02em; }
+.jc-poster__meta { margin: 0; font-size: 3.2cqw; color: var(--jc-on-night-muted); }
+.jc-poster__cta { align-self: flex-start; padding: 2cqw 4.4cqw; border-radius: var(--jc-r-pill); background: var(--jc-primary); color: var(--jc-on-primary); font-weight: 700; font-size: 3.4cqw; }
+.jc-logo-tile { margin: 0; gap: 14px; }
+.jc-logo-tile__stage { display: grid; place-items: center; height: 120px; border-radius: var(--jc-r-tile); background: var(--jc-canvas); }
+.jc-logo-tile__stage--night { background: var(--jc-night); }
+.jc-logo-tile__stage img { max-width: 80%; max-height: 56px; }
+.jc-logo-tile figcaption { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+@media (max-width: 760px) { .jc-material-row { grid-template-columns: 1fr; } }
 </style>
-<style id="jr-soft-craft-v6">
-/* v6 convergence preview — one JR identity, three expression levels. */
-:root{
-  --craft-canvas:var(--jr-craft-canvas);
-  --craft-surface:rgba(255,255,255,.88);
-  --craft-ink:var(--jr-craft-ink);
-  --craft-muted:var(--jr-craft-muted);
-  --craft-line:var(--jr-craft-line);
-  --craft-coral:var(--jr-craft-coral);
-  --craft-pink:var(--jr-craft-pink);
-  --craft-yellow:var(--jr-craft-yellow);
-  --craft-lime:var(--jr-craft-lime);
-  --craft-sky:var(--jr-craft-sky);
-  --craft-violet:var(--jr-craft-violet);
-  --dark:var(--jr-craft-ink);
-  --red:var(--jr-craft-coral);
-  --yellow:var(--jr-craft-yellow);
-  --green:var(--jr-craft-lime);
-  --blue:var(--jr-craft-sky);
-  --purple:var(--jr-craft-violet);
-  --craft-shadow:0 2px 8px rgba(23,24,47,.05),0 18px 46px rgba(23,24,47,.09);
-  --craft-shadow-hover:0 4px 10px rgba(23,24,47,.06),0 26px 58px rgba(23,24,47,.13);
-  --craft-radius:24px;
-  --craft-radius-inner:16px;
-  --craft-outline:1px solid var(--craft-line);
-}
-body{
-  background:
-    radial-gradient(circle at 8% 6%,rgba(247,143,180,.22),transparent 24rem),
-    radial-gradient(circle at 92% 18%,rgba(154,136,234,.18),transparent 28rem),
-    linear-gradient(rgba(23,24,47,.045) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(23,24,47,.045) 1px,transparent 1px),
-    var(--craft-canvas);
-  background-size:auto,auto,40px 40px,40px 40px,auto;
-  color:var(--craft-ink);
-}
-.page{width:min(1480px,calc(100vw - 40px));padding-top:18px}
-.topbar{padding:12px 14px;margin-bottom:14px;border:1px solid rgba(233,223,210,.82);border-radius:18px;background:rgba(255,250,242,.82);box-shadow:0 8px 30px rgba(23,24,47,.06)}
-.topbar strong::after{content:" · Soft Craft v6";color:var(--craft-coral)}
-.toplinks a{border:1px solid var(--craft-line);border-radius:999px;box-shadow:none;background:rgba(255,255,255,.78);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
-.toplinks a:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(23,24,47,.09);border-color:#d9c9bb}
-.toplinks a.primary{border:0;background:linear-gradient(110deg,#ff734f,#f45279 52%,#8a6ce5);color:#fff;box-shadow:0 9px 22px rgba(244,82,121,.22)}
-.system-intro{position:relative;overflow:hidden;margin:0 0 14px;padding:34px 36px;border:1px solid rgba(255,255,255,.86);border-radius:32px;background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(255,246,238,.9));box-shadow:var(--craft-shadow)}
-.system-intro::before{content:"";position:absolute;width:360px;height:360px;right:-90px;top:-180px;border-radius:50%;background:linear-gradient(135deg,rgba(247,143,180,.58),rgba(154,136,234,.5));filter:blur(2px)}
-.system-intro::after{content:"";position:absolute;width:210px;height:210px;right:190px;bottom:-150px;border-radius:50%;background:rgba(185,231,75,.45)}
-.system-intro__content{position:relative;z-index:1;max-width:900px}
-.system-kicker{display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;padding:7px 12px;border:2px solid var(--craft-ink);border-radius:999px;background:var(--craft-yellow);box-shadow:4px 4px 0 rgba(23,24,47,.92);font:700 11px/1 var(--jr-font-mono);letter-spacing:.08em;text-transform:uppercase;transform:rotate(-1deg)}
-.system-intro h1{max-width:820px;margin:0;font:800 clamp(38px,5vw,74px)/.98 var(--jr-font-heading);letter-spacing:-.045em}
-.system-intro h1 span{background:linear-gradient(100deg,#ff734f,#f45279 52%,#8a6ce5);background-clip:text;-webkit-background-clip:text;color:transparent}
-.system-intro p{max-width:700px;margin:18px 0 24px;color:var(--craft-muted);font-size:16px;line-height:1.7;font-weight:600}
-.expression-switch{display:flex;flex-wrap:wrap;gap:10px}
-.expression-switch button{min-height:42px;padding:0 17px;border:1px solid var(--craft-line);border-radius:999px;background:#fff;color:var(--craft-ink);font-weight:800;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
-.expression-switch button:hover{transform:translateY(-2px)}
-.expression-switch button[aria-pressed="true"]{border:2px solid var(--craft-ink);background:var(--craft-pink);box-shadow:4px 4px 0 var(--craft-ink)}
-.expression-note{margin-top:14px!important;font:700 11px/1.5 var(--jr-font-mono)!important;color:var(--craft-muted)!important}
-.board-grid{gap:14px}
-.panel,.library-hero,.asset-section{border:var(--craft-outline);border-radius:var(--craft-radius);background:var(--craft-surface);box-shadow:var(--craft-shadow);backdrop-filter:blur(12px)}
-.panel{padding:19px 21px;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
-.panel:hover{transform:translateY(-3px);box-shadow:var(--craft-shadow-hover);border-color:#ddcebf}
-.title,.section-head{color:var(--craft-ink)}
-.num{border:0;border-radius:999px;background:var(--craft-coral);color:#fff;box-shadow:0 6px 14px rgba(255,104,84,.24)}
-.box,.nbox{border-radius:12px!important;border:1px solid rgba(23,24,47,.08)!important;box-shadow:0 10px 28px color-mix(in srgb,currentColor 18%,transparent)!important}
-.box.dark{background:var(--craft-ink)}.box.red{background:var(--craft-coral)}.box.yellow{background:var(--craft-yellow)}.box.green{background:var(--craft-lime)}.box.blue{background:var(--craft-sky)}.box.purple{background:var(--craft-violet)}
-.type-table,.topnav,.tabs,.bottom-nav,.botnav,.field,textarea,select,.alert,.badge,.list-item,table{border:1px solid var(--craft-line)!important;border-radius:12px!important;box-shadow:none!important}
-.ui-btn{border:0;border-radius:999px;box-shadow:0 9px 20px rgba(23,24,47,.18);transition:transform .18s ease,box-shadow .18s ease}
-.ui-btn:hover{transform:translateY(-2px);box-shadow:0 13px 24px rgba(23,24,47,.22)}
-.ui-btn.outline{border:1px solid var(--craft-line);background:#fff;color:var(--craft-ink);box-shadow:0 8px 18px rgba(23,24,47,.08)}
-.tag{border:1px solid #d9ceef;border-radius:999px;box-shadow:none}
-.mini-card,.jcard,.product-card,.motion-demo,.token-card,.state-card,.rule-card,.zp-card,.cmp-card,.asset-card,.zcell{border:1px solid var(--craft-line);border-radius:var(--craft-radius-inner);background:#fff;box-shadow:0 8px 22px rgba(23,24,47,.07);transition:transform .2s ease,box-shadow .2s ease}
-.mini-card:hover,.jcard:hover,.product-card:hover,.asset-card:hover,.zcell:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(23,24,47,.12)}
-.mini-card:nth-child(2),.jcard.cta-card{background:#fff0f6}.mini-card:nth-child(3),.jcard.feat{background:#f3efff}.mini-card:nth-child(4){background:#fff7d9}.jcard.stat{background:#eaf6ff}
-.cpill,.jcard .ctag,.mini-btn,.cmp-pill{border:1.5px solid var(--craft-ink);border-radius:999px;box-shadow:none}
-.sticker,.zp-stick{border:2px solid var(--craft-ink)!important;border-radius:999px!important;box-shadow:4px 4px 0 var(--craft-ink)!important}
-.shadow-sample{border:1px solid var(--craft-line);border-radius:12px}.shadow-sample.s1{box-shadow:0 4px 12px rgba(23,24,47,.06)}.shadow-sample.s2{box-shadow:0 12px 28px rgba(244,82,121,.18)}.shadow-sample.s3{box-shadow:7px 7px 0 var(--craft-violet)}
-.asset-stage{border-radius:14px;background:#fffaf2}.asset-card code{border-radius:999px;background:#f5efe7}
-body[data-expression="product"]{--craft-radius:28px;--craft-radius-inner:18px;--craft-outline:1px solid var(--craft-line);--craft-shadow:0 2px 8px rgba(23,24,47,.04),0 18px 46px rgba(23,24,47,.08)}
-body[data-expression="editorial"]{--craft-radius:22px;--craft-radius-inner:14px;--craft-outline:1.5px solid rgba(23,24,47,.34);--craft-shadow:5px 6px 0 rgba(105,191,240,.72),0 14px 34px rgba(23,24,47,.07)}
-body[data-expression="editorial"] .panel:nth-child(3n+2){--craft-shadow:5px 6px 0 rgba(247,143,180,.62),0 14px 34px rgba(23,24,47,.07)}
-body[data-expression="editorial"] .panel:nth-child(3n){--craft-shadow:5px 6px 0 rgba(185,231,75,.62),0 14px 34px rgba(23,24,47,.07)}
-body[data-expression="campaign"]{--craft-radius:14px;--craft-radius-inner:10px;--craft-outline:2px solid var(--craft-ink);--craft-shadow:7px 8px 0 var(--craft-ink)}
-body[data-expression="campaign"] .panel:hover{transform:translate(3px,3px);box-shadow:3px 4px 0 var(--craft-ink)}
-@media(max-width:720px){.page{width:min(100vw - 20px,560px)}.system-intro{padding:26px 22px;border-radius:24px}.system-intro h1{font-size:42px}.system-intro::before{right:-230px}.system-intro p{font-size:15px}.expression-switch{display:grid;grid-template-columns:1fr}.expression-switch button{width:100%}}
-</style></head>
-<body><main class="page"><nav class="topbar" aria-label="Brand navigation"><img src="assets/logo/logo-official-black.svg" alt="JR Academy" /><strong>Brand Board · 完整资产库</strong><div class="toplinks"><a class="primary" href="#brand-board">22 模块规范</a><a href="#motion-system">动效规范</a><a href="assets.html">完整图片资产库</a><a href="#asset-library">本页资产摘要</a><a href="#asset-04">牛小匠</a><a href="#asset-13">Chibi</a></div></nav>
-<section class="system-intro" aria-labelledby="soft-craft-title">
-  <div class="system-intro__content">
-    <span class="system-kicker">JR Soft Craft · 统一提案</span>
-    <p><a href="#learning-workspace">已认可的学习中心风格 · Product 白底工作区 ↓</a></p>
-    <h1 id="soft-craft-title">柔和，但仍然有<span>匠人的骨头</span></h1>
-    <p>借用 Airbotix 的暖纸感、圆角和品牌色柔影；保留 JR 的深墨色、珊瑚渐变、粗标题与少量贴纸式硬阴影。不是第四套风格，而是一套系统的三个表达强度。</p>
-    <div class="expression-switch" role="group" aria-label="设计表达强度">
-      <button type="button" data-expression="product">Product · 官网 / 产品</button>
-      <button type="button" data-expression="editorial" aria-pressed="true">Editorial · 内容 / 课件</button>
-      <button type="button" data-expression="campaign">Campaign · 海报 / 活动</button>
-    </div>
-    <p class="expression-note" id="expression-note">当前：Editorial — 细深色描边、14–22px 圆角、彩色错位影，接近参考截图但保持 JR 品牌色。</p>
-  </div>
-</section>
-<link rel="stylesheet" href="styles/learning-workspace.css" />
-<section id="learning-workspace" class="learning-spec" aria-labelledby="learning-spec-title">
-  <header class="learning-spec-heading">
-    <span class="learning-eyebrow">PRODUCT / 学习工作区 · 2026-09-07 用户认可</span>
-    <h2 id="learning-spec-title">白底有秩序，内容有区别。</h2>
-    <p>学习中心的固定 Product 范例，不随上方表达强度切换。规范示意，不是实时课表或个人学习数据。</p>
-    <a href="#learning-rules">查看落地规则 ↓</a>
-  </header>
-  <div class="learning-example">
-    <div class="learning-topbar"><img src="assets/logo/logo-official-black.svg" alt="匠人学院 JR Academy" width="132" height="40" /><span>学习空间</span><span class="learning-topbar-tools">搜索 · AI · 我的</span></div>
-    <div class="learning-welcome">
-      <div><span class="learning-eyebrow">JR ACADEMY / 首页</span><h3>你的课程，都在这里。</h3><p>先看本周课表，再继续学习。</p></div>
-      <img src="assets/mascot/official/03-laptop-code-bubble.png" width="160" height="160" alt="" loading="lazy" />
-    </div>
-    <section class="learning-schedule" aria-label="课表结构示意">
-      <div class="learning-section-title"><h4>本周课程</h4><span>班级与周切换</span></div>
-      <p>真实班级 · 当地时区 · 本周课时</p>
-      <div class="learning-lesson"><strong>课时标题与上课时间</strong><p>有排课展示课时；没有排课、没有报名、加载失败分别说明。</p><span class="learning-action">进入课堂 →</span></div>
-      <div class="learning-shortcuts"><span>课程资料</span><span>课堂作业</span><span>课程回放</span></div>
-    </section>
-    <div class="learning-content-grid">
-      <section class="learning-focus"><span class="learning-eyebrow">继续学习</span><h4>接着学，也动手做。</h4><p>重点区域只保留一个清楚的学习入口。</p><span class="learning-action">继续学习 →</span></section>
-      <section class="learning-explore"><h4>找到下一个学习方向。</h4><p>课程、路径和工具按目标归类。</p><img src="assets/mascot/official/04-thinking.png" width="100" height="100" alt="" loading="lazy" /></section>
-    </div>
-    <section class="learning-journey"><h4>你的学习记录</h4><div><span>学习历史 ↗</span><span>我的路线 ↗</span><span>学习计划 ↗</span></div></section>
-    <div class="learning-dock" aria-label="五项底部导航结构示意，非交互控件"><strong>首页</strong><span>探索</span><span>学习</span><span>实战</span><span>我的</span></div>
-  </div>
-  <div id="learning-rules" class="learning-rules">
-    <article><h3>01 / 一套品牌语言</h3><p>白底、深墨、珊瑚按钮；Bricolage 标题＋DM Sans 正文＋中文字体兜底。官方牛小匠与单条黄笔刷点缀，不混人物体系。</p></article>
-    <article><h3>02 / 内容决定布局</h3><p>课表是时间与课时；课程是封面书架；实战是项目入口；资料是紧凑目录；学习记录是开放列表。不是每个 section 换个颜色就结束。</p></article>
-    <article><h3>03 / 两端同一导航</h3><p>桌面和手机都保留五项底部导航，不加侧边主导航。手机单列重排、标题插画不重叠、底部预留安全空间。</p></article>
-    <article><h3>04 / 不用装饰掩盖状态</h3><p>真实班级和数据，明确空态与错误；160ms 轻入场，尊重 reduced-motion。视觉认可不等于稳定性验收或已部署。</p></article>
-  </div>
-</section>
-<link rel="stylesheet" href="styles/illustration-lab.css" />
-<section id="illustration-lab" aria-labelledby="illustration-lab-title"></section>
-<script src="scripts/illustration-lab.js" defer></script>
-<section id="brand-board" class="board-grid">
-<section class="panel brand"><header class="title"><span class="num">01</span><span>品牌头部</span><span class="en">/ Brand</span></header><img class="brand-logo" src="assets/logo/logo-official-black.svg" alt="匠人学院 JR Academy" /><img class="tagline-art" src="assets/logo/tagline-xueai-laijiangren.png" alt="学 AI 来匠人单独标语素材" /><p class="brand-copy">系统化 AI 学习与职业成长平台，陪你从入门到精通，用 AI 改变未来。</p><div class="brand-pills"><div class="brand-pill"><span class="pill-ico p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span><strong>体系化课程</strong><span>系统学习路径</span></span></div><div class="brand-pill"><span class="pill-ico y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></span><span><strong>AI 实战项目</strong><span>学以致用</span></span></div><div class="brand-pill"><span class="pill-ico g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15v3M12 11v7M17 7v11"/></svg></span><span><strong>职业赋能</strong><span>能力进阶</span></span></div><div class="brand-pill"><span class="pill-ico r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg></span><span><strong>陪伴式成长</strong><span>社群与教练</span></span></div></div><img class="brand-mascot" src="assets/mascot/heads/01-default.png" alt="牛小匠头像" /><span class="doodle" style="right:34px;top:34px;font-size:32px;color:var(--yellow);text-shadow:1px 1px 0 var(--dark);">✦</span><span class="doodle spark2">✦</span><span class="doodle spark3">· ·</span><span class="doodle lines">⌁</span></section>
-<section class="panel colors"><header class="title"><span class="num">02</span><span>颜色系统</span><span class="en">/ Colors</span></header><div class="color-grid"><div class="swatch"><div class="box dark"></div><strong>深墨 / Ink</strong><code>#17182F</code></div><div class="swatch"><div class="box red"></div><strong>匠红 / Coral</strong><code>#FF6854</code></div><div class="swatch"><div class="box yellow"></div><strong>暖黄 / Yellow</strong><code>#FFD65A</code></div><div class="swatch"><div class="box green"></div><strong>青柠 / Lime</strong><code>#B9E74B</code></div><div class="swatch"><div class="box blue"></div><strong>天蓝 / Sky</strong><code>#69BFF0</code></div><div class="swatch"><div class="box purple"></div><strong>AI 紫 / Violet</strong><code>#9A88EA</code></div></div><div class="neutral-row"><div class="neutral"><div class="nbox" style="background:#17182f"></div><strong>墨色 900</strong><code>#17182F</code></div><div class="neutral"><div class="nbox" style="background:#676273"></div><strong>暖灰 600</strong><code>#676273</code></div><div class="neutral"><div class="nbox" style="background:#e9dfd2"></div><strong>暖边 300</strong><code>#E9DFD2</code></div><div class="neutral"><div class="nbox" style="background:#f5efe7"></div><strong>纸面 100</strong><code>#F5EFE7</code></div><div class="neutral"><div class="nbox" style="background:#fffaf2"></div><strong>画布 50</strong><code>#FFFAF2</code></div></div><svg class="curve-arrow" viewBox="0 0 80 80" fill="none"><path d="M62 18c-17 1-29 8-28 19 1 9 13 11 17 4 5-8-5-18-18-8-10 8-15 18-16 31" stroke="#0D0F12" stroke-width="2.5" stroke-linecap="round"/><path d="M11 57l6 7 8-5" stroke="#0D0F12" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></section>
-<section class="panel type"><header class="title"><span class="num">03</span><span>字体系统</span><span class="en">/ Typography</span></header><div class="type-head"><div class="aa">Aa</div><div><div class="font-line">标题 Bricolage Grotesque · 正文 DM Sans</div><div class="font-line">数据/标签 Space Mono · 中文 思源黑体</div></div></div><div class="type-table"><div class="type-row"><strong>标题 1 / H1</strong><span>32px / Bold</span><b>学AI来匠人</b></div><div class="type-row"><strong>标题 2 / H2</strong><span>24px / Bold</span><b>开启你的 AI 职业新旅程</b></div><div class="type-row"><strong>标题 3 / H3</strong><span>18px / Semibold</span><b>体系化学习，高效成长</b></div><div class="type-row"><strong>正文 / Body</strong><span>14px / Regular</span><span>AI 让学习更高效，工作更轻松。</span></div><div class="type-row"><strong>辅助 / Caption</strong><span>12px / Regular</span><span>陪伴式成长，成就更好的你。</span></div></div></section>
-<section class="panel buttons"><header class="title"><span class="num">04</span><span>按钮系统</span><span class="en">/ Buttons</span></header><svg class="squiggle" viewBox="0 0 80 52" fill="none"><path d="M4 26c16-24 54-24 52-4-1 11-14 8-11 0 4-10 24-5 30 5" stroke="#0D0F12" stroke-width="3" stroke-linecap="round"/></svg><div class="btn-stack"><p class="label">主要按钮 (Primary)</p><button class="ui-btn">开始学习 <span>→</span></button><p class="label">次要按钮 (Outline)</p><button class="ui-btn outline">了解课程</button><p class="label">文本按钮 (Text)</p><button class="ui-btn text">查看更多 <span>→</span></button><p class="label">危险按钮 (Danger)</p><button class="ui-btn danger">删除 <svg class="trash-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 16H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></button></div></section>
-<section class="panel inputs"><header class="title"><span class="num">05</span><span>输入框</span><span class="en">/ Inputs</span></header><div class="form"><label>默认输入框</label><input class="field" placeholder="输入你的邮箱地址" /><label>聚焦状态</label><input class="field focus" value="hello@jracademy.com" aria-label="聚焦状态示例" /><label>选择器 / Select</label><select><option>选择学习方向</option></select><label>多行文本 / Textarea</label><div><textarea placeholder="说说你的学习目标或问题..."></textarea><div class="count">0/200</div></div></div></section>
-<section class="panel chips"><header class="title"><span class="num">06</span><span>标签 / Chips / 状态</span></header><div class="chip-section"><p class="label">标签 / Tags</p><div class="chips-row"><span class="tag">AI 入门</span><span class="tag">Python</span><span class="tag">大模型</span><span class="tag">数据分析</span></div></div><div class="chip-section"><p class="label">状态 / Status Pills</p><div class="chips-row"><span class="tag status blue">● 进行中</span><span class="tag status green">● 已完成</span><span class="tag status gray">● 待开始</span><span class="tag status red">● 已过期</span></div></div><div class="chip-section"><p class="label">大小 / Size</p><div class="chips-row"><span class="tag">大标签</span><span class="tag sm">中标签</span><span class="tag sm">小标签</span></div></div><div><p class="label">可关闭标签</p><div class="chips-row"><span class="tag sm">前端开发 ×</span><span class="tag sm">提示词工程 ×</span><span class="tag sm">AI 绘画 ×</span></div></div></section>
-<section class="panel icons">
-        <header class="title"><span class="num">07</span><span>图标系统</span><span class="en">/ Icons</span></header>
-        <p class="small" style="margin-top:-6px;">线性风格 · 2px 描边 · 圆角端头 · 24×24 viewBox</p><svg class="corner-star" viewBox="0 0 64 64" fill="none"><path d="M32 6l6 20 20 6-20 6-6 20-6-20-20-6 20-6 6-20z" stroke="#0D0F12" stroke-width="3" stroke-linejoin="round"/><path d="M52 6v8M48 10h8" stroke="#0D0F12" stroke-width="3" stroke-linecap="round"/></svg>
-        <div class="icon-grid icon-grid--lucide">
-          <div class="icon-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>首页</div>
-          <div class="icon-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>课程</div>
-          <div class="icon-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>学习</div>
-          <div class="icon-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 10h6M9 14h6M9 18h3"/></svg>作业</div>
-          <div class="icon-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>社区</div>
-          <div class="icon-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg>AI 工具</div>
-          <div class="icon-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-5"/></svg>项目</div>
-          <div class="icon-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>证书</div>
-          <div class="icon-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>消息</div>
-          <div class="icon-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>设置</div>
-          <div class="icon-item"><svg viewBox="0 0 24 24" fill="#FFC84D" stroke="#0D0F12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>收藏</div>
-          <div class="icon-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>下载</div>
-          <div class="icon-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>分享</div>
-          <div class="icon-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>日历</div>
-          <div class="icon-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>帮助</div>
-        </div>
-      </section>
-<section class="panel nav"><header class="title"><span class="num">08</span><span>导航系统</span><span class="en">/ Navigation</span></header><div class="navblock"><p class="label">顶部导航 / Top Nav</p><div class="topnav"><img src="assets/logo/logo-official-black.svg" alt=""><span class="nav-item active">课程</span><span class="nav-item">项目</span><span class="nav-item">学习</span><span class="nav-item">社区</span></div></div><div class="navblock"><p class="label">标签页 / Tabs</p><div class="tabs"><span class="active">推荐</span><span>课程</span><span>项目</span><span>活动</span></div></div><div class="navblock"><p class="label">底部导航 / Bottom Nav</p><div class="botnav"><span class="bn active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>首页</span><span class="bn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>学习</span><span class="bn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg>AI 工具</span><span class="bn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>消息</span></div></div></section>
-<section class="panel cards"><header class="title"><span class="num">09</span><span>卡片系统</span><span class="en">/ Cards</span></header><div class="card-grid">
-<article class="jcard course"><div class="cover"><span class="cpill red">热门</span><span class="cpill">中级</span></div><div class="cbody"><span class="ctag">AI 基础</span><h4>LLM 大模型入门实战</h4><div class="cmeta"><span><b>★ 4.9</b></span><span>12w+ 学习</span></div><div class="cfoot"><span class="price">¥299</span><span class="mini-btn">报名 →</span></div></div></article>
-<article class="jcard stat"><span class="slabel">学习时长 · 分钟</span><div class="snum">128.5</div><span class="trend up">↑ 12% 较上周</span></article>
-<article class="jcard feat"><div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg></div><h4>智能学习路径</h4><p>根据你的目标与进度自动生成专属路径。</p></article>
-<article class="jcard cta-card"><h4>还没找到方向?</h4><p>60 秒定制专属学习计划</p><span class="mini-btn dark">立即探索 →</span></article>
-</div></section>
-<section class="panel feedback"><header class="title"><span class="num">10</span><span>反馈系统</span><span class="en">/ Feedback</span></header><div class="alerts"><div class="alert success"><span class="mark"></span><span>成功提示：操作已成功完成！</span><b>×</b></div><div class="alert warn"><span class="mark"></span><span>警告提示：请检查你的输入内容。</span><b>×</b></div><div class="alert error"><span class="mark"></span><span>错误提示：提交失败，请重试。</span><b>×</b></div><div class="alert info"><span class="mark"></span><span>信息提示：新功能已上线，快去体验吧！</span><b>×</b></div></div></section>
-<section class="panel progress"><header class="title"><span class="num">11</span><span>进度 / 步骤 / 徽章</span></header><p class="label">步骤条 / Steps</p><div class="steps"><div class="step active"><span class="bubble">1</span>选择方向</div><div class="step"><span class="bubble">2</span>制定计划</div><div class="step"><span class="bubble">3</span>开始学习</div><div class="step"><span class="bubble">4</span>完成目标</div></div><p class="label">进度条 / Progress</p><div class="progress-line"><div class="track"><span></span></div><b>68%</b></div><div class="badges"><div class="badge purple"><svg viewBox="0 0 24 24" fill="currentColor" stroke="#0D0F12" stroke-width="1.5"><path d="M12 2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 16.8 6.2 20l1.1-6.5-4.7-4.6 6.5-.9L12 2z"/></svg><span>新手入门</span></div><div class="badge gold"><svg viewBox="0 0 24 24" fill="currentColor" stroke="#0D0F12" stroke-width="1.5"><path d="M12 2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 16.8 6.2 20l1.1-6.5-4.7-4.6 6.5-.9L12 2z"/></svg><span>坚持学习</span></div><div class="badge blue"><svg viewBox="0 0 24 24" fill="currentColor" stroke="#0D0F12" stroke-width="1.5"><path d="M12 2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 16.8 6.2 20l1.1-6.5-4.7-4.6 6.5-.9L12 2z"/></svg><span>项目达人</span></div><div class="badge red"><svg viewBox="0 0 24 24" fill="currentColor" stroke="#0D0F12" stroke-width="1.5"><path d="M12 2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 16.8 6.2 20l1.1-6.5-4.7-4.6 6.5-.9L12 2z"/></svg><span>AI 实践家</span></div><div class="badge yellow"><svg viewBox="0 0 24 24" fill="currentColor" stroke="#0D0F12" stroke-width="1.5"><path d="M12 2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 16.8 6.2 20l1.1-6.5-4.7-4.6 6.5-.9L12 2z"/></svg><span>匠人之星</span></div></div><svg class="curve-arrow" viewBox="0 0 80 80" fill="none"><path d="M12 54c22 4 46-4 48-22" stroke="#0D0F12" stroke-width="2.5" stroke-linecap="round"/><path d="M52 33l8-1 2 8" stroke="#0D0F12" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></section>
-<section class="panel table"><header class="title"><span class="num">12</span><span>表格 / 列表 / 空状态</span></header><div class="data-stack"><div class="data-block"><p class="label">表格 / Table</p><table><tr><th>课程名称</th><th>学习进度</th><th>状态</th></tr><tr><td>AI 基础速成</td><td>75%</td><td><span class="tag status blue">进行中</span></td></tr><tr><td>Python 基础</td><td>100%</td><td><span class="tag status green">已完成</span></td></tr><tr><td>数据可视化</td><td>30%</td><td><span class="tag status blue">进行中</span></td></tr></table></div><div class="data-row"><div class="data-block"><p class="label">列表 / List</p><div class="list"><div class="list-item"><span class="thumb"></span><span><b>ChatGPT 高效办公</b><br><span class="small">12 课时 · 中级</span></span><span class="tag status blue">进行中</span></div><div class="list-item"><span class="thumb"></span><span><b>数据分析实战</b><br><span class="small">16 课时 · 中级</span></span><span class="tag status gray">待开始</span></div><div class="list-item"><span class="thumb"></span><span><b>Midjourney 从入门到精通</b><br><span class="small">15 课时 · 中级</span></span><span class="tag status green">已完成</span></div></div></div><div class="data-block"><p class="label">空状态 / Empty State</p><div class="empty-state"><img src="assets/mascot/heads/01-default.png" alt=""><span class="small">这里还没有内容哦～</span><span class="cta">去探索课程</span></div></div></div></div></section>
-<section class="panel product"><header class="title"><span class="num">13</span><span>页面区块卡片示例</span><span class="en">/ Section Cards in Product · 带牛小匠</span></header><div class="product-grid six">
-<div class="product-card purple"><p class="label">诊断卡 / Diagnostic</p><h3>AI 职业诊断卡</h3><p class="small"><b>60 秒</b>找到你的职业定位</p><div class="meta-dots"><span><i></i>自测</span><span><i></i>智能</span></div><span class="cta">开始诊断 →</span><img class="product-mascot" src="assets/mascot/heads/03-magnifying.png" alt=""></div>
-<div class="product-card"><p class="label">结果卡 / Result</p><h3>你的定位是<br>数据分析师</h3><p class="small" style="margin-top:6px">匹配度 <span class="score">85%</span></p><span class="cta">查看建议 →</span><img class="product-mascot" src="assets/mascot/busts/bust-01-cheer-victory.png" alt=""></div>
-<div class="product-card green"><p class="label">学习计划 / Plan</p><h3>你的学习计划</h3><div class="check-list"><span>数据思维入门</span><span>Excel 基础</span><span>SQL 查询</span></div><span class="cta">继续学习 →</span><img class="product-mascot sm" src="assets/mascot/working/working-04-tablet-drawing.png" alt=""></div>
-<div class="product-card yellow"><p class="label">欢迎 / Onboarding</p><h3>欢迎来到匠人！</h3><p class="small">3 步定制你的专属 AI 学习路径</p><span class="cta">开始吧 →</span><img class="product-mascot" src="assets/mascot/lifestyle/lifestyle-06-cheering-pompom.png" alt=""><div class="speech">先花 1 分钟告诉我你想学啥～</div></div>
-<div class="product-card blue"><p class="label">成就 / Achievement</p><h3>连续学习 7 天 🔥</h3><p class="small">解锁「坚持之星」徽章</p><span class="cta">领取奖励 →</span><img class="product-mascot" src="assets/mascot/busts/bust-03-loving-heart.png" alt=""></div>
-<div class="product-card dark"><p class="label">AI 助教 / AI Tutor</p><h3>牛小匠陪你学</h3><p class="small">卡住了？随时问，我用你的进度回答</p><span class="cta">问问牛小匠 →</span><img class="product-mascot sm outline" src="assets/mascot/working/working-05-teaching-charts.png" alt=""><div class="speech">这题我会，来 →</div></div>
-</div></section>
-<section id="motion-system" class="panel motion"><header class="title"><span class="num">14</span><span>动效系统</span><span class="en">/ Motion</span></header><div class="motion-grid"><div class="motion-demo"><b>Entrance</b><p class="small">160ms · ease-out · 透明度 + 8px 位移</p><div class="motion-orbit"></div></div><div class="motion-demo"><b>Press / Hover</b><p class="small">120ms · scale 0.98 / lift 4px</p><span class="motion-lift">开始学习 →</span></div><div class="motion-demo"><b>Feedback</b><p class="small">1 次 pop，不循环打扰</p><span class="motion-spark">✦</span></div><div class="motion-demo"><b>Progress</b><p class="small">loading 用线性，不抖动布局</p><div class="motion-line"></div></div></div></section>
-<section class="panel spacing"><header class="title"><span class="num">15</span><span>间距 / 圆角</span><span class="en">/ Spacing</span></header><div class="token-grid"><div class="token-card"><b>Spacing Scale</b><div class="scale-row"><span style="height:4px"></span><span style="height:8px"></span><span style="height:12px"></span><span style="height:16px"></span><span style="height:24px"></span><span style="height:32px"></span></div><code>4 / 8 / 12 / 16 / 24 / 32</code></div><div class="token-card"><b>Radius</b><p class="small">随表达强度递减；产品最柔和，Campaign 最硬朗。</p><code>10–28px / pill 999px</code></div><div class="token-card"><b>Grid</b><p class="small">桌面 24 columns，平板 12 columns，移动单列。</p><code>gap: 14px / 12px</code></div><div class="token-card"><b>Density</b><p class="small">运营后台偏紧凑，营销页可放大 1 档。</p><code>content first</code></div></div></section>
-<section class="panel elevation"><header class="title"><span class="num">16</span><span>阴影层级</span><span class="en">/ Elevation</span></header><div class="token-grid"><div class="token-card"><b>Level 1</b><div class="shadow-sample s1"></div><code>warm soft / product</code></div><div class="token-card"><b>Level 2</b><div class="shadow-sample s2"></div><code>brand tint / editorial</code></div><div class="token-card"><b>Level 3</b><div class="shadow-sample s3"></div><code>color offset / campaign</code></div><div class="token-card"><b>Border</b><p class="small">暖细边是默认；深色边与硬影只随表达强度增加。</p><code>1px → 1.5px → 2px</code></div></div></section>
-<section class="panel states"><header class="title"><span class="num">17</span><span>组件状态</span><span class="en">/ States</span></header><div class="state-grid"><div class="state-card focused"><b>Focus</b><p class="small">键盘态必须有 3px focus ring。</p><code>--jr-focus-ring</code></div><div class="state-card"><b>Hover</b><p class="small">只改 1 个维度：背景、边框或 lift。</p><code>120ms</code></div><div class="state-card loading"><b>Loading</b><p class="small">保留原尺寸，禁止按钮跳宽。</p><code>spinner 16px</code></div><div class="state-card disabled"><b>Disabled</b><p class="small">透明度 48%，不要只靠颜色表达。</p><code>aria-disabled</code></div></div></section>
-<section class="panel rules"><header class="title"><span class="num">18</span><span>落地规则</span><span class="en">/ Implementation Rules</span></header><div class="rules-grid"><div class="rule-card"><b>品牌素材</b><ul class="rule-list"><li>主 Logo 只用设计师正式 SVG</li><li>学 AI 来匠人作为独立标语图</li><li>吉祥物优先用 assets/mascot 官方图</li></ul></div><div class="rule-card"><b>交互</b><ul class="rule-list"><li>所有表单必须有 focus / error / disabled</li><li>列表和卡片必须有 empty state</li><li>动画不能改变布局尺寸</li></ul></div><div class="rule-card"><b>可访问性</b><ul class="rule-list"><li>文字对比度按 AA 检查</li><li>交互目标最小 36px</li><li>支持 reduced motion</li></ul></div></div></section>
-<section class="panel zine-panel"><header class="title"><span class="num">19</span><span>Zine 年轻化表达层</span><span class="en">/ Zine Expression · marketing 物料专用</span></header><p class="small" style="margin:-6px 0 12px">11 个标准件 · token 全走 v5 · 贴纸 ±1°~8° 同屏 ≤3 · 不进产品 UI 主框架 · 规范 DESIGN.md §16 · 源码 styles/zine.css</p>
-<div class="zshow">
-<div class="zcell wide"><span class="zlabel">① 大字报 Display · .zine-display</span><div class="zine-display" style="font-size:40px">AI ENGINEER</div><div class="zine-display" style="font-size:28px;color:var(--jr-red)">学 AI 来匠人</div></div>
-<div class="zcell"><span class="zlabel">② 块标题 · .zine-blocktitle</span><div style="padding-top:4px"><span class="zine-blocktitle" style="font-size:22px">2026 实操版</span></div></div>
-<div class="zcell"><span class="zlabel">③ 马克笔高亮 · .zine-hl</span><p style="font-weight:800;font-size:14px;line-height:1.8">关键句用 <span class="zine-hl">黄色马克笔</span><br>或 <span class="zine-hl-red">红色</span> 划重点</p></div>
-<div class="zcell"><span class="zlabel">④ 贴纸 + chip · .zine-sticker</span><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span class="zine-sticker">🚀 限时实操</span><span class="zine-sticker dark">免费</span><span class="zine-chip-red">爆款</span><span class="zine-chip-purple">AI</span><span class="zine-chip-yellow">新课</span></div></div>
-<div class="zcell" style="background:var(--jr-yellow)"><span class="zlabel">⑤ Die-cut 白边贴纸 · .zine-diecut</span><div style="padding:12px 0 6px"><span class="zine-diecut" style="font-size:24px">读完就通透！</span></div></div>
-<div class="zcell"><span class="zlabel">⑥ 镭射全息贴纸 · .zine-holo</span><div style="display:flex;gap:12px;align-items:center;padding-top:6px"><span class="zine-holo">🎯</span><span class="zine-holo square">🖥️</span><span class="zine-holo sm rim">⚡</span></div></div>
-<div class="zcell"><span class="zlabel">⑦ 胶带贴图 · .zine-tape-wrap</span><div style="padding-top:16px;display:flex;justify-content:center"><span class="zine-tape-wrap"><img src="assets/mascot/heads/01-default.png" alt="" style="width:78px;display:block;border:2px solid #000;background:#fff"></span></div></div>
-<div class="zcell"><span class="zlabel">⑧ 幽灵数字 · .zine-ghost</span><div style="position:relative;height:100px;overflow:hidden"><span class="zine-ghost" style="position:absolute;right:-4px;bottom:-24px;font-size:130px">01</span><p style="font-weight:800;position:relative;z-index:1">章节大号<br>描边数字</p></div></div>
-<div class="zcell wide"><span class="zlabel">⑨ 跑马灯 · .zine-marquee</span><div class="zine-marquee"><div class="track"><span>学 AI 来匠人<i>✦</i>AI ENGINEER<i>✦</i>JIANGREN.COM.AU<i>✦</i></span><span>学 AI 来匠人<i>✦</i>AI ENGINEER<i>✦</i>JIANGREN.COM.AU<i>✦</i></span></div></div></div>
-<div class="zcell zine-paper noise"><span class="zlabel">⑩ 纸感底 · .zine-paper.noise</span><p style="font-weight:700;font-size:13px;position:relative">点阵 + 噪点<br>纸张质感背景</p></div>
-<div class="zcell wide"><span class="zlabel">⑪ mac 窗代码 + 手写注释 · .zine-macdots / .zine-hand</span><div class="zine-macdots" style="background:#10162f;color:#fff;font-family:var(--jr-font-mono);font-size:13px;border:2px solid #000;padding-left:14px;padding-bottom:12px;padding-right:12px">npm run deploy <span class="zine-hand" style="color:var(--jr-yellow)">← 一行就上线 ✦</span></div></div>
-<div class="zcell"><span class="zlabel">⑫ 入场动效 · .zine-reveal</span><p class="small" style="font-weight:600;line-height:1.6">滚动进视区上浮 + 淡入（配 IntersectionObserver 加 <code>.in</code>），自动支持 prefers-reduced-motion</p></div>
-</div></section>
-<section class="panel express"><header class="title"><span class="num">20</span><span>版式表达</span><span class="en">/ Layout Expression · 讲课 deck 同款词汇</span></header><p class="small" style="margin:-6px 0 14px">同一套 neo-brutalism 有很多表达方式（对照 curriculum 讲课 deck）：眉标 / 马克笔高亮标题 / 利弊对比卡 / 深色总结条 / 代码注释脚注。别只会堆卡片网格。</p>
-<div class="ex-grid">
-<div class="ex-anatomy"><span class="zlabel">A · 眉标 + 马克笔高亮标题 + 副标题</span><div class="eyebrow">基建 · SoT 住在哪</div><h3 class="mark-title">把表达练成肌肉记忆，<span class="mk">不止会堆卡片</span></h3><p class="lede">同一套设计语言，标题、对比、强调、脚注各有打法——表达方式越多，信息层级越清楚。</p></div>
-<div class="cmp-card"><span class="zlabel" style="display:block;margin-bottom:8px">B · 利弊对比卡（状态药丸 + 彩色分隔 + ➕➖ 着色）</span><div class="cmp-head"><b>Monorepo</b><span class="cmp-pill good">主力</span></div><div class="cmp-sub">一个仓装多项目</div><div class="cmp-rule g"></div><p class="pro">＋ 一次 clone 拿全部 · CI/CD 统一 · 跨项目改一气呵成</p><p class="con">－ 仓会变大 · 权限较粗 · 单仓 CI 要靠 path filter 裁剪</p></div>
+</head>
+<body class="jc-page">
+
+<nav class="toc" aria-label="目录"><div class="jc-container">
+<a href="#colors">颜色</a><a href="#type">字体</a><a href="#buttons">按钮</a><a href="#cats">分类卡</a><a href="#cards">卡片</a><a href="#tech">科技区块</a><a href="#chat">AI 对话</a><a href="#flow">流程图</a><a href="#product">产品组件</a><a href="#content">文案</a><a href="#materials">课件与海报</a><a href="#logo">Logo 与资产</a><a href="#tokens">Token</a>
+</div></nav>
+
+<header class="jc-band jc-dots" style="padding-block: 80px 88px;">
+<span class="jc-blob" aria-hidden="true" style="width: 560px; height: 560px; right: -160px; top: -200px; background: var(--jc-wash-coral);"></span>
+<div class="jc-container" style="display: flex; flex-direction: column; gap: 22px;">
+<div class="row"><img src="assets/logo/logo-zh-full.svg" alt="匠人学院" style="height: 48px; width: auto;"><span class="jc-kicker">Design system · v2 · 2026-10-29</span></div>
+<h1 class="jc-hero-title" style="max-width: 900px;">匠人 JR Craft：明亮，但<span class="jc-squiggle">专业</span></h1>
+<p class="jc-lead">匠人学院唯一的设计系统：网站、CareerOS 网页端、邮件、课件、海报、社媒和课程物料都用它。底子来自 Airbotix：暖白底、五个饱和色、淡色区块、渐变卡、大圆角。改了几处：按钮小一号、首屏字小一号、五个颜色对应五类差距、多一点成人科技感（夜间区块、等宽标签、点阵网格）。</p>
+<div class="row"><a class="jc-btn jc-btn--primary jc-btn--lg" href="#buttons">看看我适合什么</a><a class="jc-btn jc-btn--secondary jc-btn--lg" href="#cats">了解匠人的产品</a></div>
 </div>
-<div class="callout"><span class="zlabel light">C · 深色总结条 + 内嵌彩色关键词</span><p>结论先行 → 平台主项目走 <span class="kw-g">monorepo</span>；敏感+共享的 <span class="kw-b">jr-academy-memory</span> 用独立 sibling repo、<span class="kw-r">刻意不用 submodule</span>。</p></div>
-<p class="code-note">// D · 代码注释脚注 —— 决策原则：默认 monorepo；只有「权限隔离」或「独立部署」才拆仓。</p>
-</section>
-<section class="panel slides"><header class="title"><span class="num">21</span><span>整页版式</span><span class="en">/ Slide Layouts · 讲课 deck 开场页范式</span></header><p class="small" style="margin:-6px 0 14px">整页骨架范例（对照讲课 deck 开场页）：左叙事（红眉标 + 超大马克笔标题 + 正文粗体强调 + 红色结论）+ 右证据（引用卡 + 深色黄字重点卡）。这是"页面级"表达，补 panel 20 的"组件级"。</p>
-<p class="zlabel" style="margin-bottom:8px">范式一 · 浅色开场页 split hero</p>
-<div class="slide-demo">
-<div class="sd-left"><span class="eyebrow red">第 0 章 · 开场</span><h2 class="hero-title">为什么你的 AI<br>用起来像 <span class="mk">金鱼</span>？</h2><p class="sd-body">每开一个新对话，它都<b>从零开始</b>：不记得你的项目规范、不记得昨天的决定 —— 你只能<b>反复地教它同一件事</b>。</p><p class="conclusion">问题不在模型聪不聪明，在于它没有记忆，也没有唯一真相。</p></div>
-<div class="sd-right"><div class="quote-card"><span class="qlabel">没有记忆系统</span><b>「我们用 ObjectId 不用 slug」</b><span class="qsub">→ 教一次 · 下次又写错 · 再教一次 …</span></div><div class="quote-card"><span class="qlabel">没有唯一真相</span><b>「这个数到底以哪份为准?」</b><span class="qsub">→ 三份文档三个答案 · AI 猜一个给你</span></div><div class="callout sd-hl"><p><span class="hl-y">大师和新手的差距：</span><br>不是 prompt 技巧，是有没有给 AI 建好「记忆 + 真相」。</p></div></div>
+</header>
+
+<section class="jc-band jc-band--surface" id="colors">
+<div class="jc-container">
+<div class="jc-band__head"><span class="jc-eyebrow">颜色</span><h2 class="jc-section-title">五个颜色，对应五类差距</h2><p class="jc-lead">每个颜色固定代表一类差距，全站一致。饱和色只做填充，文字用各自的深色版。</p></div>
+<div class="jc-cat-grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
+<div class="jc-cat jc-cat--skill" style="min-height: 200px;"><div><div class="jc-cat__tag">技能 · coral</div><p class="jc-cat__title">#FF7A66</p><p class="jc-cat__desc">文字 #C63D29 · 课程、Lab</p></div><span class="jc-cat__blob" aria-hidden="true"></span></div>
+<div class="jc-cat jc-cat--evidence" style="min-height: 200px;"><div><div class="jc-cat__tag">证据 · sky</div><p class="jc-cat__title">#5DAEFF</p><p class="jc-cat__desc">文字 #2563D6 · 作品、证书</p></div><span class="jc-cat__blob" aria-hidden="true"></span></div>
+<div class="jc-cat jc-cat--experience" style="min-height: 200px;"><div><div class="jc-cat__tag">经验 · mint</div><p class="jc-cat__title">#3DD9A9</p><p class="jc-cat__desc">文字 #0F7A57 · P3、黑客松</p></div><span class="jc-cat__blob" aria-hidden="true"></span></div>
+<div class="jc-cat jc-cat--expression" style="min-height: 200px;"><div><div class="jc-cat__tag">表达 · sunshine</div><p class="jc-cat__title">#FFD43B</p><p class="jc-cat__desc">文字 #8A5F00 · 模拟面试</p></div><span class="jc-cat__blob" aria-hidden="true"></span></div>
+<div class="jc-cat jc-cat--position" style="min-height: 200px;"><div><div class="jc-cat__tag">定位 · bubblegum</div><p class="jc-cat__title">#FF6BA9</p><p class="jc-cat__desc">文字 #C2185B · 看清自己</p></div><span class="jc-cat__blob" aria-hidden="true"></span></div>
 </div>
-<p class="zlabel" style="margin:22px 0 8px">范式二 · 深色三栏卡 dark canvas</p>
-<div class="slide-demo dark">
-<span class="eyebrow yellow">核心概念 #2</span><h2 class="hero-title light">每次让 AI 干活，先想清三个词</h2>
-<div class="trio">
-<div class="trio-card"><span class="tlabel r">GOAL</span><b>目标</b><div class="cmp-rule r"></div><p>剥到最根本：你真正要的结果是什么 —— 可验证，不是「帮我看看」。</p><div class="eg">例：把这门课大纲同步到 production，且 diff 我确认过</div></div>
-<div class="trio-card"><span class="tlabel b">CONTEXT</span><b>上下文</b><div class="cmp-rule b"></div><p>完成目标需要的信息 —— 当下喂进去的规则、文件、数据。</p><div class="eg">例：CLAUDE.md 规范 + outline.json + 当前 prod 状态</div></div>
-<div class="trio-card"><span class="tlabel g">MEMORY</span><b>记忆</b><div class="cmp-rule g"></div><p>跨会话持久留下的真相 —— 下次不用重讲。</p><div class="eg">例：记忆库里「ObjectId 不用 slug」「prod ID 在哪查」</div></div>
+<div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-top: 28px;">
+<div class="jc-card swatch"><div class="chip" style="background: var(--jc-canvas);"></div><strong style="font-size: 14px;">canvas</strong><span class="jc-caption">页面底 #FFFEF7</span></div>
+<div class="jc-card swatch"><div class="chip" style="background: var(--jc-surface);"></div><strong style="font-size: 14px;">surface</strong><span class="jc-caption">奶油区块 #FFF8EE</span></div>
+<div class="jc-card swatch"><div class="chip" style="background: var(--jc-ink);"></div><strong style="font-size: 14px;">ink</strong><span class="jc-caption">标题正文 #1F1B2D</span></div>
+<div class="jc-card swatch"><div class="chip" style="background: var(--jc-slate);"></div><strong style="font-size: 14px;">slate</strong><span class="jc-caption">次要文字 #6B6478</span></div>
+<div class="jc-card swatch"><div class="chip" style="background: var(--jc-primary);"></div><strong style="font-size: 14px;">primary</strong><span class="jc-caption">主按钮 #FF7A66 · 白字</span></div>
+<div class="jc-card swatch"><div class="chip" style="background: var(--jc-night);"></div><strong style="font-size: 14px;">night</strong><span class="jc-caption">科技区块 #17142A</span></div>
 </div>
-<div class="dark-callout"><span class="kw-r">🚀 GOAL = 第一性原理</span> 别问「别人怎么做的」，问「<b>我到底要什么结果</b>」—— 从根上定目标，AI 才不会把错的事做得很快。</div>
-<p class="dark-conclusion">大多数人只给 Goal，跳过 Context、根本没建 Memory —— AI 当然只能瞎猜。</p>
-</div>
-<p class="zlabel" style="margin:22px 0 8px">范式三 · 深色流程 pipeline（→ 连接）</p>
-<div class="slide-demo dark">
-<span class="eyebrow yellow">武器 ① 内功 · 为什么能挂 76 个还不爆</span><h2 class="hero-title light">Progressive Disclosure<span style="color:var(--yellow)"> · 像翻书：目录 → 章 → 脚注</span></h2>
-<p class="sd-body" style="color:#c9c9d6;max-width:none">一个 skill = <b style="color:#fff">metadata</b>（name+description）+ 正文 + 附件。只有 metadata 永远在，其余用到才加载。</p>
-<div class="flow3">
-<div class="flow-card edge-g"><div class="fc-head"><b>📇 全局索引</b><span class="tlabel g">always-on</span></div><p>所有 skill 的 metadata 常驻 = AI 的目录</p></div>
-<span class="flow-arrow">→</span>
-<div class="flow-card edge-o"><div class="fc-head"><b>📄 翻开选中那一个</b><span class="tlabel o">用到才加载</span></div><p>判断相关 → 只读它的 SKILL.md 正文</p></div>
-<span class="flow-arrow">→</span>
-<div class="flow-card edge-b"><div class="fc-head"><b>🔗 正文要才拉附件</b><span class="tlabel b">按需</span></div><p>正文指到哪个文件，才读哪个</p></div>
-</div>
-<p class="dark-conclusion">只有目录（metadata）永远在 → 挂 76 个 skill 也不爆 context。</p>
 </div>
 </section>
-<section class="panel forms"><header class="title"><span class="num">22</span><span>表单控件 + 浮层</span><span class="en">/ Form Controls & Overlays · 补齐 + dropdown 重做 + autocomplete</span></header><p class="small" style="margin:-6px 0 12px">之前缺的常用控件补齐（复选/单选/开关/滑块/步进），dropdown 重做、autocomplete 完成（静态展示交互态）。</p>
-<div class="zshow">
-<div class="zcell"><span class="zlabel">复选框 Checkbox</span><div class="fc-rows"><label class="opt"><span class="nb-check on">✓</span> 已选中</label><label class="opt"><span class="nb-check"></span> 未选中</label><label class="opt"><span class="nb-check ind">–</span> 半选 indeterminate</label></div></div>
-<div class="zcell"><span class="zlabel">单选 Radio（方形）</span><div class="fc-rows"><label class="opt"><span class="nb-radio on"></span> 自学版</label><label class="opt"><span class="nb-radio"></span> 教学版</label><label class="opt"><span class="nb-radio"></span> 陪跑版</label></div></div>
-<div class="zcell"><span class="zlabel">开关 Toggle</span><div class="fc-rows"><label class="opt"><span class="nb-toggle on"><i></i></span> 邮件提醒 · 开</label><label class="opt"><span class="nb-toggle"><i></i></span> 短信提醒 · 关</label></div></div>
-<div class="zcell"><span class="zlabel">滑块 Slider</span><div style="padding-top:16px"><div class="nb-slider"><span class="fill"></span><span class="knob"></span></div><p class="small" style="margin-top:12px;font-family:var(--jr-font-mono)">学习时长 · 65%</p></div></div>
-<div class="zcell"><span class="zlabel">步进器 Stepper</span><div class="nb-stepper"><button>−</button><span>3</span><button>+</button></div><p class="small" style="margin-top:10px">报名名额</p></div>
-<div class="zcell"><span class="zlabel">下拉选择 Select（重做）</span><div class="nb-select">选择学习方向<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 6 8 10 12 6"/></svg></div><p class="small" style="margin-top:8px">原生 select 也已套同款箭头</p></div>
-<div class="zcell"><span class="zlabel">下拉菜单 Dropdown（展开态）</span><div class="nb-menu"><a class="active">个人主页</a><a>我的课程</a><a>账号设置</a><div class="menu-div"></div><a class="danger">退出登录</a></div></div>
-<div class="zcell"><span class="zlabel">自动补全 Autocomplete（完成）</span><div class="nb-ac"><div class="nb-ac-input">prom<span class="caret-blink"></span></div><div class="nb-ac-list"><a><b>prom</b>pt 工程实战</a><a><b>prom</b>pt 大师班</a><a><b>prom</b>oting AI 内容</a></div></div></div>
-<div class="zcell"><span class="zlabel">工具提示 Tooltip</span><div style="padding:26px 0 10px;display:flex;justify-content:center"><span class="nb-tip-wrap"><span class="nb-tip">会员专属功能</span><span class="cta">悬停我</span></span></div></div>
-<div class="zcell wide"><span class="zlabel">分页 Pagination</span><div class="nb-page"><button>‹</button><button class="on">1</button><button>2</button><button>3</button><span>…</span><button>9</button><button>›</button></div></div>
-</div></section>
+
+<section class="jc-band" id="type">
+<div class="jc-container">
+<div class="jc-band__head"><span class="jc-eyebrow">字体</span><h2 class="jc-section-title">JR Craft：Bricolage Grotesque + DM Sans</h2><p class="jc-lead">中文回退思源黑体、苹方。等宽 JetBrains Mono 只排英文、数字和代码。</p></div>
+<div class="jc-card" style="gap: 0; padding: 4px 28px;">
+<div class="type-row"><div class="jc-kicker">hero · 64/40 · 700</div><div class="jc-hero-title">先看清你在哪</div></div>
+<div class="type-row"><div class="jc-kicker">section · 40/30 · 700</div><div class="jc-section-title">匠人有什么</div></div>
+<div class="type-row"><div class="jc-kicker">h3 · 28 · 700</div><div style="font-family: var(--jc-font-heading); font-size: 28px; font-weight: 700;">AI 训练营与课程</div></div>
+<div class="type-row"><div class="jc-kicker">lead · 19 · 400</div><p class="jc-lead">说说你的背景和目标，我们对照岗位要求列出你已经有什么、还差什么。</p></div>
+<div class="type-row"><div class="jc-kicker">body · 17/1.7 · 400</div><div>简历里没有 SQL，岗位要求写了。先用公开财务数据写 10 个查询。</div></div>
+<div class="type-row"><div class="jc-kicker">body-app · 15/1.7 · 400</div><div style="font-size: 15px;">第 1 周 / 共 4 周 · 每周 8 小时 · 已用 3 小时</div></div>
+<div class="type-row"><div class="jc-kicker">kicker · mono 12 · 500</div><span class="jc-kicker">STEP 02 · ASSESS · SSE STREAM</span></div>
+</div>
+</div>
 </section>
-<section id="asset-library" class="asset-library"><div class="library-hero"><h1>完整图片 / 吉祥物资产库</h1><p>下方直接读取当前仓库里所有图片资产路径生成，共 132 张/个图片文件。包含 spec sheet、当前 logo、backup logo、装饰、牛小匠、Chibi、子品牌 mascot、_inbox 待整理素材、Career Impact 插画和 VI 设计板。</p><div class="toc"><a href="#asset-00">Spec Sheets</a><a href="#asset-01">Logo Family</a><a href="#asset-02">Logo Backup</a><a href="#asset-03">Decorations</a><a href="#asset-04">牛小匠 Official</a><a href="#asset-05">牛小匠 Emojis</a><a href="#asset-06">牛小匠 Heads</a><a href="#asset-07">牛小匠 Busts</a><a href="#asset-08">牛小匠 Working</a><a href="#asset-09">牛小匠 Lifestyle</a><a href="#asset-10">牛小匠 Outfits</a><a href="#asset-11">牛小匠 Extra Outfits</a><a href="#asset-12">牛小匠 Variants</a><a href="#asset-13">Chibi App Icons</a><a href="#asset-13">Chibi Expressions</a><a href="#asset-13">Chibi Lifestyle</a><a href="#asset-13">Chibi Working</a><a href="#asset-14">Sub-brand UniMate</a><a href="#asset-15">Sub-brand Job Hunter</a><a href="#asset-16">Inbox</a><a href="#asset-18">Career Impact Illustrations</a><a href="#asset-19">VI Boards</a></div></div>
-      <section class="asset-section" id="asset-00">
-        <header class="section-head"><span class="num">00</span><div><h2>Spec Sheets / 总览图</h2><p>完整视觉规范图，保留新版和旧版对照。</p></div><b>2</b></header>
-        <div class="asset-grid">
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/spec-sheet-v2.png" alt="Spec Sheet V2" loading="lazy"></div>
-            <figcaption><strong>Spec Sheet V2</strong><code>spec-sheet-v2.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/spec-sheet-v4.png" alt="Spec Sheet V4" loading="lazy"></div>
-            <figcaption><strong>Spec Sheet V4</strong><code>spec-sheet-v4.png</code></figcaption>
-          </figure>
-        </div>
-      </section>
-      <section class="asset-section" id="asset-01">
-        <header class="section-head"><span class="num">01</span><div><h2>Logo Family / Logo 资产</h2><p>当前可用的 JR Academy logo、app icon、tagline 与牛小匠 logo。</p></div><b>14</b></header>
-        <div class="asset-grid">
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/logo/logo-official-black.svg" alt="JR Academy Official Chinese Lockup" loading="lazy"></div>
-            <figcaption><strong>Official Designer Lockup</strong><code>logo/logo-official-black.svg</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage dark-stage"><img src="assets/logo/logo-official-icon.svg" alt="JR Academy Official Icon Mark" loading="lazy"></div>
-            <figcaption><strong>Official Designer Icon</strong><code>logo/logo-official-icon.svg</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/logo/app-icon-red.png" alt="App Icon Red" loading="lazy"></div>
-            <figcaption><strong>App Icon Red</strong><code>logo/app-icon-red.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage dark-stage"><img src="assets/logo/app-icon-white.png" alt="App Icon White" loading="lazy"></div>
-            <figcaption><strong>App Icon White</strong><code>logo/app-icon-white.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/logo/avatar-mascot-96.png" alt="Avatar Mascot 96" loading="lazy"></div>
-            <figcaption><strong>Avatar Mascot 96</strong><code>logo/avatar-mascot-96.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/logo/jr-box.png" alt="JR Box" loading="lazy"></div>
-            <figcaption><strong>JR Box</strong><code>logo/jr-box.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/logo/jr-box.svg" alt="JR Box" loading="lazy"></div>
-            <figcaption><strong>JR Box</strong><code>logo/jr-box.svg</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage dark-stage"><img src="assets/logo/logo-en-white.svg" alt="Logo En White" loading="lazy"></div>
-            <figcaption><strong>Logo En White</strong><code>logo/logo-en-white.svg</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/logo/logo-zh-full.png" alt="Logo Zh Full" loading="lazy"></div>
-            <figcaption><strong>Logo Zh Full</strong><code>logo/logo-zh-full.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/logo/logo-zh-full.svg" alt="Legacy Chinese Lockup" loading="lazy"></div>
-            <figcaption><strong>Legacy Chinese Lockup</strong><code>logo/logo-zh-full.svg</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage dark-stage"><img src="assets/logo/logo-zh-white.png" alt="Logo Zh White" loading="lazy"></div>
-            <figcaption><strong>Logo Zh White</strong><code>logo/logo-zh-white.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage dark-stage"><img src="assets/logo/logo-zh-white.svg" alt="Logo Zh White" loading="lazy"></div>
-            <figcaption><strong>Logo Zh White</strong><code>logo/logo-zh-white.svg</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/logo/niuxiaojiang-logo.png" alt="Niuxiaojiang Logo" loading="lazy"></div>
-            <figcaption><strong>Niuxiaojiang Logo</strong><code>logo/niuxiaojiang-logo.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/logo/tagline-xueai-laijiangren.png" alt="学 AI 来匠人单独标语素材" loading="lazy"></div>
-            <figcaption><strong>学 AI 来匠人 / 单独标语素材</strong><code>logo/tagline-xueai-laijiangren.png</code></figcaption>
-          </figure>
-        </div>
-      </section>
-      <section class="asset-section" id="asset-02">
-        <header class="section-head"><span class="num">02</span><div><h2>Logo Backup / 旧版备份</h2><p>历史 logo 备份，只用于追溯，不作为主视觉引用。</p></div><b>3</b></header>
-        <div class="asset-grid">
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/logo/_backup-pre-2026-05-15/jr-box.svg" alt="JR Box" loading="lazy"></div>
-            <figcaption><strong>JR Box</strong><code>logo/_backup-pre-2026-05-15/jr-box.svg</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/logo/_backup-pre-2026-05-15/logo-zh-full.svg" alt="Logo Zh Full" loading="lazy"></div>
-            <figcaption><strong>Logo Zh Full</strong><code>logo/_backup-pre-2026-05-15/logo-zh-full.svg</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage dark-stage"><img src="assets/logo/_backup-pre-2026-05-15/logo-zh-white.svg" alt="Logo Zh White" loading="lazy"></div>
-            <figcaption><strong>Logo Zh White</strong><code>logo/_backup-pre-2026-05-15/logo-zh-white.svg</code></figcaption>
-          </figure>
-        </div>
-      </section>
-      <section class="asset-section" id="asset-03">
-        <header class="section-head"><span class="num">03</span><div><h2>Decorations / 装饰元素</h2><p>手绘箭头、星星、强调线，用于品牌板、空状态和营销图。</p></div><b>8</b></header>
-        <div class="asset-grid">
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/decorations/arrow-loop-black.png" alt="Arrow Loop Black" loading="lazy"></div>
-            <figcaption><strong>Arrow Loop Black</strong><code>decorations/arrow-loop-black.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/decorations/arrow-loop-purple.png" alt="Arrow Loop Purple" loading="lazy"></div>
-            <figcaption><strong>Arrow Loop Purple</strong><code>decorations/arrow-loop-purple.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/decorations/arrow-wavy-black.png" alt="Arrow Wavy Black" loading="lazy"></div>
-            <figcaption><strong>Arrow Wavy Black</strong><code>decorations/arrow-wavy-black.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/decorations/emphasis-burst-black.png" alt="Emphasis Burst Black" loading="lazy"></div>
-            <figcaption><strong>Emphasis Burst Black</strong><code>decorations/emphasis-burst-black.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/decorations/sparkle-4pt-black.png" alt="Sparkle 4pt Black" loading="lazy"></div>
-            <figcaption><strong>Sparkle 4pt Black</strong><code>decorations/sparkle-4pt-black.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/decorations/sparkle-4pt-yellow.png" alt="Sparkle 4pt Yellow" loading="lazy"></div>
-            <figcaption><strong>Sparkle 4pt Yellow</strong><code>decorations/sparkle-4pt-yellow.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/decorations/underline-double-yellow.png" alt="Underline Double Yellow" loading="lazy"></div>
-            <figcaption><strong>Underline Double Yellow</strong><code>decorations/underline-double-yellow.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/decorations/yellow-brush-underline.png" alt="Yellow Brush Underline" loading="lazy"></div>
-            <figcaption><strong>Yellow Brush Underline</strong><code>decorations/yellow-brush-underline.png</code></figcaption>
-          </figure>
-        </div>
-      </section>
-      <section class="asset-section" id="asset-04">
-        <header class="section-head"><span class="num">04</span><div><h2>牛小匠 Official / 官方主形象</h2><p>红 JR 运动套装主形象，官网和核心产品优先使用。</p></div><b>8</b></header>
-        <div class="asset-grid">
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/official/01-hero-fullbody.png" alt="01 Hero Fullbody" loading="lazy"></div>
-            <figcaption><strong>01 Hero Fullbody</strong><code>mascot/official/01-hero-fullbody.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/official/02-laptop-jr-mug.png" alt="02 Laptop JR Mug" loading="lazy"></div>
-            <figcaption><strong>02 Laptop JR Mug</strong><code>mascot/official/02-laptop-jr-mug.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/official/03-laptop-code-bubble.png" alt="03 Laptop Code Bubble" loading="lazy"></div>
-            <figcaption><strong>03 Laptop Code Bubble</strong><code>mascot/official/03-laptop-code-bubble.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/official/04-thinking.png" alt="04 Thinking" loading="lazy"></div>
-            <figcaption><strong>04 Thinking</strong><code>mascot/official/04-thinking.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/official/05-teaching-data.png" alt="05 Teaching Data" loading="lazy"></div>
-            <figcaption><strong>05 Teaching Data</strong><code>mascot/official/05-teaching-data.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/official/06-celebration.png" alt="06 Celebration" loading="lazy"></div>
-            <figcaption><strong>06 Celebration</strong><code>mascot/official/06-celebration.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/official/07-laptop-closeup.png" alt="07 Laptop Closeup" loading="lazy"></div>
-            <figcaption><strong>07 Laptop Closeup</strong><code>mascot/official/07-laptop-closeup.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/official/08-cheering-victory.png" alt="08 Cheering Victory" loading="lazy"></div>
-            <figcaption><strong>08 Cheering Victory</strong><code>mascot/official/08-cheering-victory.png</code></figcaption>
-          </figure>
-        </div>
-      </section>
-      <section class="asset-section" id="asset-05">
-        <header class="section-head"><span class="num">05</span><div><h2>牛小匠 Emojis / 表情头像</h2><p>小尺寸反馈、toast、chat reaction。</p></div><b>6</b></header>
-        <div class="asset-grid">
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/emojis/emoji-01-happy-tongue.png" alt="Emoji 01 Happy Tongue" loading="lazy"></div>
-            <figcaption><strong>Emoji 01 Happy Tongue</strong><code>mascot/emojis/emoji-01-happy-tongue.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/emojis/emoji-02-shy-smile.png" alt="Emoji 02 Shy Smile" loading="lazy"></div>
-            <figcaption><strong>Emoji 02 Shy Smile</strong><code>mascot/emojis/emoji-02-shy-smile.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/emojis/emoji-03-thumbs-up.png" alt="Emoji 03 Thumbs Up" loading="lazy"></div>
-            <figcaption><strong>Emoji 03 Thumbs Up</strong><code>mascot/emojis/emoji-03-thumbs-up.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/emojis/emoji-04-thinking.png" alt="Emoji 04 Thinking" loading="lazy"></div>
-            <figcaption><strong>Emoji 04 Thinking</strong><code>mascot/emojis/emoji-04-thinking.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/emojis/emoji-05-surprised-question.png" alt="Emoji 05 Surprised Question" loading="lazy"></div>
-            <figcaption><strong>Emoji 05 Surprised Question</strong><code>mascot/emojis/emoji-05-surprised-question.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/emojis/emoji-06-wow-shout.png" alt="Emoji 06 Wow Shout" loading="lazy"></div>
-            <figcaption><strong>Emoji 06 Wow Shout</strong><code>mascot/emojis/emoji-06-wow-shout.png</code></figcaption>
-          </figure>
-        </div>
-      </section>
-      <section class="asset-section" id="asset-06">
-        <header class="section-head"><span class="num">06</span><div><h2>牛小匠 Heads / 头像</h2><p>头像、空状态和诊断卡使用。</p></div><b>4</b></header>
-        <div class="asset-grid">
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/heads/01-default.png" alt="01 Default" loading="lazy"></div>
-            <figcaption><strong>01 Default</strong><code>mascot/heads/01-default.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/heads/02-surprised.png" alt="02 Surprised" loading="lazy"></div>
-            <figcaption><strong>02 Surprised</strong><code>mascot/heads/02-surprised.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/heads/03-magnifying.png" alt="03 Magnifying" loading="lazy"></div>
-            <figcaption><strong>03 Magnifying</strong><code>mascot/heads/03-magnifying.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/heads/04-clipboard.png" alt="04 Clipboard" loading="lazy"></div>
-            <figcaption><strong>04 Clipboard</strong><code>mascot/heads/04-clipboard.png</code></figcaption>
-          </figure>
-        </div>
-      </section>
-      <section class="asset-section" id="asset-07">
-        <header class="section-head"><span class="num">07</span><div><h2>牛小匠 Busts / 半身像</h2><p>引导卡、结果页和弹窗使用。</p></div><b>6</b></header>
-        <div class="asset-grid">
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/busts/bust-01-cheer-victory.png" alt="Bust 01 Cheer Victory" loading="lazy"></div>
-            <figcaption><strong>Bust 01 Cheer Victory</strong><code>mascot/busts/bust-01-cheer-victory.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/busts/bust-02-praying.png" alt="Bust 02 Praying" loading="lazy"></div>
-            <figcaption><strong>Bust 02 Praying</strong><code>mascot/busts/bust-02-praying.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/busts/bust-03-loving-heart.png" alt="Bust 03 Loving Heart" loading="lazy"></div>
-            <figcaption><strong>Bust 03 Loving Heart</strong><code>mascot/busts/bust-03-loving-heart.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/busts/bust-04-crying.png" alt="Bust 04 Crying" loading="lazy"></div>
-            <figcaption><strong>Bust 04 Crying</strong><code>mascot/busts/bust-04-crying.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/busts/bust-05-angry.png" alt="Bust 05 Angry" loading="lazy"></div>
-            <figcaption><strong>Bust 05 Angry</strong><code>mascot/busts/bust-05-angry.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/busts/bust-06-embarrassed.png" alt="Bust 06 Embarrassed" loading="lazy"></div>
-            <figcaption><strong>Bust 06 Embarrassed</strong><code>mascot/busts/bust-06-embarrassed.png</code></figcaption>
-          </figure>
-        </div>
-      </section>
-      <section class="asset-section" id="asset-08">
-        <header class="section-head"><span class="num">08</span><div><h2>牛小匠 Working / 学习工作</h2><p>学习、编程、数据、远程场景。</p></div><b>6</b></header>
-        <div class="asset-grid">
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/working/working-01-laptop-desk.png" alt="Working 01 Laptop Desk" loading="lazy"></div>
-            <figcaption><strong>Working 01 Laptop Desk</strong><code>mascot/working/working-01-laptop-desk.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/working/working-02-note-taking.png" alt="Working 02 Note Taking" loading="lazy"></div>
-            <figcaption><strong>Working 02 Note Taking</strong><code>mascot/working/working-02-note-taking.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/working/working-03-coding.png" alt="Working 03 Coding" loading="lazy"></div>
-            <figcaption><strong>Working 03 Coding</strong><code>mascot/working/working-03-coding.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/working/working-04-tablet-drawing.png" alt="Working 04 Tablet Drawing" loading="lazy"></div>
-            <figcaption><strong>Working 04 Tablet Drawing</strong><code>mascot/working/working-04-tablet-drawing.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/working/working-05-teaching-charts.png" alt="Working 05 Teaching Charts" loading="lazy"></div>
-            <figcaption><strong>Working 05 Teaching Charts</strong><code>mascot/working/working-05-teaching-charts.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/working/working-06-headphones-gaming.png" alt="Working 06 Headphones Gaming" loading="lazy"></div>
-            <figcaption><strong>Working 06 Headphones Gaming</strong><code>mascot/working/working-06-headphones-gaming.png</code></figcaption>
-          </figure>
-        </div>
-      </section>
-      <section class="asset-section" id="asset-09">
-        <header class="section-head"><span class="num">09</span><div><h2>牛小匠 Lifestyle / 生活场景</h2><p>活动、节日、休息提醒与营销 banner。</p></div><b>6</b></header>
-        <div class="asset-grid">
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/lifestyle/lifestyle-01-eating-noodles.png" alt="Lifestyle 01 Eating Noodles" loading="lazy"></div>
-            <figcaption><strong>Lifestyle 01 Eating Noodles</strong><code>mascot/lifestyle/lifestyle-01-eating-noodles.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/lifestyle/lifestyle-02-lazy-beanbag.png" alt="Lifestyle 02 Lazy Beanbag" loading="lazy"></div>
-            <figcaption><strong>Lifestyle 02 Lazy Beanbag</strong><code>mascot/lifestyle/lifestyle-02-lazy-beanbag.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/lifestyle/lifestyle-03-laptop-sitting.png" alt="Lifestyle 03 Laptop Sitting" loading="lazy"></div>
-            <figcaption><strong>Lifestyle 03 Laptop Sitting</strong><code>mascot/lifestyle/lifestyle-03-laptop-sitting.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/lifestyle/lifestyle-04-candy-pink.png" alt="Lifestyle 04 Candy Pink" loading="lazy"></div>
-            <figcaption><strong>Lifestyle 04 Candy Pink</strong><code>mascot/lifestyle/lifestyle-04-candy-pink.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/lifestyle/lifestyle-05-sleeping.png" alt="Lifestyle 05 Sleeping" loading="lazy"></div>
-            <figcaption><strong>Lifestyle 05 Sleeping</strong><code>mascot/lifestyle/lifestyle-05-sleeping.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/lifestyle/lifestyle-06-cheering-pompom.png" alt="Lifestyle 06 Cheering Pompom" loading="lazy"></div>
-            <figcaption><strong>Lifestyle 06 Cheering Pompom</strong><code>mascot/lifestyle/lifestyle-06-cheering-pompom.png</code></figcaption>
-          </figure>
-        </div>
-      </section>
-      <section class="asset-section" id="asset-10">
-        <header class="section-head"><span class="num">10</span><div><h2>牛小匠 Outfits / 服装变体</h2><p>节日、主题、二次创作基础像。</p></div><b>5</b></header>
-        <div class="asset-grid">
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/outfits/outfit-01-naked-basic.png" alt="Outfit 01 Naked Basic" loading="lazy"></div>
-            <figcaption><strong>Outfit 01 Naked Basic</strong><code>mascot/outfits/outfit-01-naked-basic.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/outfits/outfit-02-mandarin-collar.png" alt="Outfit 02 Mandarin Collar" loading="lazy"></div>
-            <figcaption><strong>Outfit 02 Mandarin Collar</strong><code>mascot/outfits/outfit-02-mandarin-collar.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/outfits/outfit-03-chinese-newyear.png" alt="Outfit 03 Chinese Newyear" loading="lazy"></div>
-            <figcaption><strong>Outfit 03 Chinese Newyear</strong><code>mascot/outfits/outfit-03-chinese-newyear.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/outfits/outfit-04-artist-painter.png" alt="Outfit 04 Artist Painter" loading="lazy"></div>
-            <figcaption><strong>Outfit 04 Artist Painter</strong><code>mascot/outfits/outfit-04-artist-painter.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage dark-stage"><img src="assets/mascot/outfits/outfit-05-white-basic.png" alt="Outfit 05 White Basic" loading="lazy"></div>
-            <figcaption><strong>Outfit 05 White Basic</strong><code>mascot/outfits/outfit-05-white-basic.png</code></figcaption>
-          </figure>
-        </div>
-      </section>
-      <section class="asset-section" id="asset-11">
-        <header class="section-head"><span class="num">11</span><div><h2>牛小匠 Extra Outfits / 补充服装</h2><p>额外主题服装，使用前确认场景。</p></div><b>2</b></header>
-        <div class="asset-grid">
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/outfits-extra/green-ai-balance.png" alt="Green AI Balance" loading="lazy"></div>
-            <figcaption><strong>Green AI Balance</strong><code>mascot/outfits-extra/green-ai-balance.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/outfits-extra/pink-student-desk.png" alt="Pink Student Desk" loading="lazy"></div>
-            <figcaption><strong>Pink Student Desk</strong><code>mascot/outfits-extra/pink-student-desk.png</code></figcaption>
-          </figure>
-        </div>
-      </section>
-      <section class="asset-section" id="asset-12">
-        <header class="section-head"><span class="num">12</span><div><h2>牛小匠 Variants / 风格变体</h2><p>像素、3D、玩偶和 diorama 等非标准风格。</p></div><b>5</b></header>
-        <div class="asset-grid">
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/variants/variant-01-pixel-8bit.png" alt="Variant 01 Pixel 8bit" loading="lazy"></div>
-            <figcaption><strong>Variant 01 Pixel 8bit</strong><code>mascot/variants/variant-01-pixel-8bit.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/variants/variant-02-3d-standing-grey.png" alt="Variant 02 3d Standing Grey" loading="lazy"></div>
-            <figcaption><strong>Variant 02 3d Standing Grey</strong><code>mascot/variants/variant-02-3d-standing-grey.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/variants/variant-03-3d-baseball-jacket.png" alt="Variant 03 3d Baseball Jacket" loading="lazy"></div>
-            <figcaption><strong>Variant 03 3d Baseball Jacket</strong><code>mascot/variants/variant-03-3d-baseball-jacket.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/variants/variant-04-3d-plushie-sitting.png" alt="Variant 04 3d Plushie Sitting" loading="lazy"></div>
-            <figcaption><strong>Variant 04 3d Plushie Sitting</strong><code>mascot/variants/variant-04-3d-plushie-sitting.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/variants/variant-05-3d-mini-desk-diorama.png" alt="Variant 05 3d Mini Desk Diorama" loading="lazy"></div>
-            <figcaption><strong>Variant 05 3d Mini Desk Diorama</strong><code>mascot/variants/variant-05-3d-mini-desk-diorama.png</code></figcaption>
-          </figure>
-        </div>
-      </section>
-      <section class="asset-section" id="asset-13">
-        <header class="section-head"><span class="num">13</span><div><h2>Chibi App Icons / App 图标</h2><p>Chibi 子集，营销和社媒图优先使用。</p></div><b>2</b></header>
-        <div class="asset-grid">
-          <figure class="asset-card">
-            <div class="asset-stage dark-stage"><img src="assets/mascot/chibi/app-icons/rounded-white.png" alt="Rounded White" loading="lazy"></div>
-            <figcaption><strong>Rounded White</strong><code>mascot/chibi/app-icons/rounded-white.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/chibi/app-icons/square-red.png" alt="Square Red" loading="lazy"></div>
-            <figcaption><strong>Square Red</strong><code>mascot/chibi/app-icons/square-red.png</code></figcaption>
-          </figure>
-        </div>
-      </section>
-      <section class="asset-section" id="asset-13">
-        <header class="section-head"><span class="num">13</span><div><h2>Chibi Expressions / 表情</h2><p>Chibi 子集，营销和社媒图优先使用。</p></div><b>4</b></header>
-        <div class="asset-grid">
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/chibi/expressions/red-cheer-confetti.png" alt="Red Cheer Confetti" loading="lazy"></div>
-            <figcaption><strong>Red Cheer Confetti</strong><code>mascot/chibi/expressions/red-cheer-confetti.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/chibi/expressions/red-cheering-stars.png" alt="Red Cheering Stars" loading="lazy"></div>
-            <figcaption><strong>Red Cheering Stars</strong><code>mascot/chibi/expressions/red-cheering-stars.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/chibi/expressions/red-hoodie-cheering.png" alt="Red Hoodie Cheering" loading="lazy"></div>
-            <figcaption><strong>Red Hoodie Cheering</strong><code>mascot/chibi/expressions/red-hoodie-cheering.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/chibi/expressions/red-thinking-question.png" alt="Red Thinking Question" loading="lazy"></div>
-            <figcaption><strong>Red Thinking Question</strong><code>mascot/chibi/expressions/red-thinking-question.png</code></figcaption>
-          </figure>
-        </div>
-      </section>
-      <section class="asset-section" id="asset-13">
-        <header class="section-head"><span class="num">13</span><div><h2>Chibi Lifestyle / 生活</h2><p>Chibi 子集，营销和社媒图优先使用。</p></div><b>10</b></header>
-        <div class="asset-grid">
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/chibi/lifestyle/beige-camera.png" alt="Beige Camera" loading="lazy"></div>
-            <figcaption><strong>Beige Camera</strong><code>mascot/chibi/lifestyle/beige-camera.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/chibi/lifestyle/black-backpack-explorer.png" alt="Black Backpack Explorer" loading="lazy"></div>
-            <figcaption><strong>Black Backpack Explorer</strong><code>mascot/chibi/lifestyle/black-backpack-explorer.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/chibi/lifestyle/black-gym-dumbbell.png" alt="Black Gym Dumbbell" loading="lazy"></div>
-            <figcaption><strong>Black Gym Dumbbell</strong><code>mascot/chibi/lifestyle/black-gym-dumbbell.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/chibi/lifestyle/black-map-backpack.png" alt="Black Map Backpack" loading="lazy"></div>
-            <figcaption><strong>Black Map Backpack</strong><code>mascot/chibi/lifestyle/black-map-backpack.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/chibi/lifestyle/black-noodles-boba.png" alt="Black Noodles Boba" loading="lazy"></div>
-            <figcaption><strong>Black Noodles Boba</strong><code>mascot/chibi/lifestyle/black-noodles-boba.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/chibi/lifestyle/brown-plan-coffee.png" alt="Brown Plan Coffee" loading="lazy"></div>
-            <figcaption><strong>Brown Plan Coffee</strong><code>mascot/chibi/lifestyle/brown-plan-coffee.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/chibi/lifestyle/dark-reading-coffee.png" alt="Dark Reading Coffee" loading="lazy"></div>
-            <figcaption><strong>Dark Reading Coffee</strong><code>mascot/chibi/lifestyle/dark-reading-coffee.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/chibi/lifestyle/olive-writing-plants.png" alt="Olive Writing Plants" loading="lazy"></div>
-            <figcaption><strong>Olive Writing Plants</strong><code>mascot/chibi/lifestyle/olive-writing-plants.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/chibi/lifestyle/red-celebration-popper.png" alt="Red Celebration Popper" loading="lazy"></div>
-            <figcaption><strong>Red Celebration Popper</strong><code>mascot/chibi/lifestyle/red-celebration-popper.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/chibi/lifestyle/red-reading-ai.png" alt="Red Reading AI" loading="lazy"></div>
-            <figcaption><strong>Red Reading AI</strong><code>mascot/chibi/lifestyle/red-reading-ai.png</code></figcaption>
-          </figure>
-        </div>
-      </section>
-      <section class="asset-section" id="asset-13">
-        <header class="section-head"><span class="num">13</span><div><h2>Chibi Working / 工作</h2><p>Chibi 子集，营销和社媒图优先使用。</p></div><b>11</b></header>
-        <div class="asset-grid">
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/chibi/working/bw-code-bubble.png" alt="Bw Code Bubble" loading="lazy"></div>
-            <figcaption><strong>Bw Code Bubble</strong><code>mascot/chibi/working/bw-code-bubble.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/chibi/working/purple-laptop-thumbs-chibi.png" alt="Purple Laptop Thumbs Chibi" loading="lazy"></div>
-            <figcaption><strong>Purple Laptop Thumbs Chibi</strong><code>mascot/chibi/working/purple-laptop-thumbs-chibi.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/chibi/working/purple-laptop-thumbs-realistic.png" alt="Purple Laptop Thumbs Realistic" loading="lazy"></div>
-            <figcaption><strong>Purple Laptop Thumbs Realistic</strong><code>mascot/chibi/working/purple-laptop-thumbs-realistic.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/chibi/working/purple-tablet-design-realistic.png" alt="Purple Tablet Design Realistic" loading="lazy"></div>
-            <figcaption><strong>Purple Tablet Design Realistic</strong><code>mascot/chibi/working/purple-tablet-design-realistic.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/chibi/working/red-coffee-pointing-realistic.png" alt="Red Coffee Pointing Realistic" loading="lazy"></div>
-            <figcaption><strong>Red Coffee Pointing Realistic</strong><code>mascot/chibi/working/red-coffee-pointing-realistic.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/chibi/working/red-laptop-closeup.png" alt="Red Laptop Closeup" loading="lazy"></div>
-            <figcaption><strong>Red Laptop Closeup</strong><code>mascot/chibi/working/red-laptop-closeup.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/chibi/working/red-laptop-jr-mug.png" alt="Red Laptop JR Mug" loading="lazy"></div>
-            <figcaption><strong>Red Laptop JR Mug</strong><code>mascot/chibi/working/red-laptop-jr-mug.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/chibi/working/red-pen-book.png" alt="Red Pen Book" loading="lazy"></div>
-            <figcaption><strong>Red Pen Book</strong><code>mascot/chibi/working/red-pen-book.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/chibi/working/red-tablet-teaching.png" alt="Red Tablet Teaching" loading="lazy"></div>
-            <figcaption><strong>Red Tablet Teaching</strong><code>mascot/chibi/working/red-tablet-teaching.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/chibi/working/red-tablet-thumbs.png" alt="Red Tablet Thumbs" loading="lazy"></div>
-            <figcaption><strong>Red Tablet Thumbs</strong><code>mascot/chibi/working/red-tablet-thumbs.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/chibi/working/red-teaching-chart.png" alt="Red Teaching Chart" loading="lazy"></div>
-            <figcaption><strong>Red Teaching Chart</strong><code>mascot/chibi/working/red-teaching-chart.png</code></figcaption>
-          </figure>
-        </div>
-      </section>
-      <section class="asset-section" id="asset-14">
-        <header class="section-head"><span class="num">14</span><div><h2>Sub-brand UniMate / 子品牌 mascot</h2><p>UniMate AI 子品牌 mascot。</p></div><b>4</b></header>
-        <div class="asset-grid">
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/unimate/laptop-u-mug.png" alt="Laptop U Mug" loading="lazy"></div>
-            <figcaption><strong>Laptop U Mug</strong><code>mascot/unimate/laptop-u-mug.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/unimate/laptop-warning-sweating.png" alt="Laptop Warning Sweating" loading="lazy"></div>
-            <figcaption><strong>Laptop Warning Sweating</strong><code>mascot/unimate/laptop-warning-sweating.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/unimate/tablet-thumbs.png" alt="Tablet Thumbs" loading="lazy"></div>
-            <figcaption><strong>Tablet Thumbs</strong><code>mascot/unimate/tablet-thumbs.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/unimate/thinking-question.png" alt="Thinking Question" loading="lazy"></div>
-            <figcaption><strong>Thinking Question</strong><code>mascot/unimate/thinking-question.png</code></figcaption>
-          </figure>
-        </div>
-      </section>
-      <section class="asset-section" id="asset-15">
-        <header class="section-head"><span class="num">15</span><div><h2>Sub-brand Job Hunter / 子品牌 mascot</h2><p>Job Hunter 子品牌 mascot。</p></div><b>2</b></header>
-        <div class="asset-grid">
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/jobhunter/beige-business.png" alt="Beige Business" loading="lazy"></div>
-            <figcaption><strong>Beige Business</strong><code>mascot/jobhunter/beige-business.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/jobhunter/blue-newspaper-ai.png" alt="Blue Newspaper AI" loading="lazy"></div>
-            <figcaption><strong>Blue Newspaper AI</strong><code>mascot/jobhunter/blue-newspaper-ai.png</code></figcaption>
-          </figure>
-        </div>
-      </section>
-      <section class="asset-section" id="asset-16">
-        <header class="section-head"><span class="num">16</span><div><h2>Inbox / 待整理素材</h2><p>未归档素材，保留用于筛选和后续整理。</p></div><b>3</b></header>
-        <div class="asset-grid">
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/_inbox/chatgpt-02-39-23.png" alt="Chatgpt 02 39 23" loading="lazy"></div>
-            <figcaption><strong>Chatgpt 02 39 23</strong><code>mascot/_inbox/chatgpt-02-39-23.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/_inbox/image-20260513-163441.png" alt="Image 20260513 163441" loading="lazy"></div>
-            <figcaption><strong>Image 20260513 163441</strong><code>mascot/_inbox/image-20260513-163441.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/mascot/_inbox/uuid-7904ea67.png" alt="Uuid 7904ea67" loading="lazy"></div>
-            <figcaption><strong>Uuid 7904ea67</strong><code>mascot/_inbox/uuid-7904ea67.png</code></figcaption>
-          </figure>
-        </div>
-      </section>
-      <section class="asset-section" id="asset-18">
-        <header class="section-head"><span class="num">18</span><div><h2>Career Impact Illustrations / 职业影响插画</h2><p>AI 职业诊断和职业成长场景插画。</p></div><b>16</b></header>
-        <div class="asset-grid">
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/illustrations/career-impact/hero-telescope.png" alt="Hero Telescope" loading="lazy"></div>
-            <figcaption><strong>Hero Telescope</strong><code>illustrations/career-impact/hero-telescope.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/illustrations/career-impact/map-78-careers-orbit.png" alt="Map 78 Careers Orbit" loading="lazy"></div>
-            <figcaption><strong>Map 78 Careers Orbit</strong><code>illustrations/career-impact/map-78-careers-orbit.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/illustrations/career-impact/path-journey-flag.png" alt="Path Journey Flag" loading="lazy"></div>
-            <figcaption><strong>Path Journey Flag</strong><code>illustrations/career-impact/path-journey-flag.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/illustrations/career-impact/quiz-growth-confident.png" alt="Quiz Growth Confident" loading="lazy"></div>
-            <figcaption><strong>Quiz Growth Confident</strong><code>illustrations/career-impact/quiz-growth-confident.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/illustrations/career-impact/quiz-mirror-relaxed.png" alt="Quiz Mirror Relaxed" loading="lazy"></div>
-            <figcaption><strong>Quiz Mirror Relaxed</strong><code>illustrations/career-impact/quiz-mirror-relaxed.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/illustrations/career-impact/quiz-risk-thinking.png" alt="Quiz Risk Thinking" loading="lazy"></div>
-            <figcaption><strong>Quiz Risk Thinking</strong><code>illustrations/career-impact/quiz-risk-thinking.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/illustrations/career-impact/result-ai-wizard.png" alt="Result AI Wizard" loading="lazy"></div>
-            <figcaption><strong>Result AI Wizard</strong><code>illustrations/career-impact/result-ai-wizard.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/illustrations/career-impact/result-creative-augmenter.png" alt="Result Creative Augmenter" loading="lazy"></div>
-            <figcaption><strong>Result Creative Augmenter</strong><code>illustrations/career-impact/result-creative-augmenter.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/illustrations/career-impact/result-cross-domain-translator.png" alt="Result Cross Domain Translator" loading="lazy"></div>
-            <figcaption><strong>Result Cross Domain Translator</strong><code>illustrations/career-impact/result-cross-domain-translator.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/illustrations/career-impact/result-half-beat-observer.png" alt="Result Half Beat Observer" loading="lazy"></div>
-            <figcaption><strong>Result Half Beat Observer</strong><code>illustrations/career-impact/result-half-beat-observer.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/illustrations/career-impact/result-mid-mountain-climber.png" alt="Result Mid Mountain Climber" loading="lazy"></div>
-            <figcaption><strong>Result Mid Mountain Climber</strong><code>illustrations/career-impact/result-mid-mountain-climber.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/illustrations/career-impact/result-old-map-holder.png" alt="Result Old Map Holder" loading="lazy"></div>
-            <figcaption><strong>Result Old Map Holder</strong><code>illustrations/career-impact/result-old-map-holder.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/illustrations/career-impact/result-sleeping-seed.png" alt="Result Sleeping Seed" loading="lazy"></div>
-            <figcaption><strong>Result Sleeping Seed</strong><code>illustrations/career-impact/result-sleeping-seed.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/illustrations/career-impact/result-still-life-vip.png" alt="Result Still Life Vip" loading="lazy"></div>
-            <figcaption><strong>Result Still Life Vip</strong><code>illustrations/career-impact/result-still-life-vip.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/illustrations/career-impact/result-wave-rider.png" alt="Result Wave Rider" loading="lazy"></div>
-            <figcaption><strong>Result Wave Rider</strong><code>illustrations/career-impact/result-wave-rider.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/illustrations/career-impact/subscribe-paper-plane.png" alt="Subscribe Paper Plane" loading="lazy"></div>
-            <figcaption><strong>Subscribe Paper Plane</strong><code>illustrations/career-impact/subscribe-paper-plane.png</code></figcaption>
-          </figure>
-        </div>
-      </section>
-      <section class="asset-section" id="asset-19">
-        <header class="section-head"><span class="num">19</span><div><h2>VI Boards / 视觉识别板</h2><p>JR Academy 与 UniMate AI 的视觉识别参考板。</p></div><b>2</b></header>
-        <div class="asset-grid">
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/illustrations/vi-boards/jr-academy-visual-identity.png" alt="JR Academy Visual Identity" loading="lazy"></div>
-            <figcaption><strong>JR Academy Visual Identity</strong><code>illustrations/vi-boards/jr-academy-visual-identity.png</code></figcaption>
-          </figure>
-          <figure class="asset-card">
-            <div class="asset-stage"><img src="assets/illustrations/vi-boards/unimate-ai-mascot-design.png" alt="Unimate AI Mascot Design" loading="lazy"></div>
-            <figcaption><strong>Unimate AI Mascot Design</strong><code>illustrations/vi-boards/unimate-ai-mascot-design.png</code></figcaption>
-          </figure>
-        </div>
-      </section>
-</section></main><script>
-(() => {
-  const notes = {
-    product: '当前：Product — 1px 暖边、18–28px 圆角、柔和多层阴影，用于官网、报名与学习产品。',
-    editorial: '当前：Editorial — 细深色描边、14–22px 圆角、彩色错位影，接近参考截图但保持 JR 品牌色。',
-    campaign: '当前：Campaign — 2px 深色边、10–14px 圆角、硬偏移阴影，只用于海报、活动和强传播物料。'
-  };
-  const buttons = [...document.querySelectorAll('[data-expression]')];
-  const note = document.querySelector('#expression-note');
-  const setExpression = (value) => {
-    document.body.dataset.expression = value;
-    buttons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.expression === value)));
-    if (note) note.textContent = notes[value];
-  };
-  buttons.forEach((button) => button.addEventListener('click', () => setExpression(button.dataset.expression)));
-  setExpression('editorial');
+
+<section class="jc-band jc-band--coral" id="buttons">
+<div class="jc-container">
+<div class="jc-band__head"><span class="jc-eyebrow">按钮</span><h2 class="jc-section-title">胶囊按钮，比 Airbotix 小一号</h2><p class="jc-lead">默认 40px；48px 只给营销页首屏主按钮。主按钮用 Airbotix 的浅珊瑚，配白字。</p></div>
+<div class="jc-card" style="gap: 24px;">
+<div class="row"><a class="jc-btn jc-btn--primary jc-btn--lg" href="#">看看我适合什么</a><a class="jc-btn jc-btn--secondary jc-btn--lg" href="#">了解全部产品</a><span class="jc-kicker">lg · 48 · hero only</span></div>
+<div class="row"><button class="jc-btn jc-btn--primary" type="button">保存我的档案</button><button class="jc-btn jc-btn--secondary" type="button">上传简历</button><button class="jc-btn jc-btn--text" type="button">为什么推荐</button><button class="jc-btn jc-btn--primary" type="button" aria-busy="true">正在保存</button><button class="jc-btn jc-btn--primary" type="button" disabled>先聊两句</button><span class="jc-kicker">md · 40 · default</span></div>
+<div class="row"><button class="jc-btn jc-btn--primary jc-btn--sm" type="button">继续学</button><button class="jc-btn jc-btn--secondary jc-btn--sm" type="button">活动详情</button><span class="jc-kicker">sm · 32 · in card</span></div>
+<div class="row" style="padding: 22px; border-radius: var(--jc-r-card); background: var(--jc-grad-bubblegum);"><a class="jc-btn jc-btn--on-color" href="#">彩色卡上用这个</a><span style="font-size: 13px; font-weight: 700;">on-color</span></div>
+<div class="row"><span class="jc-tag jc-tag--skill">技能</span><span class="jc-tag jc-tag--evidence">证据</span><span class="jc-tag jc-tag--experience">经验</span><span class="jc-tag jc-tag--expression">表达</span><span class="jc-tag jc-tag--position">定位</span><span class="jc-tag">依据：你自己说的</span><span class="jc-tag">示例 · 虚构</span></div>
+<div class="row"><a class="jc-chip" href="#">我是学生，想找工作</a><a class="jc-chip" href="#" aria-current="true">在职，想用 AI 提效</a><a class="jc-chip" href="#">想转行，还没定方向</a></div>
+</div>
+</div>
+</section>
+
+<section class="jc-band" id="cats">
+<div class="jc-container">
+<div class="jc-band__head"><span class="jc-eyebrow">分类卡</span><h2 class="jc-section-title">一类差距一张渐变卡</h2><p class="jc-lead">Airbotix 的渐变和同色光晕，卡上用白字（阳光黄卡用深墨字）。贴纸每屏最多一个。</p></div>
+<div class="jc-cat-grid">
+<a class="jc-cat jc-cat--skill" href="#"><span class="jc-sticker">热门</span><div><div class="jc-cat__tag">学技能</div><p class="jc-cat__title">AI 训练营与课程</p><p class="jc-cat__desc">AI 工程、RAG、Agent、数据分析，带项目和导师。</p></div><span class="jc-cat__cta">看课程 →</span><span class="jc-cat__blob" aria-hidden="true"></span></a>
+<a class="jc-cat jc-cat--evidence" href="#"><div><div class="jc-cat__tag">证明自己</div><p class="jc-cat__title">考证匠与作品档案</p><p class="jc-cat__desc">AWS、Azure 等认证备考；CareerOS 把项目整理成作品。</p></div><span class="jc-cat__cta">去备考 →</span><span class="jc-cat__blob" aria-hidden="true"></span></a>
+<a class="jc-cat jc-cat--experience" href="#"><div><div class="jc-cat__tag">攒经验</div><p class="jc-cat__title">P3 团队实战</p><p class="jc-cat__desc">像实习一样和真人协作，PR 被评审，做 Demo Day。</p></div><span class="jc-cat__cta">看项目 →</span><span class="jc-cat__blob" aria-hidden="true"></span></a>
+<a class="jc-cat jc-cat--expression" href="#"><div><div class="jc-cat__tag">练表达</div><p class="jc-cat__title">AI 模拟面试</p><p class="jc-cat__desc">用真实题练一次，看讲项目时差在哪。</p></div><span class="jc-cat__cta">开始练 →</span><span class="jc-cat__blob" aria-hidden="true"></span></a>
+<a class="jc-cat jc-cat--position" href="#"><div><div class="jc-cat__tag">看清自己</div><p class="jc-cat__title">我现在在哪</p><p class="jc-cat__desc">对照岗位要求，列出你已经有的和还差的。</p></div><span class="jc-cat__cta">免费开始 →</span><span class="jc-cat__blob" aria-hidden="true"></span></a>
+</div>
+</div>
+</section>
+
+<section class="jc-band jc-band--mint" id="cards">
+<div class="jc-container">
+<div class="jc-band__head"><span class="jc-eyebrow jc-eyebrow--mint">卡片</span><h2 class="jc-section-title">白卡讲内容，数字卡只放事实</h2></div>
+<div class="grid">
+<a class="jc-card" href="#"><span class="jc-card__icon" style="background: var(--jc-wash-coral);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c63d29" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 4-6"/></svg></span><h3 class="jc-card__title">AI 职业影响地图</h3><p class="jc-card__text">查你的工作会被 AI 影响多少，以及可以往哪转。</p></a>
+<a class="jc-card" href="#"><span class="jc-card__icon" style="background: var(--jc-wash-sky);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563d6" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg></span><h3 class="jc-card__title">考证匠</h3><p class="jc-card__text">AWS、Azure、CKA 等认证的备考、模考和错题本。</p></a>
+<a class="jc-card" href="#"><span class="jc-card__icon" style="background: var(--jc-wash-bubblegum);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c2185b" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><h3 class="jc-card__title">1v1 导师</h3><p class="jc-card__text">按小时约 AI 和求职导师，聊方向、改简历、练面试。</p></a>
+</div>
+<div class="grid" style="margin-top: 28px;">
+<div class="jc-stat jc-stat--skill"><div class="jc-stat__num" style="color: var(--jc-coral-deep);">6</div><div class="jc-stat__label">个职业阶段</div></div>
+<div class="jc-stat jc-stat--evidence"><div class="jc-stat__num" style="color: var(--jc-sky-deep);">5</div><div class="jc-stat__label">类差距</div></div>
+<div class="jc-stat jc-stat--experience"><div class="jc-stat__num" style="color: var(--jc-mint-deep);">免费</div><div class="jc-stat__label">网页评估与规划</div></div>
+</div>
+</div>
+</section>
+
+<section class="jc-band jc-band--night jc-dots" id="tech">
+<div class="jc-container">
+<div class="jc-band__head"><span class="jc-eyebrow jc-eyebrow--latin">CareerOS</span><h2 class="jc-section-title">网页帮你看清，桌面帮你做到</h2><p class="jc-lead">夜间区块：成人科技感的那一面。每页最多一个，用在 AI、CareerOS 和流程介绍。</p></div>
+<div class="grid">
+<div class="jc-panel-night"><div class="jc-kicker">01 · Assess · Web</div><h3 style="font-family: var(--jc-font-heading); font-size: 22px; margin: 8px 0 6px;">评估</h3><p style="margin: 0; color: var(--jc-on-night-muted); font-size: 15px;">对照岗位原文，列出已有与缺少，每条带依据。</p></div>
+<div class="jc-panel-night"><div class="jc-kicker">02 · Plan · Web</div><h3 style="font-family: var(--jc-font-heading); font-size: 22px; margin: 8px 0 6px;">规划</h3><p style="margin: 0; color: var(--jc-on-night-muted); font-size: 15px;">按每周时间排计划，只推荐补得上缺口的内容。</p></div>
+<div class="jc-panel-night"><div class="jc-kicker">03–06 · Desktop</div><h3 style="font-family: var(--jc-font-heading); font-size: 22px; margin: 8px 0 6px;">行动到成长</h3><p style="margin: 0; color: var(--jc-on-night-muted); font-size: 15px;">在 CareerOS 桌面版做真实任务，留下能核对的作品。</p></div>
+</div>
+<div style="margin-top: 28px;" class="row"><a class="jc-btn jc-btn--on-color" href="#">申请 CareerOS 试点</a><span class="jc-kicker">macOS · 试点中</span></div>
+</div>
+</section>
+
+<section class="jc-band" id="chat">
+<div class="jc-container">
+<div class="jc-band__head"><span class="jc-eyebrow">AI 对话</span><h2 class="jc-section-title">SSE 流式对话的完整状态</h2><p class="jc-lead">思考中 → 步骤事件 → 逐字输出（带光标）→ 完成（来源、操作、追问）。也包括停止和出错。点下面的按钮看一遍流式过程（示例数据）。</p></div>
+<div class="row" style="margin-bottom: 18px;"><button class="jc-btn jc-btn--secondary jc-btn--sm" type="button" id="replay">演示流式输出</button><span class="jc-caption">示例 · 本地模拟，不调用模型</span></div>
+
+<div class="jc-chat" aria-label="AI 对话示例">
+<div class="jc-chat__head"><span class="jc-msg__avatar" aria-hidden="true">AI</span><span class="jc-chat__title">看清自己 · 职业顾问</span><span class="jc-kicker">示例</span></div>
+<div class="jc-chat__thread" id="thread">
+<div class="jc-msg jc-msg--user"><div class="jc-msg__body">我是悉尼的会计硕士，明年毕业，想找数据相关的工作，每周 8 小时。</div></div>
+<div class="jc-msg jc-msg--ai">
+<span class="jc-msg__avatar" aria-hidden="true">AI</span>
+<div class="jc-msg__body">
+<div id="thinking" class="jc-thinking" hidden><span class="jc-thinking__dots" aria-hidden="true"><span></span><span></span><span></span></span>正在思考</div>
+<ul class="jc-steps" id="steps">
+<li class="jc-step jc-step--done" data-step="0"><span class="jc-step__icon" aria-hidden="true">✓</span>读取你的情况<span class="jc-step__time">0.4s</span></li>
+<li class="jc-step jc-step--done" data-step="1"><span class="jc-step__icon" aria-hidden="true">✓</span>对照 Junior Data Analyst 岗位要求<span class="jc-step__time">1.8s</span></li>
+<li class="jc-step jc-step--done" data-step="2"><span class="jc-step__icon" aria-hidden="true">✓</span>匹配可补差距的课程<span class="jc-step__time">0.9s</span></li>
+</ul>
+<div id="answer">
+<h4>先往 Junior Data Analyst 走</h4>
+<p>你懂财务数字，这是做数据分析的业务底子。按岗位要求看，最大的差距是 <code>SQL</code> 和一份能打开的分析作品。</p>
+<ul><li><strong>技能</strong>：SQL 查询与表连接，岗位要求写了，你没提到。</li><li><strong>证据</strong>：还没有可以给雇主看的分析作品。</li></ul>
+<p>第 1 周先用公开财务数据写 10 个查询，大约 3 小时。</p>
+</div>
+<div class="jc-sources" id="sources"><a class="jc-source" href="#"><span class="jc-source__n">1</span>Junior Data Analyst 岗位要求</a><a class="jc-source" href="#"><span class="jc-source__n">2</span>[对应课程] · 第 3 课</a></div>
+<div class="jc-msg__actions" id="actions"><button type="button">复制</button><button type="button">重新生成</button><button type="button">有用</button></div>
+</div>
+</div>
+<div class="jc-suggest" id="suggest"><a class="jc-chip" href="#">我还不确定要不要转数据</a><a class="jc-chip" href="#">上传简历让结果更准</a></div>
+</div>
+<div class="jc-composer">
+<label class="jc-composer__box" for="composer">
+<span class="jc-icon-btn" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.5l-8.5 8.5a5 5 0 01-7-7l9-9a3.5 3.5 0 015 5l-9 9a2 2 0 01-3-3l8-8"/></svg></span>
+<textarea class="jc-composer__input" id="composer" rows="1" placeholder="继续说，或问一个问题"></textarea>
+<button class="jc-icon-btn jc-icon-btn--send" id="sendbtn" type="button" aria-label="发送"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+</label>
+<div class="jc-composer__meta"><span>回车发送，Shift+回车换行</span><span class="jc-mono">AI credits · 12 left</span></div>
+</div>
+</div>
+<p class="jc-caption" id="chat-status" aria-live="polite" style="margin-top: 10px;">状态：回答完成</p>
+
+<div class="grid" style="margin-top: 32px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+<div class="jc-card jc-card--app"><div class="jc-kicker">State · stopped</div><p style="margin: 6px 0 0; font-size: 15px;">第 1 周先用公开财务数据写 10 个查询……</p><div class="jc-msg__stopped">已停止，以上是部分回答</div></div>
+<div class="jc-card jc-card--app"><div class="jc-kicker">State · error</div><div class="jc-notice jc-notice--error"><strong>没收到完整回答：</strong>网络断开了，已收到的内容还在。<button class="jc-btn jc-btn--secondary jc-btn--sm" type="button" style="margin-left: auto;">重试</button></div></div>
+<div class="jc-card jc-card--app"><div class="jc-kicker">Code block</div><div class="jc-code"><button class="jc-code__copy" type="button">复制</button>SELECT account, SUM(amount)<br>FROM ledger<br>GROUP BY account;</div></div>
+</div>
+</div>
+</section>
+
+<section class="jc-band jc-band--sky" id="flow">
+<div class="jc-container">
+<div class="jc-band__head"><span class="jc-eyebrow jc-eyebrow--sky">流程图</span><h2 class="jc-section-title">流程图与虚线流动</h2><p class="jc-lead">流动的虚线表示“正在往这边走”，一张图只有一段在流动。已完成是实线，没开始是静止虚线。</p></div>
+<p class="jc-caption" style="margin-bottom: 14px;">顺序：读简历 → 对照岗位（进行中）→ 找差距 → 排计划 → 在 CareerOS 桌面版行动。</p>
+<div class="jc-flow">
+<div class="jc-flow__node jc-flow__node--done"><span class="jc-kicker">Step 01</span><strong>读简历</strong><span class="jc-flow__status">已完成</span></div>
+<svg class="jc-flow__edge" viewBox="0 0 80 24" preserveAspectRatio="none" aria-hidden="true"><line class="jc-edge--done" x1="4" y1="12" x2="76" y2="12"/></svg>
+<div class="jc-flow__node jc-flow__node--active"><span class="jc-kicker">Step 02</span><strong>对照岗位</strong><span class="jc-flow__status">进行中</span></div>
+<svg class="jc-flow__edge" viewBox="0 0 80 24" preserveAspectRatio="none" aria-hidden="true"><line class="jc-edge--active" x1="4" y1="12" x2="76" y2="12"/></svg>
+<div class="jc-flow__node jc-flow__node--pending"><span class="jc-kicker">Step 03</span><strong>找差距</strong><span class="jc-flow__status">等待中</span></div>
+<svg class="jc-flow__edge" viewBox="0 0 80 24" preserveAspectRatio="none" aria-hidden="true"><line class="jc-edge--pending" x1="4" y1="12" x2="76" y2="12"/></svg>
+<div class="jc-flow__node jc-flow__node--pending"><span class="jc-kicker">Step 04</span><strong>排计划</strong><span class="jc-flow__status">等待中</span></div>
+<svg class="jc-flow__edge" viewBox="0 0 80 24" preserveAspectRatio="none" aria-hidden="true"><line class="jc-edge--pending" x1="4" y1="12" x2="76" y2="12"/></svg>
+<div class="jc-flow__node jc-flow__node--desktop"><span class="jc-kicker">Step 05 · Desktop</span><strong>行动</strong><span class="jc-flow__status">在 CareerOS 桌面版</span></div>
+</div>
+
+<div class="jc-band--night" style="margin-top: 32px; padding: 28px; border-radius: var(--jc-r-feature); background: var(--jc-dot-grid-night), var(--jc-night);">
+<p class="jc-kicker" style="margin: 0 0 14px;">Night variant · web → desktop handoff</p>
+<div class="jc-flow">
+<div class="jc-panel-night" style="min-width: 160px;"><span class="jc-kicker">Web</span><div style="font-weight: 700;">档案与计划</div></div>
+<svg class="jc-flow__edge" viewBox="0 0 80 24" preserveAspectRatio="none" aria-hidden="true"><line class="jc-edge--night" x1="4" y1="12" x2="76" y2="12"/></svg>
+<div class="jc-panel-night" style="min-width: 160px;"><span class="jc-kicker">Desktop</span><div style="font-weight: 700;">CareerOS 任务</div></div>
+<svg class="jc-flow__edge" viewBox="0 0 80 24" preserveAspectRatio="none" aria-hidden="true"><line class="jc-edge--pending" x1="4" y1="12" x2="76" y2="12"/></svg>
+<div class="jc-panel-night" style="min-width: 160px; border-style: dashed;"><span class="jc-kicker">Evidence</span><div style="font-weight: 700;">作品档案</div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="jc-band" id="product">
+<div class="jc-container stack">
+<div class="jc-band__head" style="margin: 0;"><span class="jc-eyebrow">产品组件</span><h2 class="jc-section-title">顶栏、六阶段、差距列表、表单、桥接入口、FAQ</h2></div>
+
+<div><div class="demo-label">网站顶栏</div>
+<header class="jc-header"><a class="jc-header__logo" href="#"><img src="assets/logo/logo-zh-full.svg" alt="匠人学院"></a><nav class="jc-nav" aria-label="示例导航"><a href="#" aria-current="page">看清自己</a><a href="#">学技能</a><a href="#">证明自己</a><a href="#">找工作</a><a href="#">社区活动</a></nav><div class="jc-header__actions"><a class="jc-btn jc-btn--secondary" href="#">申请 CareerOS 试点</a><a class="jc-btn jc-btn--primary" href="#">登录</a></div></header></div>
+
+<div><div class="demo-label">登录后：档案 + 六阶段</div>
+<nav class="jc-stages" aria-label="示例阶段"><button class="jc-profile" type="button"><span class="jc-avatar">林</span><span><strong>林晓（虚构）</strong> · Junior Data Analyst</span></button>
+<a class="jc-stage" href="#">评估 Assess</a><span class="jc-stage-arrow" aria-hidden="true">→</span><a class="jc-stage" href="#" aria-current="step">规划 Plan</a><span class="jc-stage-arrow" aria-hidden="true">→</span><a class="jc-stage jc-stage--desktop" href="#">行动 Act ↓</a><span class="jc-stage-arrow" aria-hidden="true">→</span><a class="jc-stage jc-stage--desktop" href="#">证明 Prove ↓</a><span class="jc-stage-arrow" aria-hidden="true">→</span><a class="jc-stage jc-stage--desktop" href="#">连接 Connect ↓</a><span class="jc-stage-arrow" aria-hidden="true">→</span><a class="jc-stage jc-stage--desktop" href="#">成长 Grow ↺</a></nav></div>
+
+<div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));">
+<div class="jc-card"><div class="row" style="gap: 8px;"><h3 class="jc-card__title">差在哪</h3><span class="jc-tag">示例 · 虚构</span></div>
+<ul class="jc-gaps">
+<li><span class="jc-tag jc-tag--skill">技能</span><span>SQL 查询与表连接 <a href="#">→ 对应课程</a><span class="jc-gap__src">岗位要求写了，简历里没有</span></span></li>
+<li><span class="jc-tag jc-tag--evidence">证据</span><span>没有能打开看的分析作品 <a href="#">→ CareerOS 任务</a><span class="jc-gap__src">简历只列了 Excel，没有链接</span></span></li>
+<li><span class="jc-tag jc-tag--experience">经验</span><span>只有课程作业，没有团队项目 <a href="#">→ P3</a><span class="jc-gap__src">来自简历第 2 段</span></span></li>
+<li><span class="jc-tag jc-tag--expression">表达</span><span>能不能用英文讲清一个分析结论<span class="jc-gap__src">做完一次模拟面试后可判断</span></span></li>
+</ul></div>
+<form class="jc-card" onsubmit="event.preventDefault()"><h3 class="jc-card__title">保存你的档案</h3>
+<div class="jc-field"><label class="jc-field__label" for="name">怎么称呼你</label><input class="jc-input" id="name" type="text" value="林晓"><span class="jc-field__hint">只用于页面里的称呼。</span></div>
+<div class="jc-field"><label class="jc-field__label" for="email">邮箱</label><input class="jc-input" id="email" type="email" value="" aria-invalid="true" aria-describedby="email-err"><span class="jc-field__error" id="email-err">出错：请填写邮箱，用来保存你的档案</span></div>
+<div><button class="jc-btn jc-btn--primary" type="submit">保存我的档案</button></div></form>
+</div>
+
+<div><div class="demo-label">桥接入口（SEO 内容页正文之后）</div>
+<aside class="jc-bridge"><span class="jc-cat__blob" aria-hidden="true"></span><div class="jc-bridge__text"><p class="jc-bridge__title">你离 Data Analyst 还差什么？</p><p style="margin: 0; font-size: 15px;">说说你的背景，对照这个岗位的要求逐条看。不用注册。</p></div><a class="jc-btn jc-btn--on-color" href="#">对照我的情况</a></aside></div>
+
+<div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+<div class="jc-faq"><details open><summary>网页版和 CareerOS 桌面版有什么区别？</summary><p>网页上免费完成评估和规划；在真实项目里动手、留下作品证据，需要用 CareerOS 桌面版。</p></details><details><summary>学 AI 需要编程基础吗？</summary><p>[沿用现有答案]</p></details></div>
+<div class="stack" style="gap: 12px;"><div class="jc-notice jc-notice--info"><strong>提示：</strong>上传简历后，判断依据会从“你自己说的”升级为“来自简历”。</div><div class="jc-notice jc-notice--success"><strong>已保存：</strong>你的档案已保存为第 1 版。</div></div>
+</div>
+</div>
+</section>
+
+<section class="jc-band jc-band--surface" id="content">
+<div class="jc-container">
+<div class="jc-band__head"><span class="jc-eyebrow">文案</span><h2 class="jc-section-title">文案：具体、直接、有依据</h2></div>
+<div class="table-wrap"><table class="ref">
+<thead><tr><th>场景</th><th>这样写</th><th>不要这样写</th></tr></thead>
+<tbody>
+<tr><td>主按钮</td><td>看看我适合什么 · 保存我的档案 · 对照我的情况</td><td>点击这里 · 立即开启你的旅程</td></tr>
+<tr><td>判断</td><td>SQL：岗位要求写了，简历里没有（依据：来自简历）</td><td>你的数据能力评分 62 分，超过 70% 的人</td></tr>
+<tr><td>没有依据</td><td>做完一次模拟面试后可判断</td><td>未知</td></tr>
+<tr><td>数字</td><td>6 个职业阶段 · 5 类差距</td><td>10000+ 学员 · 95% 就业率（无法核对）</td></tr>
+<tr><td>承诺</td><td>学完能独立做出一份可展示的分析作品</td><td>保证拿到 offer · 月入过万</td></tr>
+<tr><td>出错</td><td>没收到完整回答：网络断开了，已收到的内容还在。</td><td>出错了，请稍后再试。</td></tr>
+<tr><td>示例</td><td>林晓（虚构）· 示例</td><td>真实学员姓名、未授权截图</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="jc-band jc-band--sunshine" id="materials">
+<div class="jc-container">
+<div class="jc-band__head"><span class="jc-eyebrow jc-eyebrow--sunshine">课件与海报</span><h2 class="jc-section-title">课件、海报用同一套 JR Craft</h2><p class="jc-lead">没有第二种风格。课件是 16:9 的 JR Craft 页面，海报是 3:4 的 JR Craft 画面：同样的暖白底、五色、渐变卡、夜间区块和胶囊按钮，只是字号按画幅放大。规则见 COURSE_DESIGN.md 与 POSTER_DESIGN.md。</p></div>
+<div class="jc-material-row">
+<figure class="jc-material">
+<div class="jc-slide" aria-label="课件示例页（示例 · 虚构）">
+<div class="jc-slide__top"><span class="jc-kicker">LESSON 03 · RAG</span><img src="assets/logo/logo-zh-full.svg" alt="匠人学院" class="jc-slide__logo"></div>
+<h3 class="jc-slide__title">检索不到，模型就只能编</h3>
+<div class="jc-slide__cols">
+<div class="jc-slide__card jc-slide__card--coral"><span class="jc-slide__tag">问题</span><p>只靠模型记忆回答公司文档里的问题</p></div>
+<div class="jc-slide__card jc-slide__card--sky"><span class="jc-slide__tag">做法</span><p>先切块、建索引，按问题检索 3 段原文</p></div>
+<div class="jc-slide__card jc-slide__card--mint"><span class="jc-slide__tag">验证</span><p>回答里标出处，答不上就说找不到</p></div>
+</div>
+</div>
+<figcaption class="jc-caption">课件 16:9 · 1920×1080 · 标题 72px · 正文不小于 28px</figcaption>
+</figure>
+<figure class="jc-material jc-material--poster">
+<div class="jc-poster" aria-label="活动海报示例（示例 · 虚构）">
+<div class="jc-poster__top"><img src="assets/logo/logo-zh-white.png" alt="匠人学院" class="jc-poster__logo"><span class="jc-kicker">MELBOURNE · NOV</span></div>
+<p class="jc-poster__eyebrow">线下分享 · 示例</p>
+<h3 class="jc-poster__title">把简历改成岗位要的样子</h3>
+<p class="jc-poster__meta">周六 14:00 · 墨尔本 CBD · 免费</p>
+<span class="jc-poster__cta">扫码报名</span>
+</div>
+<figcaption class="jc-caption">海报 3:4 · 1242×1660 · 正文不小于 24px</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<section class="jc-band" id="logo">
+<div class="jc-container">
+<div class="jc-band__head"><span class="jc-eyebrow">Logo 与资产</span><h2 class="jc-section-title">只用 assets/logo 里的 v2 官方文件</h2><p class="jc-lead">浅底用完整中文 Logo，深底用反白 PNG，小位置用 JR Box。不拉伸、不改色、不加阴影或光晕。全部图片资产见资产库。</p></div>
+<div class="grid">
+<figure class="jc-card jc-logo-tile"><div class="jc-logo-tile__stage"><img src="assets/logo/logo-zh-full.svg" alt="匠人学院完整中文 Logo"></div><figcaption><strong>浅底 · 中文完整版</strong><span class="jc-kicker">logo-zh-full.svg</span></figcaption></figure>
+<figure class="jc-card jc-logo-tile"><div class="jc-logo-tile__stage jc-logo-tile__stage--night"><img src="assets/logo/logo-zh-white.png" alt="匠人学院反白 Logo"></div><figcaption><strong>深底 · 中文反白</strong><span class="jc-kicker">logo-zh-white.png</span></figcaption></figure>
+<figure class="jc-card jc-logo-tile"><div class="jc-logo-tile__stage"><img src="assets/logo/jr-box.svg" alt="JR Box 图标" style="height: 72px;"></div><figcaption><strong>图标位 · JR Box</strong><span class="jc-kicker">jr-box.svg</span></figcaption></figure>
+<figure class="jc-card jc-logo-tile"><div class="jc-logo-tile__stage jc-logo-tile__stage--night"><img src="assets/logo/logo-en-white.svg" alt="JR Academy 英文反白 Logo"></div><figcaption><strong>英文站深底</strong><span class="jc-kicker">logo-en-white.svg</span></figcaption></figure>
+</div>
+<div class="row" style="margin-top: 28px;"><a class="jc-btn jc-btn--secondary" href="assets.html">打开完整资产库</a></div>
+</div>
+</section>
+
+<section class="jc-band" id="tokens">
+<div class="jc-container">
+<div class="jc-band__head"><span class="jc-eyebrow">Token</span><h2 class="jc-section-title">Token 速查</h2><p class="jc-lead">完整定义在 <code style="font-family: var(--jc-font-mono); font-size: 0.85em;">tokens/jr-craft.css</code>，网站代码只引用这些名字。</p></div>
+<div class="table-wrap"><table class="ref">
+<thead><tr><th>类别</th><th>Token</th><th>值</th></tr></thead>
+<tbody>
+<tr><td>底色</td><td><code>--jc-canvas</code> <code>--jc-canvas-pure</code> <code>--jc-surface</code> <code>--jc-surface-soft</code></td><td>#FFFEF7 · #FFFFFF · #FFF8EE · #FFF1DE</td></tr>
+<tr><td>文字</td><td><code>--jc-ink</code> <code>--jc-ink-soft</code> <code>--jc-slate</code></td><td>#1F1B2D · #3D3851 · #6B6478</td></tr>
+<tr><td>夜间</td><td><code>--jc-night</code> <code>--jc-night-2</code> <code>--jc-on-night</code> <code>--jc-on-night-muted</code></td><td>#17142A · #221E38 · #F4F1FB · #B5AECB</td></tr>
+<tr><td>五色</td><td><code>--jc-coral</code> <code>--jc-sky</code> <code>--jc-mint</code> <code>--jc-sunshine</code> <code>--jc-bubblegum</code></td><td><span class="sw" style="background:#ff7a66"></span><span class="sw" style="background:#5daeff"></span><span class="sw" style="background:#3dd9a9"></span><span class="sw" style="background:#ffd43b"></span><span class="sw" style="background:#ff6ba9"></span></td></tr>
+<tr><td>深色文字</td><td><code>--jc-*-deep</code></td><td>#C63D29 · #2563D6 · #0F7A57 · #8A5F00 · #C2185B</td></tr>
+<tr><td>淡底</td><td><code>--jc-wash-*</code></td><td>#FFEFE9 · #E8F2FF · #DCF6EC · #FFF7D6 · #FFEAF3</td></tr>
+<tr><td>主按钮 / 焦点</td><td><code>--jc-primary</code> <code>--jc-focus</code></td><td>#FF7A66（白字）· #2563D6</td></tr>
+<tr><td>圆角</td><td><code>--jc-r-input</code> <code>--jc-r-app</code> <code>--jc-r-card</code> <code>--jc-r-feature</code> <code>--jc-r-program</code> <code>--jc-r-pill</code></td><td>14 · 20 · 24 · 32 · 40 · 9999</td></tr>
+<tr><td>按钮高</td><td><code>--jc-btn-sm</code> <code>--jc-btn-md</code> <code>--jc-btn-lg</code></td><td>32 · 40 · 48</td></tr>
+<tr><td>字号</td><td><code>--jc-fs-hero</code> <code>--jc-fs-section</code> <code>--jc-fs-h3</code> <code>--jc-fs-card</code> <code>--jc-fs-body</code> <code>--jc-fs-body-app</code></td><td>64/40 · 40/30 · 28 · 22 · 17 · 15</td></tr>
+<tr><td>动效</td><td><code>--jc-ease</code> <code>--jc-dash-speed</code></td><td>cubic-bezier(0.22, 1, 0.36, 1) · 1.2s</td></tr>
+</tbody></table></div>
+</div>
+</section>
+<script>
+(function () {
+	var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	var btn = document.getElementById('replay');
+	var thinking = document.getElementById('thinking');
+	var steps = Array.prototype.slice.call(document.querySelectorAll('#steps .jc-step'));
+	var answer = document.getElementById('answer');
+	var sources = document.getElementById('sources');
+	var actions = document.getElementById('actions');
+	var suggest = document.getElementById('suggest');
+	var status = document.getElementById('chat-status');
+	var send = document.getElementById('sendbtn');
+	var finalHTML = answer.innerHTML;
+	var timers = [];
+	var running = false;
+
+	function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+	function clearAll() { timers.forEach(clearTimeout); timers = []; }
+	function setStep(i, state, time) {
+		var li = steps[i];
+		li.className = 'jc-step jc-step--' + state;
+		li.querySelector('.jc-step__icon').textContent = state === 'done' ? '✓' : '';
+		li.querySelector('.jc-step__time').textContent = time || '';
+	}
+	function setSend(stop) {
+		send.className = 'jc-icon-btn ' + (stop ? 'jc-icon-btn--stop' : 'jc-icon-btn--send');
+		send.setAttribute('aria-label', stop ? '停止生成' : '发送');
+		send.innerHTML = stop
+			? '<svg width="14" height="14" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></svg>'
+			: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+	}
+	function finish(stopped) {
+		running = false;
+		clearAll();
+		var caret = answer.querySelector('.jc-caret');
+		if (caret) caret.remove();
+		setSend(false);
+		if (stopped) {
+			var note = document.createElement('div');
+			note.className = 'jc-msg__stopped';
+			note.textContent = '已停止，以上是部分回答';
+			answer.appendChild(note);
+			status.textContent = '状态：已停止';
+		} else {
+			sources.hidden = false; actions.hidden = false; suggest.hidden = false;
+			status.textContent = '状态：回答完成';
+		}
+	}
+	function play() {
+		if (running) return;
+		running = true;
+		clearAll();
+		sources.hidden = true; actions.hidden = true; suggest.hidden = true;
+		answer.innerHTML = '';
+		steps.forEach(function (_, i) { setStep(i, 'pending', ''); });
+		setSend(true);
+		thinking.hidden = false;
+		status.textContent = '状态：正在思考';
+		if (reduce) { thinking.hidden = true; steps.forEach(function (_, i) { setStep(i, 'done', ''); }); answer.innerHTML = finalHTML; finish(false); return; }
+		later(function () { setStep(0, 'running'); }, 500);
+		later(function () { setStep(0, 'done', '0.4s'); setStep(1, 'running'); }, 1100);
+		later(function () { setStep(1, 'done', '1.8s'); setStep(2, 'running'); }, 2400);
+		later(function () { setStep(2, 'done', '0.9s'); thinking.hidden = true; status.textContent = '状态：正在回答'; stream(); }, 3200);
+	}
+	function stream() {
+		var tmp = document.createElement('div');
+		tmp.innerHTML = finalHTML;
+		var blocks = Array.prototype.slice.call(tmp.children);
+		var caret = document.createElement('span');
+		caret.className = 'jc-caret';
+		caret.setAttribute('aria-hidden', 'true');
+		var bi = 0;
+		function nextBlock() {
+			if (!running) return;
+			if (bi >= blocks.length) { finish(false); return; }
+			var src = blocks[bi++];
+			var el = src.cloneNode(true);
+			var full = el.innerHTML;
+			el.innerHTML = '';
+			answer.appendChild(el);
+			var text = full.replace(/<[^>]+>/g, '');
+			var n = 0;
+			function tick() {
+				if (!running) return;
+				n = Math.min(text.length, n + 3);
+				el.textContent = text.slice(0, n);
+				el.appendChild(caret);
+				if (n < text.length) { later(tick, 40); } else { el.innerHTML = full; el.appendChild(caret); later(nextBlock, 180); }
+			}
+			tick();
+		}
+		nextBlock();
+	}
+	btn.addEventListener('click', play);
+	send.addEventListener('click', function () { if (running) finish(true); });
 })();
-</script></body></html>
+</script>
+</body>
+</html>

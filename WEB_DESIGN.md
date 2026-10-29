@@ -1,11 +1,13 @@
-# JR Craft · 匠人网站与 CareerOS 网页端设计规范
+# JR Craft · 匠人设计规范（数值与组件）
 
-适用：jiangren.com.au 全部公开页（首页、内容页、岗位页、产品与营销页、活动页）、“看清自己”主入口、登录后学习空间与 CareerOS 网页端、网页内的 AI 对话。
+JR Craft 是匠人学院**唯一**的视觉系统（owner 2026-10-29：“design system 只保留目前匠人的设计风格，之前的 neo brutalism 风格去掉”）。品牌基础（Logo、牛小匠、语气、子品牌隔离）在 `DESIGN.md`；本文定义所有数值和组件。
+
+适用：jiangren.com.au 全部公开页（首页、内容页、岗位页、产品与营销页、活动页）、“看清自己”主入口、登录后学习空间与 CareerOS 网页端、网页内的 AI 对话、邮件、课件与讲座 deck（`COURSE_DESIGN.md`）、海报与社媒图（`POSTER_DESIGN.md`）、电子书与 campaign 页、视频画面。
 
 不适用：
-- 课件、讲座 deck、海报、zine（仍按 `DESIGN.md` Register B）
 - CareerOS 桌面版（`jr-ai-learning/DESIGN.md`）
-- 邮件按钮（暂按 `DESIGN.md` 2026-10-19 规则，见 §11）
+- 子品牌产品（UniMate、考证匠、求职匠，各自的设计系统，见 `DESIGN.md` §8）
+- 邮件主按钮的形状（暂按 `DESIGN.md` §6.2 的 2026-10-19 规则，见 §11）
 
 Owner 决定（2026-10-27）：
 - “很像 Airbotix，只改几处”
@@ -19,15 +21,23 @@ Owner 决定（2026-10-27）：
 
 | 内容 | 文件 |
 | --- | --- |
+| 品牌基础（Logo、牛小匠、语气、子品牌） | `jr-academy-brand/DESIGN.md` |
 | 规范（本文） | `jr-academy-brand/WEB_DESIGN.md` |
-| 数值 token | `jr-academy-brand/tokens/jr-craft.css`（前缀 `--jc-`，与 Register B 的 `--jr-` 分开） |
+| 课件与课程物料 | `jr-academy-brand/COURSE_DESIGN.md` |
+| 海报与渠道图片 | `jr-academy-brand/POSTER_DESIGN.md` |
+| 数值 token | `jr-academy-brand/tokens/jr-craft.css`（前缀 `--jc-`，唯一一套 token） |
 | 组件参考样式 | `jr-academy-brand/styles/jr-craft.css`（类名前缀 `jc-`） |
-| 可视化展示页 | `jr-academy-brand/jr-craft.html`（浏览器直接打开；本地文件，不发到外部平台） |
+| 可视化展示页 | `jr-academy-brand/index.html`（浏览器直接打开；旧链接 `jr-craft.html` 自动跳转到这里） |
+| 图片资产库 | `jr-academy-brand/assets.html` |
 | 字体文件 | `jr-academy-brand/assets/fonts/jr-craft/`（含 OFL 授权） |
 | Logo | `jr-academy-brand/assets/logo/`（按 `DESIGN.md` §7.2 选文件） |
 | 产品决定与页面范围 | `docs/prd/CAREEROS_WEB_PRD.md` §0.1.10 与 `docs/prd/careeros-web/*` |
 
-网站代码只引用 `--jc-` token，不手写 hex。新值先加到 `tokens/jr-craft.css`，再使用。
+代码只引用 `--jc-` token，不手写 hex。新值先加到 `tokens/jr-craft.css`，再使用。
+
+## 2026-10-28 · 红色背景文字规则（Owner 已确认）
+
+红色、珊瑚红、鲑红及红色渐变背景上的全部文字使用白色，包含标题、正文、金额、标签和链接。复用 `--jc-on-primary` 或 `--jc-on-gradient`，不得使用黑色、深墨或深棕色。此规则覆盖组件和局部页面的旧配色。按实际承托文字的背景判断：暖白、奶油或白色内容卡仍用深色正文；嵌在红底区域里的白底卡片沿用白底正文规则；不得为了保留黑字把红底偷偷改成白底。邮件的写法与收件验收见 `DESIGN.md` §6.3。
 
 ## 1. 和 Airbotix 的关系
 
@@ -178,7 +188,7 @@ AI 回答一律按 Markdown 渲染（标题、列表、表格、代码块、加�
 
 ## 6. 组件
 
-类名见 `styles/jr-craft.css`，展示见 `jr-craft.html`。生产代码（`jr-academy-web-zh`，styled-components）按同样结构和 token 实现，不复制 hex。
+类名见 `styles/jr-craft.css`，展示见 `index.html`。生产代码（`jr-academy-web-zh`，styled-components）按同样结构和 token 实现，不复制 hex。
 
 ### 6.1 Eyebrow `.jc-eyebrow`
 
@@ -370,6 +380,22 @@ SEO 内容页通往“看清自己”的入口：
 - 宽度不够（640px 以下）时改为竖排，连线转 90°。
 - 减少动效设置下，流动线变成静止虚线。
 
+### 6.21 学习中心底部导航 `.jc-dock`
+
+学习中心（`/study-center`）桌面和手机都用同一条悬浮胶囊底部导航，五项固定为：首页、探索、学习、实战、我的。不加桌面侧边主导航（用户 2026-09-07 认可，2026-10-28 改为 JR Craft 样式）。
+
+- 白色半透明胶囊，圆角 45px，最大宽 760px，居中悬浮；选中项深墨底白字，`aria-current="page"`，选中状态不只靠颜色。
+- 每项点击区不小于 44px（实现为 58px 高）；键盘焦点可见。
+- 页面底部留出导航高度（`.jc-dock-spacer`）与 safe area，不遮住最后一个操作。
+- 内容决定布局，不把整页做成同一种“图标＋标题＋描述”卡片：
+  - 本周课程：班级选择、周切换、当地时区、课时列表，放首页前部。
+  - 继续学习：一个清楚的继续入口；没有记录时不虚构上次课时或进度。
+  - 学习记录与路径：开放列表；没有进度数据就不画百分比。
+  - 我的课程：真实课程封面、名称、班期、资料入口；缺图用明确占位，不伪造封面。
+  - 实验室：项目入口与简短说明；示意图不冒充实时产品截图。
+- 手机重新编排内容，不等比缩小桌面：单列，本周课表优先可见。
+- 验收：正常、加载、无报名、无排课、接口失败分别呈现，失败不能伪装成“没有课程”；390px 手机与桌面截图检查。
+
 ## 7. 动效
 
 - 曲线统一 `--jc-ease`。时长：状态变化 `--jc-dur-fast`（150ms），悬停 `--jc-dur`（250ms），大卡、大圆 `--jc-dur-slow`（500ms）。
@@ -403,20 +429,15 @@ SEO 内容页通往“看清自己”的入口：
 5. **SSR**：根布局与顶栏不得裸用 `useSearchParams()`（需 `<Suspense>`），`next build` 不得出现 deopted 页面。
 6. **按页面迁移**：按页面迁移，不一次性全站切换；每批迁移后做桌面与 390px 手机截图验收。
 
-## 11. 被取代与仍有效的旧规则
+## 11. 已退役的旧规则
 
-**本规范对网站与 CareerOS 网页端取代**：
-- `DESIGN.md` §0.0A Register A 精致软风（含珊瑚 `#FB6A4A` 主色、AI 标志渐变作为官网强调）
-- 2026-09-04 JR Soft Craft 在网页上的数值
-- 2026-10-19 默认主按钮在**网页与产品**上的规定（深墨方角，改为本规范的浅珊瑚胶囊配白字）
-- 根 `CLAUDE.md` 旧写法“官网禁硬阴影”（贴纸例外）
-- 根 `CLAUDE.md` 旧写法“Bricolage 仅限 Register B”（网页标题现用 Bricolage）
+2026-10-29 起 JR Craft 是唯一视觉系统。以下旧规则全部退役，不再用于任何物料：
+- 旧“精致软风”（含 `#FB6A4A` 珊瑚主色、AI 标志渐变）、2026-09-04 Soft Craft 三档强度、v4.x 品牌板。
+- 旧教学/海报风格：黑色粗边框、直角卡、黑色偏移硬阴影、橙粉暖底、Space Mono、zine 贴纸层，以及对应的旧 token 文件和品牌板。课件、海报、zine、campaign 一律改用 JR Craft。
+- 2026-10-19 默认主按钮在**网页与产品**上的规定（改为本规范的浅珊瑚胶囊配白字）。
 
 **仍有效**：
-- Register B（课件、海报、zine）全部规则
-- Logo 件套与红线（§7.2）
-- 牛小匠形象规范
-- 课程承诺红线
-- 2026-10-19 主按钮在**邮件**中的规定，待 owner 确认是否也改
+- Logo 件套与红线（`DESIGN.md` §7）、牛小匠形象规范（`DESIGN.md` §3）、课程承诺红线。
+- 2026-10-19 主按钮在**邮件**中的规定（`DESIGN.md` §6.2），待 owner 确认是否也改成浅珊瑚胶囊。
 
-**待收敛**：根目录 `tokens.css`／`tokens.json` 与 `tokens/tokens.css` 仍为 Register B token，供 deck 使用，不给网站用。
+**迁移**：已有页面、课件和海报按任务逐个迁到 `--jc-` token，不一次性全站重做；各项目里复制的旧品牌 token 文件在迁移时删除。

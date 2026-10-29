@@ -6,9 +6,12 @@ surface_family: event | course | campaign | product
 brand: jr-academy
 extends:
   - jr-academy-brand/DESIGN.md
+  - jr-academy-brand/WEB_DESIGN.md
   - jr-academy-brand/APPLICATIONS.md
   - jr-academy-brand/POSTER_DESIGN.md | jr-academy-brand/COURSE_DESIGN.md
-register: A | A-editorial | B
+system: jr-craft
+gap_color: skill | evidence | experience | expression | position | neutral
+ground: bright | night
 facts: path/to/current/SoT.md
 owner: name-or-team
 reviewed_at: YYYY-MM-DD
@@ -22,11 +25,11 @@ overrides: []
 - 目标用户：
 - 用户需要完成的决策/任务：
 
-## Register 决策
+## JR Craft 决策
 
-- 选择：
-- 原因：
-- 明确不使用的另一个 Register 特征：
+- 主差距色与原因：
+- 底色（暖白 / 夜间）与原因：
+- 个性元素（贴纸 / 波浪线 / 背景大圆 / 牛小匠，最多一个）：
 
 ## 当期事实 SoT
 
@@ -37,7 +40,7 @@ overrides: []
 ## 局部视觉决策
 
 - 主视觉母题：
-- 允许的局部辅色（引 token 名）：
+- 使用的差距色与淡底（引 `--jc-` token 名）：
 - 人物 / 城市 / 产品 / 作品资产：
 - 仅在本项目生效的覆盖：
 
@@ -54,7 +57,7 @@ overrides: []
 ## 验收
 
 - [ ] 事实 SoT 逐项一致
-- [ ] 品牌 / Register / token / Logo 正确
+- [ ] 品牌、`--jc-` token、Logo 正确；红色或珊瑚底上的字为白色
 - [ ] 原尺寸可读，无溢出、拉伸或静默 crop
 - [ ] 目标渠道最小预览可读
 - [ ] 生成式图像无文字、伪 Logo、伪 UI、水印

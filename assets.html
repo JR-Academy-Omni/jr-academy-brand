@@ -3,26 +3,26 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>JR Academy / 匠人学院完整图片资产库</title>
-  <meta name="description" content="JR Academy 当前 assets 目录完整图片资产库，包含 logo、装饰、牛小匠、Chibi、子品牌 mascot 与插画。" />
-  <link rel="stylesheet" href="tokens/tokens.css" />
+  <title>匠人学院图片资产库</title>
+  <meta name="description" content="匠人学院 JR Craft 设计系统的图片资产库：Logo、装饰、牛小匠、Chibi、子品牌形象与插画。" />
+  <link rel="stylesheet" href="tokens/jr-craft.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" />
+  <meta name="robots" content="noindex, nofollow" />
   <style>
-    :root{--dark:#0D0F12;--red:#FF4D4F;--red-aa:#D92D20;--purple:#7B61FF;--yellow:#FFC84D;--green:#22C55E;--paper:#FFFCF6;--panel:#FFFDF8;--line:#F3D8B5;--n900:#1F2937;--n600:#6B7280;--n300:#D1D5DB;--n100:#F3F4F6;--shadow:0 10px 28px rgba(13,15,18,.06)}
-    *{box-sizing:border-box} html,body{margin:0} body{font-family:var(--jr-font-sans);background:radial-gradient(circle at 24px 24px,rgba(255,200,77,.12) 0 1px,transparent 1px),linear-gradient(180deg,var(--paper),#fff8ea);background-size:42px 42px,auto;color:var(--dark);-webkit-font-smoothing:antialiased} a{color:inherit;text-decoration:none} .page{width:min(1280px,calc(100vw - 32px));margin:0 auto;padding:0 0 56px}
-    .sticky{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:12px 0;background:rgba(255,252,246,.92);backdrop-filter:blur(12px)} .sticky img{width:128px} .sticky strong{font-size:14px} .links{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap} .links a{min-height:34px;display:inline-flex;align-items:center;padding:0 13px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:12px;font-weight:900} .links .primary{background:var(--dark);border-color:var(--dark);color:#fff}
-    .hero{position:relative;overflow:hidden;margin:8px 0 14px;padding:28px;border:1px solid var(--line);border-radius:16px;background:rgba(255,253,248,.95);box-shadow:var(--shadow);display:grid;grid-template-columns:1fr 220px;gap:24px;align-items:center} .hero h1{margin:0 0 10px;font-size:38px;line-height:1.1} .hero p{margin:0;color:var(--n600);font-size:15px;line-height:1.7;font-weight:700} .hero .stats{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap} .stat{display:grid;gap:3px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff} .stat b{font-size:22px} .stat span{color:var(--n600);font-size:11px;font-weight:900} .hero .mascot{width:220px;max-height:250px;object-fit:contain;filter:drop-shadow(0 18px 18px rgba(13,15,18,.16))}
-    .toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin:14px 0} .toc a{display:flex;align-items:center;gap:8px;min-height:38px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:12px;font-weight:900} .toc span{display:inline-grid;place-items:center;min-width:24px;height:22px;border-radius:999px;background:var(--red-aa);color:#fff;font-size:11px}
-    .asset-section{margin-top:12px;padding:18px;border:1px solid var(--line);border-radius:16px;background:rgba(255,253,248,.95);box-shadow:var(--shadow)} .asset-section header{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px} .asset-section h2{display:inline;margin:0 0 5px 8px;font-size:18px} .asset-section p{margin:6px 0 0;color:var(--n600);font-size:12px;line-height:1.5} .asset-section header b{margin-left:auto;display:grid;place-items:center;min-width:34px;height:28px;border-radius:999px;background:var(--n100);color:var(--n600);font-size:12px} .num{display:inline-grid;place-items:center;min-width:34px;height:28px;border-radius:9px;background:var(--red-aa);color:#fff;font-weight:900}
-    .asset-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px} .asset-card{margin:0;display:grid;grid-template-rows:132px auto;gap:8px;min-height:200px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;text-align:center;overflow:hidden} .asset-frame{position:relative;display:grid;place-items:center;overflow:hidden;border-radius:8px;background:#FFFDF8} .asset-frame::before{content:"";position:absolute;inset:18% 14%;border-radius:50%;background:radial-gradient(circle at 50% 60%,rgba(255,200,77,.34),rgba(255,200,77,.10) 48%,transparent 72%);filter:blur(5px)} .asset-frame.dark{background:var(--dark)} .asset-frame.dark::before{background:radial-gradient(circle,rgba(255,255,255,.16),transparent 70%)} .asset-frame img{position:relative;z-index:1;max-width:92%;max-height:92%;object-fit:contain} figcaption strong{display:block;margin-bottom:5px;font-size:12px;line-height:1.25} code{display:inline-block;max-width:100%;padding:2px 6px;border-radius:4px;background:var(--n100);color:var(--n600);font-family:var(--jr-font-mono);font-size:10px;line-height:1.25;word-break:break-all}
+    :root{--dark:var(--jc-ink);--paper:var(--jc-canvas);--line:var(--jc-hairline);--n600:var(--jc-slate);--n100:var(--jc-surface-soft);--accent:var(--jc-coral-deep);--shadow:var(--jc-shadow-card)}
+    *{box-sizing:border-box} html,body{margin:0} body{font-family:var(--jc-font-body);background:var(--jc-canvas);color:var(--dark);-webkit-font-smoothing:antialiased} a{color:inherit;text-decoration:none} .page{width:min(1280px,calc(100vw - 32px));margin:0 auto;padding:0 0 56px}
+    .sticky{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:12px 0;background:rgba(255,254,247,.92);backdrop-filter:blur(12px)} .sticky img{width:128px} .sticky strong{font-size:14px} .links{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap} .links a{min-height:32px;display:inline-flex;align-items:center;padding:0 14px;border:2px solid var(--dark);border-radius:var(--jc-r-pill);font-size:13px;font-weight:700} .links .primary{background:var(--jc-primary);border-color:var(--jc-primary);color:var(--jc-on-primary)}
+    .hero{position:relative;overflow:hidden;margin:8px 0 14px;padding:32px;border-radius:var(--jc-r-feature);background:rgba(255,253,248,.95);box-shadow:var(--shadow);display:grid;grid-template-columns:1fr 220px;gap:24px;align-items:center} .hero h1{margin:0 0 10px;font-family:var(--jc-font-heading);font-size:40px;line-height:1.12} .hero p{margin:0;color:var(--jc-ink-soft);font-size:17px;line-height:1.7} .hero .stats{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap} .stat{display:grid;gap:3px;padding:12px 16px;border-radius:var(--jc-r-tile);background:var(--jc-wash-coral)} .stat b{font-family:var(--jc-font-heading);font-size:24px;color:var(--jc-coral-deep)} .stat span{color:var(--n600);font-size:11px;font-weight:900} .hero .mascot{width:220px;max-height:250px;object-fit:contain;filter:drop-shadow(0 18px 18px rgba(13,15,18,.16))}
+    .toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin:14px 0} .toc a{display:flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:var(--jc-r-pill);background:var(--jc-canvas-pure);box-shadow:var(--shadow);font-size:13px;font-weight:700} .toc span{display:inline-grid;place-items:center;min-width:26px;height:22px;border-radius:var(--jc-r-pill);background:var(--jc-wash-coral);color:var(--jc-coral-deep);font-size:12px}
+    .asset-section{margin-top:16px;padding:24px;border-radius:var(--jc-r-card);background:var(--jc-canvas-pure);box-shadow:var(--shadow)} .asset-section header{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px} .asset-section h2{display:inline;margin:0 0 5px 8px;font-family:var(--jc-font-heading);font-size:20px} .asset-section p{margin:6px 0 0;color:var(--n600);font-size:12px;line-height:1.5} .asset-section header b{margin-left:auto;display:grid;place-items:center;min-width:34px;height:28px;border-radius:999px;background:var(--n100);color:var(--n600);font-size:12px} .num{display:inline-grid;place-items:center;min-width:34px;height:28px;border-radius:var(--jc-r-pill);background:var(--jc-coral);color:var(--jc-on-primary);font-family:var(--jc-font-mono);font-size:12px;font-weight:700}
+    .asset-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px} .asset-card{margin:0;display:grid;grid-template-rows:132px auto;gap:8px;min-height:200px;padding:10px;border:1px solid var(--line);border-radius:var(--jc-r-tile);background:var(--jc-canvas-pure);text-align:center;overflow:hidden} .asset-frame{position:relative;display:grid;place-items:center;overflow:hidden;border-radius:var(--jc-r-sm);background:var(--jc-canvas)} .asset-frame::before{content:"";position:absolute;inset:18% 14%;border-radius:50%;background:radial-gradient(circle at 50% 60%,var(--jc-wash-sunshine),transparent 72%);filter:blur(5px)} .asset-frame.dark{background:var(--jc-night)} .asset-frame.dark::before{background:radial-gradient(circle,rgba(255,255,255,.16),transparent 70%)} .asset-frame img{position:relative;z-index:1;max-width:92%;max-height:92%;object-fit:contain} figcaption strong{display:block;margin-bottom:5px;font-size:12px;line-height:1.25} code{display:inline-block;max-width:100%;padding:2px 6px;border-radius:var(--jc-r-xs);background:var(--n100);color:var(--n600);font-family:var(--jc-font-mono);font-size:10px;line-height:1.25;word-break:break-all}
     @media(max-width:720px){.page{width:min(100vw - 20px,560px)}.sticky{align-items:flex-start;flex-direction:column}.links{margin-left:0}.hero{grid-template-columns:1fr;padding:20px}.hero h1{font-size:30px}.hero .mascot{width:170px;margin:auto}.asset-grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}}
   </style>
 </head>
 <body><main class="page">
-  <nav class="sticky"><img src="assets/logo/logo-official-black.svg" alt="JR Academy"><strong>完整图片资产库</strong><div class="links"><a href="index.html">13 模块规范</a><a class="primary" href="assets.html">132 个图片资产</a></div></nav>
-  <section class="hero"><div><h1>JR Academy 完整图片 / 吉祥物资产库</h1><p>这个页面按当前 `jr-academy-brand/assets/` 实际文件生成。所有 Logo、装饰、牛小匠、Chibi、子品牌 mascot、_inbox、Career Impact 插画和 VI Boards 都在这里。</p><div class="stats"><span class="stat"><b>132</b><span>图片文件</span></span><span class="stat"><b>22</b><span>资产分组</span></span><span class="stat"><b>0</b><span>漏引用</span></span></div></div><img class="mascot" src="assets/mascot/official/01-hero-fullbody.png" alt="牛小匠"></section>
-  <nav class="toc"><a href="#spec"><span>2</span>Spec Sheets / 规格总览</a>
-<a href="#logo-current"><span>14</span>Logo Family / 当前 Logo</a>
-<a href="#logo-backup"><span>3</span>Logo Backup / 历史备份</a>
+  <nav class="sticky"><img src="assets/logo/logo-zh-full.svg" alt="匠人学院"><strong>完整图片资产库</strong><div class="links"><a href="index.html">JR Craft 设计系统</a><a class="primary" href="assets.html">图片资产库</a></div></nav>
+  <section class="hero"><div><h1>匠人学院图片资产库</h1><p>按 assets 目录实际文件列出的 Logo、手绘装饰、牛小匠、Chibi、子品牌形象和插画。使用规则见 DESIGN.md：Logo §7，牛小匠 §3，插画与装饰 §9。</p><div class="stats"><span class="stat"><b>123</b><span>图片文件</span></span><span class="stat"><b>20</b><span>资产分组</span></span></div></div><img class="mascot" src="assets/mascot/official/01-hero-fullbody.png" alt="牛小匠"></section>
+  <nav class="toc"><a href="#logo-current"><span>13</span>Logo Family / 当前 Logo</a>
 <a href="#decorations"><span>8</span>Decorations / 手绘装饰</a>
 <a href="#official"><span>8</span>牛小匠 Official / 官方主形象</a>
 <a href="#heads"><span>4</span>牛小匠 Heads / 头像状态</a>
@@ -42,26 +42,16 @@
 <a href="#inbox"><span>3</span>Inbox / 待整理素材</a>
 <a href="#career-impact"><span>16</span>Career Impact / 职业影响力插画</a>
 <a href="#vi-boards"><span>2</span>VI Boards / 设计板</a></nav>
-  <section class="asset-section" id="spec">
-    <header><div><span class="num">01</span><h2>Spec Sheets / 规格总览</h2><p>新旧规格总览图，方便回看设计演进。</p></div><b>2</b></header>
-    <div class="asset-grid"><figure class="asset-card">
-      <div class="asset-frame"><img src="assets/spec-sheet-v2.png" alt="Spec Sheet V2" loading="lazy"></div>
-      <figcaption><strong>Spec Sheet V2</strong><code>spec-sheet-v2.png</code></figcaption>
-    </figure>
-<figure class="asset-card">
-      <div class="asset-frame"><img src="assets/spec-sheet-v4.png" alt="Spec Sheet V4" loading="lazy"></div>
-      <figcaption><strong>Spec Sheet V4</strong><code>spec-sheet-v4.png</code></figcaption>
-    </figure></div>
-  </section><section class="asset-section" id="logo-current">
-    <header><div><span class="num">02</span><h2>Logo Family / 当前 Logo</h2><p>当前可用的 JR Academy logo、app icon、tagline 与牛小匠 logo。</p></div><b>14</b></header>
+  <section class="asset-section" id="logo-current">
+    <header><div><span class="num">01</span><h2>Logo Family / 当前 Logo</h2><p>当前可用的 v2 Logo、App 图标、口号与牛小匠头像。选用规则见 DESIGN.md §7.2。</p></div><b>13</b></header>
     <div class="asset-grid">
 <figure class="asset-card">
       <div class="asset-frame"><img src="assets/logo/logo-official-black.svg" alt="JR Academy Official Chinese Lockup" loading="lazy"></div>
-      <figcaption><strong>Official Designer Lockup</strong><code>logo/logo-official-black.svg</code></figcaption>
+      <figcaption><strong>完整中文 Logo（同 logo-zh-full.svg）</strong><code>logo/logo-official-black.svg</code></figcaption>
     </figure>
 <figure class="asset-card">
       <div class="asset-frame dark"><img src="assets/logo/logo-official-icon.svg" alt="JR Academy Official Icon Mark" loading="lazy"></div>
-      <figcaption><strong>Official Designer Icon</strong><code>logo/logo-official-icon.svg</code></figcaption>
+      <figcaption><strong>JR Box（同 jr-box.svg）</strong><code>logo/logo-official-icon.svg</code></figcaption>
     </figure><figure class="asset-card">
       <div class="asset-frame"><img src="assets/logo/app-icon-red.png" alt="App Icon Red" loading="lazy"></div>
       <figcaption><strong>App Icon Red</strong><code>logo/app-icon-red.png</code></figcaption>
@@ -91,16 +81,12 @@
       <figcaption><strong>Logo Zh Full</strong><code>logo/logo-zh-full.png</code></figcaption>
     </figure>
 <figure class="asset-card">
-      <div class="asset-frame"><img src="assets/logo/logo-zh-full.svg" alt="Legacy Chinese Lockup" loading="lazy"></div>
-      <figcaption><strong>Legacy Chinese Lockup</strong><code>logo/logo-zh-full.svg</code></figcaption>
+      <div class="asset-frame"><img src="assets/logo/logo-zh-full.svg" alt="Logo Zh Full" loading="lazy"></div>
+      <figcaption><strong>完整中文 Logo（浅底）</strong><code>logo/logo-zh-full.svg</code></figcaption>
     </figure>
 <figure class="asset-card">
       <div class="asset-frame dark"><img src="assets/logo/logo-zh-white.png" alt="Logo Zh White" loading="lazy"></div>
       <figcaption><strong>Logo Zh White</strong><code>logo/logo-zh-white.png</code></figcaption>
-    </figure>
-<figure class="asset-card">
-      <div class="asset-frame dark"><img src="assets/logo/logo-zh-white.svg" alt="Logo Zh White" loading="lazy"></div>
-      <figcaption><strong>Logo Zh White</strong><code>logo/logo-zh-white.svg</code></figcaption>
     </figure>
 <figure class="asset-card">
       <div class="asset-frame"><img src="assets/logo/niuxiaojiang-logo.png" alt="Niuxiaojiang Logo" loading="lazy"></div>
@@ -110,22 +96,8 @@
       <div class="asset-frame"><img src="assets/logo/tagline-xueai-laijiangren.png" alt="学 AI 来匠人单独标语素材" loading="lazy"></div>
       <figcaption><strong>学 AI 来匠人 / 单独标语素材</strong><code>logo/tagline-xueai-laijiangren.png</code></figcaption>
     </figure></div>
-  </section><section class="asset-section" id="logo-backup">
-    <header><div><span class="num">03</span><h2>Logo Backup / 历史备份</h2><p>旧版 logo 备份，不删除，保留对照。</p></div><b>3</b></header>
-    <div class="asset-grid"><figure class="asset-card">
-      <div class="asset-frame"><img src="assets/logo/_backup-pre-2026-05-15/jr-box.svg" alt="JR Box" loading="lazy"></div>
-      <figcaption><strong>JR Box</strong><code>logo/_backup-pre-2026-05-15/jr-box.svg</code></figcaption>
-    </figure>
-<figure class="asset-card">
-      <div class="asset-frame"><img src="assets/logo/_backup-pre-2026-05-15/logo-zh-full.svg" alt="Logo Zh Full" loading="lazy"></div>
-      <figcaption><strong>Logo Zh Full</strong><code>logo/_backup-pre-2026-05-15/logo-zh-full.svg</code></figcaption>
-    </figure>
-<figure class="asset-card">
-      <div class="asset-frame dark"><img src="assets/logo/_backup-pre-2026-05-15/logo-zh-white.svg" alt="Logo Zh White" loading="lazy"></div>
-      <figcaption><strong>Logo Zh White</strong><code>logo/_backup-pre-2026-05-15/logo-zh-white.svg</code></figcaption>
-    </figure></div>
   </section><section class="asset-section" id="decorations">
-    <header><div><span class="num">04</span><h2>Decorations / 手绘装饰</h2><p>星星、箭头、强调线等品牌装饰元素。</p></div><b>8</b></header>
+    <header><div><span class="num">02</span><h2>Decorations / 手绘装饰</h2><p>星星、箭头、强调线等品牌装饰元素。</p></div><b>8</b></header>
     <div class="asset-grid"><figure class="asset-card">
       <div class="asset-frame"><img src="assets/decorations/arrow-loop-black.png" alt="Arrow Loop Black" loading="lazy"></div>
       <figcaption><strong>Arrow Loop Black</strong><code>decorations/arrow-loop-black.png</code></figcaption>
@@ -159,7 +131,7 @@
       <figcaption><strong>Yellow Brush Underline</strong><code>decorations/yellow-brush-underline.png</code></figcaption>
     </figure></div>
   </section><section class="asset-section" id="official">
-    <header><div><span class="num">05</span><h2>牛小匠 Official / 官方主形象</h2><p>主视觉和产品 hero 场景优先使用这一组。</p></div><b>8</b></header>
+    <header><div><span class="num">03</span><h2>牛小匠 Official / 官方主形象</h2><p>主视觉和产品 hero 场景优先使用这一组。</p></div><b>8</b></header>
     <div class="asset-grid"><figure class="asset-card">
       <div class="asset-frame"><img src="assets/mascot/official/01-hero-fullbody.png" alt="01 Hero Fullbody" loading="lazy"></div>
       <figcaption><strong>01 Hero Fullbody</strong><code>mascot/official/01-hero-fullbody.png</code></figcaption>
@@ -193,7 +165,7 @@
       <figcaption><strong>08 Cheering Victory</strong><code>mascot/official/08-cheering-victory.png</code></figcaption>
     </figure></div>
   </section><section class="asset-section" id="heads">
-    <header><div><span class="num">06</span><h2>牛小匠 Heads / 头像状态</h2><p>空状态、卡片角标、提示区域使用。</p></div><b>4</b></header>
+    <header><div><span class="num">04</span><h2>牛小匠 Heads / 头像状态</h2><p>空状态、卡片角标、提示区域使用。</p></div><b>4</b></header>
     <div class="asset-grid"><figure class="asset-card">
       <div class="asset-frame"><img src="assets/mascot/heads/01-default.png" alt="01 Default" loading="lazy"></div>
       <figcaption><strong>01 Default</strong><code>mascot/heads/01-default.png</code></figcaption>
@@ -211,7 +183,7 @@
       <figcaption><strong>04 Clipboard</strong><code>mascot/heads/04-clipboard.png</code></figcaption>
     </figure></div>
   </section><section class="asset-section" id="emojis">
-    <header><div><span class="num">07</span><h2>牛小匠 Emojis / 表情</h2><p>聊天、反馈和轻量互动使用。</p></div><b>6</b></header>
+    <header><div><span class="num">05</span><h2>牛小匠 Emojis / 表情</h2><p>聊天、反馈和轻量互动使用。</p></div><b>6</b></header>
     <div class="asset-grid"><figure class="asset-card">
       <div class="asset-frame"><img src="assets/mascot/emojis/emoji-01-happy-tongue.png" alt="Emoji 01 Happy Tongue" loading="lazy"></div>
       <figcaption><strong>Emoji 01 Happy Tongue</strong><code>mascot/emojis/emoji-01-happy-tongue.png</code></figcaption>
@@ -237,7 +209,7 @@
       <figcaption><strong>Emoji 06 Wow Shout</strong><code>mascot/emojis/emoji-06-wow-shout.png</code></figcaption>
     </figure></div>
   </section><section class="asset-section" id="busts">
-    <header><div><span class="num">08</span><h2>牛小匠 Busts / 半身表情</h2><p>更强情绪表达的半身资产。</p></div><b>6</b></header>
+    <header><div><span class="num">06</span><h2>牛小匠 Busts / 半身表情</h2><p>更强情绪表达的半身资产。</p></div><b>6</b></header>
     <div class="asset-grid"><figure class="asset-card">
       <div class="asset-frame"><img src="assets/mascot/busts/bust-01-cheer-victory.png" alt="Bust 01 Cheer Victory" loading="lazy"></div>
       <figcaption><strong>Bust 01 Cheer Victory</strong><code>mascot/busts/bust-01-cheer-victory.png</code></figcaption>
@@ -263,7 +235,7 @@
       <figcaption><strong>Bust 06 Embarrassed</strong><code>mascot/busts/bust-06-embarrassed.png</code></figcaption>
     </figure></div>
   </section><section class="asset-section" id="working">
-    <header><div><span class="num">09</span><h2>牛小匠 Working / 工作学习动作</h2><p>学习、写代码、讲解、做笔记等场景。</p></div><b>6</b></header>
+    <header><div><span class="num">07</span><h2>牛小匠 Working / 工作学习动作</h2><p>学习、写代码、讲解、做笔记等场景。</p></div><b>6</b></header>
     <div class="asset-grid"><figure class="asset-card">
       <div class="asset-frame"><img src="assets/mascot/working/working-01-laptop-desk.png" alt="Working 01 Laptop Desk" loading="lazy"></div>
       <figcaption><strong>Working 01 Laptop Desk</strong><code>mascot/working/working-01-laptop-desk.png</code></figcaption>
@@ -289,7 +261,7 @@
       <figcaption><strong>Working 06 Headphones Gaming</strong><code>mascot/working/working-06-headphones-gaming.png</code></figcaption>
     </figure></div>
   </section><section class="asset-section" id="lifestyle">
-    <header><div><span class="num">10</span><h2>牛小匠 Lifestyle / 生活场景</h2><p>轻松、陪伴、休息、庆祝等生活化场景。</p></div><b>6</b></header>
+    <header><div><span class="num">08</span><h2>牛小匠 Lifestyle / 生活场景</h2><p>轻松、陪伴、休息、庆祝等生活化场景。</p></div><b>6</b></header>
     <div class="asset-grid"><figure class="asset-card">
       <div class="asset-frame"><img src="assets/mascot/lifestyle/lifestyle-01-eating-noodles.png" alt="Lifestyle 01 Eating Noodles" loading="lazy"></div>
       <figcaption><strong>Lifestyle 01 Eating Noodles</strong><code>mascot/lifestyle/lifestyle-01-eating-noodles.png</code></figcaption>
@@ -315,7 +287,7 @@
       <figcaption><strong>Lifestyle 06 Cheering Pompom</strong><code>mascot/lifestyle/lifestyle-06-cheering-pompom.png</code></figcaption>
     </figure></div>
   </section><section class="asset-section" id="outfits">
-    <header><div><span class="num">11</span><h2>牛小匠 Outfits / 服装造型</h2><p>基础、节日、艺术等不同 outfit。</p></div><b>5</b></header>
+    <header><div><span class="num">09</span><h2>牛小匠 Outfits / 服装造型</h2><p>基础、节日、艺术等不同 outfit。</p></div><b>5</b></header>
     <div class="asset-grid"><figure class="asset-card">
       <div class="asset-frame"><img src="assets/mascot/outfits/outfit-01-naked-basic.png" alt="Outfit 01 Naked Basic" loading="lazy"></div>
       <figcaption><strong>Outfit 01 Naked Basic</strong><code>mascot/outfits/outfit-01-naked-basic.png</code></figcaption>
@@ -337,7 +309,7 @@
       <figcaption><strong>Outfit 05 White Basic</strong><code>mascot/outfits/outfit-05-white-basic.png</code></figcaption>
     </figure></div>
   </section><section class="asset-section" id="outfits-extra">
-    <header><div><span class="num">12</span><h2>牛小匠 Extra Outfits / 扩展造型</h2><p>额外扩展造型，不删除。</p></div><b>2</b></header>
+    <header><div><span class="num">10</span><h2>牛小匠 Extra Outfits / 扩展造型</h2><p>额外扩展造型，不删除。</p></div><b>2</b></header>
     <div class="asset-grid"><figure class="asset-card">
       <div class="asset-frame"><img src="assets/mascot/outfits-extra/green-ai-balance.png" alt="Green AI Balance" loading="lazy"></div>
       <figcaption><strong>Green AI Balance</strong><code>mascot/outfits-extra/green-ai-balance.png</code></figcaption>
@@ -347,7 +319,7 @@
       <figcaption><strong>Pink Student Desk</strong><code>mascot/outfits-extra/pink-student-desk.png</code></figcaption>
     </figure></div>
   </section><section class="asset-section" id="variants">
-    <header><div><span class="num">13</span><h2>牛小匠 Variants / 风格变体</h2><p>像素、3D、桌面小场景等实验变体。</p></div><b>5</b></header>
+    <header><div><span class="num">11</span><h2>牛小匠 Variants / 风格变体</h2><p>像素、3D、桌面小场景等实验变体。</p></div><b>5</b></header>
     <div class="asset-grid"><figure class="asset-card">
       <div class="asset-frame"><img src="assets/mascot/variants/variant-01-pixel-8bit.png" alt="Variant 01 Pixel 8bit" loading="lazy"></div>
       <figcaption><strong>Variant 01 Pixel 8bit</strong><code>mascot/variants/variant-01-pixel-8bit.png</code></figcaption>
@@ -369,7 +341,7 @@
       <figcaption><strong>Variant 05 3d Mini Desk Diorama</strong><code>mascot/variants/variant-05-3d-mini-desk-diorama.png</code></figcaption>
     </figure></div>
   </section><section class="asset-section" id="chibi-icons">
-    <header><div><span class="num">14</span><h2>Chibi App Icons / Chibi 图标</h2><p>Chibi 风格 app icon。</p></div><b>2</b></header>
+    <header><div><span class="num">12</span><h2>Chibi App Icons / Chibi 图标</h2><p>Chibi 风格 app icon。</p></div><b>2</b></header>
     <div class="asset-grid"><figure class="asset-card">
       <div class="asset-frame dark"><img src="assets/mascot/chibi/app-icons/rounded-white.png" alt="Rounded White" loading="lazy"></div>
       <figcaption><strong>Rounded White</strong><code>mascot/chibi/app-icons/rounded-white.png</code></figcaption>
@@ -379,7 +351,7 @@
       <figcaption><strong>Square Red</strong><code>mascot/chibi/app-icons/square-red.png</code></figcaption>
     </figure></div>
   </section><section class="asset-section" id="chibi-expressions">
-    <header><div><span class="num">15</span><h2>Chibi Expressions / Chibi 表情</h2><p>Chibi 欢呼、思考、撒花等表达。</p></div><b>4</b></header>
+    <header><div><span class="num">13</span><h2>Chibi Expressions / Chibi 表情</h2><p>Chibi 欢呼、思考、撒花等表达。</p></div><b>4</b></header>
     <div class="asset-grid"><figure class="asset-card">
       <div class="asset-frame"><img src="assets/mascot/chibi/expressions/red-cheer-confetti.png" alt="Red Cheer Confetti" loading="lazy"></div>
       <figcaption><strong>Red Cheer Confetti</strong><code>mascot/chibi/expressions/red-cheer-confetti.png</code></figcaption>
@@ -397,7 +369,7 @@
       <figcaption><strong>Red Thinking Question</strong><code>mascot/chibi/expressions/red-thinking-question.png</code></figcaption>
     </figure></div>
   </section><section class="asset-section" id="chibi-lifestyle">
-    <header><div><span class="num">16</span><h2>Chibi Lifestyle / Chibi 生活场景</h2><p>Chibi 生活化动作。</p></div><b>10</b></header>
+    <header><div><span class="num">14</span><h2>Chibi Lifestyle / Chibi 生活场景</h2><p>Chibi 生活化动作。</p></div><b>10</b></header>
     <div class="asset-grid"><figure class="asset-card">
       <div class="asset-frame"><img src="assets/mascot/chibi/lifestyle/beige-camera.png" alt="Beige Camera" loading="lazy"></div>
       <figcaption><strong>Beige Camera</strong><code>mascot/chibi/lifestyle/beige-camera.png</code></figcaption>
@@ -439,7 +411,7 @@
       <figcaption><strong>Red Reading AI</strong><code>mascot/chibi/lifestyle/red-reading-ai.png</code></figcaption>
     </figure></div>
   </section><section class="asset-section" id="chibi-working">
-    <header><div><span class="num">17</span><h2>Chibi Working / Chibi 工作学习</h2><p>Chibi 学习、讲解、平板、电脑场景。</p></div><b>11</b></header>
+    <header><div><span class="num">15</span><h2>Chibi Working / Chibi 工作学习</h2><p>Chibi 学习、讲解、平板、电脑场景。</p></div><b>11</b></header>
     <div class="asset-grid"><figure class="asset-card">
       <div class="asset-frame"><img src="assets/mascot/chibi/working/bw-code-bubble.png" alt="Bw Code Bubble" loading="lazy"></div>
       <figcaption><strong>Bw Code Bubble</strong><code>mascot/chibi/working/bw-code-bubble.png</code></figcaption>
@@ -485,7 +457,7 @@
       <figcaption><strong>Red Teaching Chart</strong><code>mascot/chibi/working/red-teaching-chart.png</code></figcaption>
     </figure></div>
   </section><section class="asset-section" id="unimate">
-    <header><div><span class="num">18</span><h2>Sub-brand UniMate / 大学课代表</h2><p>UniMate AI 子品牌 mascot。</p></div><b>4</b></header>
+    <header><div><span class="num">16</span><h2>Sub-brand UniMate / 大学课代表</h2><p>UniMate AI 子品牌 mascot。</p></div><b>4</b></header>
     <div class="asset-grid"><figure class="asset-card">
       <div class="asset-frame"><img src="assets/mascot/unimate/laptop-u-mug.png" alt="Laptop U Mug" loading="lazy"></div>
       <figcaption><strong>Laptop U Mug</strong><code>mascot/unimate/laptop-u-mug.png</code></figcaption>
@@ -503,7 +475,7 @@
       <figcaption><strong>Thinking Question</strong><code>mascot/unimate/thinking-question.png</code></figcaption>
     </figure></div>
   </section><section class="asset-section" id="jobhunter">
-    <header><div><span class="num">19</span><h2>Sub-brand Job Hunter / 求职匠</h2><p>Job Hunter 子品牌 mascot。</p></div><b>2</b></header>
+    <header><div><span class="num">17</span><h2>Sub-brand Job Hunter / 求职匠</h2><p>Job Hunter 子品牌 mascot。</p></div><b>2</b></header>
     <div class="asset-grid"><figure class="asset-card">
       <div class="asset-frame"><img src="assets/mascot/jobhunter/beige-business.png" alt="Beige Business" loading="lazy"></div>
       <figcaption><strong>Beige Business</strong><code>mascot/jobhunter/beige-business.png</code></figcaption>
@@ -513,7 +485,7 @@
       <figcaption><strong>Blue Newspaper AI</strong><code>mascot/jobhunter/blue-newspaper-ai.png</code></figcaption>
     </figure></div>
   </section><section class="asset-section" id="inbox">
-    <header><div><span class="num">20</span><h2>Inbox / 待整理素材</h2><p>未整理素材先收进来，不丢。</p></div><b>3</b></header>
+    <header><div><span class="num">18</span><h2>Inbox / 待整理素材</h2><p>未整理素材先收进来，不丢。</p></div><b>3</b></header>
     <div class="asset-grid"><figure class="asset-card">
       <div class="asset-frame"><img src="assets/mascot/_inbox/chatgpt-02-39-23.png" alt="Chatgpt 02 39 23" loading="lazy"></div>
       <figcaption><strong>Chatgpt 02 39 23</strong><code>mascot/_inbox/chatgpt-02-39-23.png</code></figcaption>
@@ -527,7 +499,7 @@
       <figcaption><strong>Uuid 7904ea67</strong><code>mascot/_inbox/uuid-7904ea67.png</code></figcaption>
     </figure></div>
   </section><section class="asset-section" id="career-impact">
-    <header><div><span class="num">21</span><h2>Career Impact / 职业影响力插画</h2><p>职业诊断、结果页、订阅转化相关插画。</p></div><b>16</b></header>
+    <header><div><span class="num">19</span><h2>Career Impact / 职业影响力插画</h2><p>职业诊断、结果页、订阅转化相关插画。</p></div><b>16</b></header>
     <div class="asset-grid"><figure class="asset-card">
       <div class="asset-frame"><img src="assets/illustrations/career-impact/hero-telescope.png" alt="Hero Telescope" loading="lazy"></div>
       <figcaption><strong>Hero Telescope</strong><code>illustrations/career-impact/hero-telescope.png</code></figcaption>
@@ -593,7 +565,7 @@
       <figcaption><strong>Subscribe Paper Plane</strong><code>illustrations/career-impact/subscribe-paper-plane.png</code></figcaption>
     </figure></div>
   </section><section class="asset-section" id="vi-boards">
-    <header><div><span class="num">22</span><h2>VI Boards / 设计板</h2><p>视觉识别和 mascot 设计总览板。</p></div><b>2</b></header>
+    <header><div><span class="num">20</span><h2>VI Boards / 设计板</h2><p>视觉识别和 mascot 设计总览板。</p></div><b>2</b></header>
     <div class="asset-grid"><figure class="asset-card">
       <div class="asset-frame"><img src="assets/illustrations/vi-boards/jr-academy-visual-identity.png" alt="JR Academy Visual Identity" loading="lazy"></div>
       <figcaption><strong>JR Academy Visual Identity</strong><code>illustrations/vi-boards/jr-academy-visual-identity.png</code></figcaption>

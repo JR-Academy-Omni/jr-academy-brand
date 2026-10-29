@@ -1,5 +1,5 @@
 /*
- * JR Craft — reference component styles for the website and CareerOS web front end.
+ * JR Craft — reference component styles for every JR Academy surface (web, CareerOS web, email, decks, posters).
  * Load after ../tokens/jr-craft.css. Every value reads a --jc- token. Spec: ../WEB_DESIGN.md §6.
  * These classes are the visual reference; production code (styled-components in jr-academy-web-zh)
  * reproduces them from the same tokens instead of copying hex values.
@@ -62,7 +62,7 @@
 .jc-sticker { display: inline-block; padding: 7px 16px; border-radius: var(--jc-r-pill); font-size: var(--jc-fs-caption); font-weight: 700; color: var(--jc-ink); background: var(--jc-sunshine); box-shadow: var(--jc-shadow-sticker); transform: rotate(-3deg); }
 .jc-sticker--latin { letter-spacing: var(--jc-tracking-label); text-transform: uppercase; }
 .jc-sticker--alt { transform: rotate(2deg); }
-.jc-sticker--coral { background: var(--jc-coral); } .jc-sticker--sky { background: var(--jc-sky); } .jc-sticker--mint { background: var(--jc-mint); } .jc-sticker--bubblegum { background: var(--jc-bubblegum); }
+.jc-sticker--coral { background: var(--jc-coral); color: var(--jc-on-primary); } .jc-sticker--sky { background: var(--jc-sky); } .jc-sticker--mint { background: var(--jc-mint); } .jc-sticker--bubblegum { background: var(--jc-bubblegum); }
 
 /* ---------- 5. Squiggle (one keyword in a hero, once per page) ---------- */
 .jc-squiggle { position: relative; display: inline-block; }
@@ -221,7 +221,7 @@ textarea.jc-input { resize: vertical; }
 .jc-faq summary:focus-visible { outline: 3px solid var(--jc-focus); outline-offset: 4px; border-radius: 6px; }
 .jc-faq p { margin: 10px 0 0; color: var(--jc-ink-soft); font-size: 15px; }
 
-/* ---------- 18. Tech register: night band, dot grid, mono label, app card ---------- */
+/* ---------- 18. Tech look: night band, dot grid, mono label, app card ---------- */
 .jc-band--night { background: var(--jc-night); color: var(--jc-on-night); }
 .jc-band--night .jc-lead, .jc-band--night .jc-caption { color: var(--jc-on-night-muted); }
 .jc-band--night .jc-eyebrow { color: var(--jc-sky); }

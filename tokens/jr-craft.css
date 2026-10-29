@@ -1,9 +1,8 @@
 /*
- * JR Craft — web design tokens for jiangren.com.au and the CareerOS web front end.
- * Single source of truth for web visual values. Spec: ../WEB_DESIGN.md
+ * JR Craft — the only JR Academy design tokens: website, CareerOS web, email, decks, posters, social.
+ * Single source of truth for visual values. Spec: ../WEB_DESIGN.md (decks: ../COURSE_DESIGN.md, posters: ../POSTER_DESIGN.md)
  * Base: Airbotix design system (airbotix-ai/DESIGN.md), changed only where WEB_DESIGN.md §1 says.
- * Prefix --jc- keeps these apart from the Register B deck/poster tokens in tokens.css (--jr-*).
- * Owner decision 2026-10-27.
+ * Owner decisions 2026-10-27 and 2026-10-29 (JR Craft is the only style).
  */
 
 @font-face { font-family: "JR Craft Heading"; src: url("../assets/fonts/jr-craft/jr-craft-heading-700.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
@@ -26,7 +25,7 @@
 	--jc-steel: #9c95ab;           /* metadata on canvas only at 18px+ or non-essential; 2.8:1 */
 	--jc-on-dark: #fffef7;         /* text on ink */
 
-	/* ---- Night: the adult / tech register (AI, CareerOS, flow sections) ---- */
+	/* ---- Night: the adult / tech look (AI, CareerOS, flow sections) ---- */
 	--jc-night: #17142a;           /* dark band and AI panels */
 	--jc-night-2: #221e38;         /* raised surface on night */
 	--jc-night-line: #37314f;      /* hairline on night */
@@ -124,6 +123,15 @@
 	--jc-fs-small: 14px;                      /* buttons md, labels, table cells */
 	--jc-fs-caption: 13px;                    /* captions, sources, eyebrow */
 	--jc-fs-tag: 12px;
+
+	/* Fixed-canvas materials, in px at native size (COURSE_DESIGN.md §3, POSTER_DESIGN.md §4) */
+	--jc-fs-slide-title: 72px;     /* 1920×1080 deck title; 56px minimum on dense slides */
+	--jc-fs-slide-body: 28px;      /* deck body minimum */
+	--jc-fs-slide-caption: 22px;   /* deck source / footnote minimum */
+	--jc-fs-poster-title: 88px;    /* 1242×1660 or 1080×1440 poster title, 64–104 */
+	--jc-fs-poster-key: 40px;      /* date, place, price: 32–48 */
+	--jc-fs-poster-body: 24px;     /* poster body minimum */
+	--jc-fs-poster-fine: 20px;     /* poster fine print minimum */
 
 	--jc-lh-tight: 1.06;   /* hero */
 	--jc-lh-heading: 1.15;

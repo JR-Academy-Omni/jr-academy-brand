@@ -4,9 +4,12 @@
 status: draft
 surface: listing-cover | promotional-poster | course-poster | partner-poster | social-cover | social-card
 brand: jr-academy
-register: A-editorial | B
+system: jr-craft
+gap_color: skill | evidence | experience | expression | position | neutral
+ground: bright | night
 extends:
   - jr-academy-brand/DESIGN.md
+  - jr-academy-brand/WEB_DESIGN.md
   - jr-academy-brand/APPLICATIONS.md
   - jr-academy-brand/POSTER_DESIGN.md
 facts: path/to/current/SoT.md
@@ -47,6 +50,7 @@ height: 1660
 ## 5. 验收
 
 - [ ] 像素与画幅正确
+- [ ] 颜色、圆角、字号来自 `--jc-` token；正文不小于 24px；红色或珊瑚底上的字为白色
 - [ ] 中心/渠道安全区正确
 - [ ] 原尺寸与最小预览都可读
 - [ ] 中文逐字核对
