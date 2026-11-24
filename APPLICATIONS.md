@@ -22,7 +22,7 @@
 从高到低：
 
 1. **当期事实 SoT**：`EVENT_PLAN.md`、课程 outline、已确认合作方/嘉宾/日期。视觉规范不得覆盖事实。
-2. **子品牌 Design System**：交付物完全属于 UniMate、考证匠、求职匠等子品牌时，用子品牌 token 和资产；JR 只作已授权的 endorsement。
+2. **子品牌 Design System**：交付物完全属于 UniMate、考证匠、职聘等子品牌时，用子品牌 token 和资产；JR 只作已授权的 endorsement。
 3. **局部 `DESIGN.md`**：可以指定本 campaign 用 A 还是 B、城市视觉、构图母题、局部辅色和特定渠道；必须声明 `extends` 与 `overrides`。
 4. **场景规范**：`POSTER_DESIGN.md` / `COURSE_DESIGN.md`。
 5. **母品牌基础**：`DESIGN.md` + tokens + 真实资产。
