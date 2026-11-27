@@ -20,7 +20,7 @@
 从高到低：
 
 1. **当期事实 SoT**：`EVENT_PLAN.md`、课程 outline、已确认的合作方、嘉宾、日期。视觉规范不得覆盖事实。
-2. **子品牌设计系统**：交付物完全属于 UniMate、考证匠、求职匠时用子品牌系统；JR 只作授权背书。
+2. **子品牌设计系统**：交付物完全属于 UniMate、考证匠、职聘时用子品牌系统；JR 只作授权背书。
 3. **局部 `DESIGN.md`**：可以指定主差距色、城市视觉、构图母题和渠道；必须写 `extends` 与 `overrides`。
 4. **场景规范**：`COURSE_DESIGN.md` / `POSTER_DESIGN.md`。
 5. **JR Craft**：`WEB_DESIGN.md` + token + 真实资产。

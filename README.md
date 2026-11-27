@@ -80,7 +80,7 @@ JR Academy (匠人学院 · 母品牌)   ← 本仓库
 ├── CareerOS                    — 网页端用 JR Craft；桌面版用 jr-ai-learning/DESIGN.md
 ├── UniMate AI / 牛小匠课代表   — 独立设计系统
 ├── Cert Master / 考证匠        — 独立设计系统
-└── Job Hunter / 求职匠         — 独立设计系统
+└── Jobpin / 职聘         — 独立设计系统
 ```
 
 隔离规则见 `DESIGN.md` §8。

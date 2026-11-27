@@ -23,6 +23,16 @@
 
 ### 0.2 Owner 决策记录
 
+**2026-11-27 · 学习类 hub 页首屏用 3D 展示真实成果。** 改首屏前先看页面是干嘛的（Owner：“你先看看这个页面干嘛的”“也是 landing page”）；3D 只用来展示用户会做什么、带走什么，内容取自现有配置，不给装饰插画加 3D。范例 `/learn`“接下来一小时”卡片（Owner：“这种感觉非常好”）。规范见 `WEB_DESIGN.md` §7.1。
+
+**2026-11-27 · 官网综合 SEO/SEM 3D 展示落地页范式。**
+
+官网高价值职业方向与服务总览页（已落地 `/fde`、`/ai-engineer`、`/learn/ai-engineer` 及 `/en/*`）确立 **JR Craft × 3D Showcase** 网站设计范式，详细规范与代码参考以 [WEB_DESIGN.md](WEB_DESIGN.md)「2026-11-27 · 综合 SEO/SEM 3D 展示与转化落地页规范」为唯一真相源：
+
+- **视觉组合**：主体阅读区沿用 JR Craft（暖白画布、1440px 容器、浅珊瑚胶囊主按钮、圆角细边），穿插 2–3 个深空 3D 展示段（纯 CSS + 轻量 2D Canvas 点阵地球宇宙首屏、3D 透视多 Agent 系统架构图、3D 分层分工塔、3D 倾斜转化与自测卡、3D 真实证据舞台），不引入 Three.js 重包，并完整支持 `prefers-reduced-motion` 与移动端降级。
+- **SEO × SEM 平衡**：默认无参页承载完整可索引 SEO 内容与 1:1 同步双语 JSON-LD（英文零中文泄漏），支持 `?who=` 服务端零闪烁 SEM 场景匹配且 canonical 锁定干净无参 `https://jracademy.ai` 路径；自测/缺口诊断一键带入 `/quote` 咨询弹窗，手机端悬浮条避让全站底部导航与右下角双 FAB。
+- **展示红线**：严禁在用户可见页面展示“示例/虚构/模拟数据/本地联调”标签；所有报价、岗位、市场数据与 Offer 必须来自已核实来源，不承诺就业或薪资。
+
 **2026-10-29 · JR Craft 是唯一风格。** Owner：“现在 design system 只保留……目前匠人的设计风格，之前的 neo brutalism 风格去掉”“把 brand 什么都改掉”。旧的黑色粗边框、直角卡、黑色偏移硬阴影、橙粉暖底教学风，旧“精致软风”，Soft Craft 三档强度，v4.x 品牌板，zine 贴纸层，以及它们的 token 文件和展示页全部从本仓库删除。课件、海报、zine、campaign 不再有例外。已有物料按任务逐个迁移，不一次性重做。
 
 **2026-10-27 · JR Craft。** “很像 Airbotix，只改几处”；主按钮用 Airbotix 浅珊瑚 `#FF7A66` 配粗体白字（白字对比度 2.6:1 是 owner 认可的例外）；“稍微成人科技”（夜间区块、点阵、等宽技术标签）；AI 对话（SSE）与流程图虚线动画是标准组件。此前只留珊瑚、无五色的克制版被评“很丑”，作废。
@@ -65,7 +75,7 @@ JR Academy (匠人学院 · 总品牌)
 ├── CareerOS                       — 学习与求职工作区（网页端用 JR Craft；桌面版有自己的规范）
 ├── UniMate AI / 牛小匠课代表       — 大学生学习陪伴（独立设计系统）
 ├── Cert Master / 考证匠           — 考证（独立设计系统）
-└── Job Hunter / 求职匠            — 求职（独立设计系统）
+└── Jobpin / 职聘            — 求职（独立设计系统）
 ```
 
 总品牌负责官网入口、学习中心、职业评估、社区活动和跨产品成长路径；子产品负责各自垂直场景的完整体验。
@@ -112,7 +122,7 @@ JR Academy (匠人学院 · 总品牌)
 - 学习中心可复用 `assets/mascot/official/03-laptop-code-bubble.png`、`04-thinking.png`、`06-celebration.png`。
 - AI 对话里 AI 头像用产品已有形象，不新画。
 
-**红线**：不去掉红 JR 连帽衫、胸前 JR 标或墨镜；墨镜不能让表情完全不可识别；不画成写实 3D 或凶猛牛角；不与旧吉祥物混用；同一页面不出现两套风格的牛小匠（Chibi 圆头与写实毛绒不同屏）；子品牌服装版（UniMate 学生装、求职匠蓝西装）不进总品牌页面；`assets/mascot/_inbox/` 里未归类的图不引用。
+**红线**：不去掉红 JR 连帽衫、胸前 JR 标或墨镜；墨镜不能让表情完全不可识别；不画成写实 3D 或凶猛牛角；不与旧吉祥物混用；同一页面不出现两套风格的牛小匠（Chibi 圆头与写实毛绒不同屏）；子品牌服装版（UniMate 学生装、职聘蓝西装）不进总品牌页面；`assets/mascot/_inbox/` 里未归类的图不引用。
 
 资产分组见 `assets.html`：official、heads、emojis、busts、working、lifestyle、outfits、variants、chibi（working／expressions／lifestyle／app-icons）、子品牌（unimate、jobhunter）。Chibi 批次是营销和辅助用变体，业务复用 3 次以上并经设计 review 后才升级为 official。
 
@@ -237,12 +247,12 @@ JR Academy (匠人学院 · 总品牌)
 
 ## 8. 子品牌隔离
 
-JR Academy 是母品牌；UniMate AI、考证匠、求职匠各有独立设计系统和 token 前缀，规范以各自仓库为准（UniMate：`apps/unimate/design-system/DESIGN.md`；考证匠：`cert-master/DESIGN.md`；求职匠：`job-hunter/DESIGN.md`）。
+JR Academy 是母品牌；UniMate AI、考证匠、职聘各有独立设计系统和 token 前缀，规范以各自仓库为准（UniMate：`apps/unimate/design-system/DESIGN.md`；考证匠：`cert-master/DESIGN.md`；职聘：`job-hunter/DESIGN.md`）。
 
 | 维度 | JR Academy | 子品牌 |
 |------|-----------|--------|
 | Token 前缀 | `--jc-*`（JR Craft） | `--um-*` / `--cm-*` / `--jh-*` |
-| Mascot | 牛小匠 + 红 JR 连帽衫 + 墨镜 + JR 胸标 | UniMate 学生装牛小匠；求职匠蓝西装牛；考证匠企鹅（独立 IP） |
+| Mascot | 牛小匠 + 红 JR 连帽衫 + 墨镜 + JR 胸标 | UniMate 学生装牛小匠；职聘蓝西装牛；考证匠企鹅（独立 IP） |
 | Tagline | 学 AI 来匠人 | 各自 tagline |
 
 - 一屏只有一套品牌：官网、学习中心、CareerOS 网页端用 JR Craft；子品牌产品页用子品牌系统。品牌矩阵展示页例外，需明确标注。

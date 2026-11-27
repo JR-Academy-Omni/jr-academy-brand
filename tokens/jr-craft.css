@@ -100,6 +100,7 @@
 	--jc-section-sm: 64px;         /* marketing band padding, under 768px */
 	--jc-container: 1440px;
 	--jc-gutter: 24px;             /* side gutter; 16px minimum under 400px */
+	--jc-content-rail: 0px;        /* overridden by page frames that reserve support space */
 
 	/* ---- Controls ---- */
 	--jc-btn-sm: 32px;   /* in-card actions, table rows */

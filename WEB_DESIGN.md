@@ -6,7 +6,7 @@ JR Craft 是匠人学院**唯一**的视觉系统（owner 2026-10-29：“design
 
 不适用：
 - CareerOS 桌面版（`jr-ai-learning/DESIGN.md`）
-- 子品牌产品（UniMate、考证匠、求职匠，各自的设计系统，见 `DESIGN.md` §8）
+- 子品牌产品（UniMate、考证匠、职聘，各自的设计系统，见 `DESIGN.md` §8）
 - 邮件主按钮的形状（暂按 `DESIGN.md` §6.2 的 2026-10-19 规则，见 §11）
 
 Owner 决定（2026-10-27）：
