@@ -64,7 +64,7 @@ table.ref code { font-family: var(--jc-font-mono); font-size: 12px; background: 
 <body class="jc-page">
 
 <nav class="toc" aria-label="目录"><div class="jc-container">
-<a href="#colors">颜色</a><a href="#type">字体</a><a href="#buttons">按钮</a><a href="#cats">分类卡</a><a href="#cards">卡片</a><a href="#tech">科技区块</a><a href="#chat">AI 对话</a><a href="#flow">流程图</a><a href="#product">产品组件</a><a href="#content">文案</a><a href="#materials">课件与海报</a><a href="#logo">Logo 与资产</a><a href="#tokens">Token</a>
+<a href="#colors">颜色</a><a href="#type">字体</a><a href="#buttons">按钮</a><a href="#cats">分类卡</a><a href="#cards">卡片</a><a href="#tech">科技区块</a><a href="#chat">AI 对话</a><a href="#flow">流程图</a><a href="#stack3d">3D 卡堆</a><a href="#product">产品组件</a><a href="#content">文案</a><a href="#materials">课件与海报</a><a href="#logo">Logo 与资产</a><a href="#tokens">Token</a>
 </div></nav>
 
 <header class="jc-band jc-dots" style="padding-block: 80px 88px;">
@@ -243,6 +243,30 @@ table.ref code { font-family: var(--jc-font-mono); font-size: 12px; background: 
 <div class="jc-panel-night" style="min-width: 160px; border-style: dashed;"><span class="jc-kicker">Evidence</span><div style="font-weight: 700;">作品档案</div></div>
 </div>
 </div>
+</div>
+</section>
+
+<section class="jc-band" id="stack3d">
+<div class="jc-container">
+<div class="jc-band__head"><span class="jc-eyebrow jc-eyebrow--sunshine">3D 结果卡堆</span><h2 class="jc-section-title">斜放、旋转、前后叠放的扁平卡片</h2><p class="jc-lead">首屏右栏讲清“做完你会得到什么”：后层是真实结果卡，前层是可核实的证据（这里是 OpenAI、Claude 合作伙伴标志）。卡面扁平，只有空间层次；入场后缓慢浮动，减少动效时静止。规格见 WEB_DESIGN §6.22。</p></div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: center; background: var(--jc-wash-sunshine); border-radius: var(--jc-r-feature); padding: 40px;">
+<div><span class="jc-eyebrow">免登录 · 不打分</span><h3 class="jc-section-title" style="margin: 12px 0;">你能直接上 FDE Business 吗？</h3><p class="jc-lead">35 道选择题，15–20 分钟。做完看到能不能直接上、已经会什么、还差什么。</p><a class="jc-btn jc-btn--primary jc-btn--lg" href="#stack3d">开始测试</a></div>
+<div class="jc-stack3d" aria-hidden="true">
+<div class="jc-stack3d__scene">
+<div class="jc-stack3d__layer jc-stack3d__layer--back" style="left: 4%; top: 0; width: 78%; padding: 24px; display: grid; gap: 8px;">
+<small style="color: var(--jc-slate); font-size: 12px;">我的 FDE Business 起点</small>
+<strong style="background: var(--jc-wash-sunshine); border-radius: var(--jc-r-input); padding: 12px; font-family: var(--jc-font-heading); font-size: 17px; line-height: 1.35;">差一步：把 Codex 练到能独立做完一件文件任务</strong>
+<b style="font-size: 13px;">你已经有的</b>
+<span style="background: var(--jc-wash-mint); color: var(--jc-mint-deep); border-radius: var(--jc-r-pill); padding: 6px 12px; font-size: 12px; font-weight: 700;">业务问题：你做过，题也答对了</span>
+<span style="background: var(--jc-wash-mint); color: var(--jc-mint-deep); border-radius: var(--jc-r-pill); padding: 6px 12px; font-size: 12px; font-weight: 700;">核对结果：你做过，题也答对了</span>
+<span data-stack-minor style="border-top: 1px dashed var(--jc-hairline); padding-top: 8px; font-size: 12px; color: var(--jc-ink-soft);"><b style="color: var(--jc-coral-deep);">第 1 周</b> 拿自己工作里的一批文件，让 Codex 做出一张表。</span>
+</div>
+<div class="jc-stack3d__layer jc-stack3d__layer--front" style="left: 0; bottom: 2%; width: 52%; height: 34%; padding: 20px;"><img src="assets/partners/openai-select-partner.png" alt=""></div>
+<div class="jc-stack3d__layer jc-stack3d__layer--top" style="right: 0; bottom: 10%; width: 38%; height: 42%; padding: 20px;"><img src="assets/partners/claude-partner-certified.svg" alt=""></div>
+</div>
+</div>
+</div>
+<p class="jc-caption" style="margin-top: 14px; text-align: center;">卡堆整组 aria-hidden 时，标志说明要写在正文里：匠人学院是 OpenAI Select Partner 和 Claude Certified Services Partner。</p>
 </div>
 </section>
 
