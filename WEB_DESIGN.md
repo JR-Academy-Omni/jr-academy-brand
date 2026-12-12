@@ -5,7 +5,7 @@ JR Craft 是匠人学院**唯一**的视觉系统（owner 2026-10-29：“design
 适用：jiangren.com.au 全部公开页（首页、内容页、岗位页、产品与营销页、活动页）、“看清自己”主入口、登录后学习空间与 CareerOS 网页端、网页内的 AI 对话、邮件、课件与讲座 deck（`COURSE_DESIGN.md`）、海报与社媒图（`POSTER_DESIGN.md`）、电子书与 campaign 页、视频画面。
 
 不适用：
-- CareerOS 桌面版（`jr-ai-learning/DESIGN.md`）
+- CareerOS 桌面版的工作台（Orca 原有界面）。它的匠人页面用 JR Craft，具体按 `JR-Academy-AI/careeros-desktop` 的 `DESIGN.md`（owner 2026-12-12）
 - 子品牌产品（UniMate、考证匠、职聘，各自的设计系统，见 `DESIGN.md` §8）
 - 邮件主按钮的形状（暂按 `DESIGN.md` §6.2 的 2026-10-19 规则，见 §11）
 

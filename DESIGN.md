@@ -141,7 +141,7 @@ JR Academy (匠人学院 · 总品牌)
 | 海报、cover、社媒卡、联名物料、打印 | 3:4 等固定画幅的 JR Craft 画面 | `POSTER_DESIGN.md` |
 | 电子书、campaign 页、招生季专题 | 和营销页相同；个性靠贴纸、波浪线、背景大圆（每屏一个）和五色，不另立 zine 风格 | `WEB_DESIGN.md` §6.4–§6.6 |
 | 视频画面 | 本文 §10 | — |
-| CareerOS 桌面版 | 不用 JR Craft，按 `jr-ai-learning/DESIGN.md` | — |
+| CareerOS 桌面版 | 匠人页面用 JR Craft，按 `JR-Academy-AI/careeros-desktop` 的 `DESIGN.md`（owner 2026-12-12）；工作台保持 Orca 原样 | 该仓库 `src/renderer/src/jr/` |
 | 子品牌产品 | 各自设计系统 | 本文 §8 |
 
 旧物料（黑色粗边框、直角硬卡、黑色偏移硬阴影、橙粉暖底、Space Mono、zine 贴纸）修改时顺手迁到 JR Craft；不在新物料里使用。
