@@ -85,3 +85,18 @@ npm run studio        # preview
   the image model) and the independent review gate. Because of that, these
   episodes are not entered in the catalog's production ledger yet.
 - MCP has no catalog entry, so it was not produced.
+
+## Bilingual covers
+
+16 standalone 1080 × 1920 PNGs in the ignored `renders/covers/` directory. Codex generated each cover including the title from the corresponding episode. [covers.json](covers.json) lists prompts, source hashes and final file hashes. No platform upload.
+
+| Episode | Chinese | English |
+|---|---|---|
+| P04 | `P04.zh.png` | `P04.en.png` |
+| P06 | `P06.zh.png` | `P06.en.png` |
+| P07 | `P07.zh.png` | `P07.en.png` |
+| P11 | `P11.zh.png` | `P11.en.png` |
+| P13 | `P13.zh.png` | `P13.en.png` |
+| P16 | `P16.zh.png` | `P16.en.png` |
+| P19 | `P19.zh.png` | `P19.en.png` |
+| P20 | `P20.zh.png` | `P20.en.png` |

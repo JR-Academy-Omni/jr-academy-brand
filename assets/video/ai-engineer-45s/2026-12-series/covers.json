@@ -1,0 +1,162 @@
+[
+  {
+    "slug": "2026-12-18-rag-eval-two-stages",
+    "id": "P19",
+    "l": "zh",
+    "title": "RAG 答错了，先查哪一半？",
+    "prompt": "Create a finished vertical 9:16 smartphone video thumbnail, JR Craft design. Exact only visible headline in bold modern sans serif Simplified Chinese: “RAG 答错了，先查哪一半？” (omit outer quotes). Set in large dark ink #1F1B2D, centered between 21% and 46% from top, break naturally over 2-4 lines within 82% width. Warm ivory #FFFEF7 dotted backdrop. Hero below title at 60%: a magnifying lens inspecting two consecutive pipeline modules, document retrieval then writing, tactile matte clay sculpture, soft rounded geometry, rich coral #FF7A66 mint #3DD9A9 sky #5DAEFF and golden yellow #FFD43B, delicate contact shadows, playful editorial art direction, clean spacious margins. No JR Academy logo, watermark, labels or any other writing.",
+    "path": "renders/covers/P19.zh.png",
+    "sha256": "5f6fa25b2d68f5c7b24882b9fb605a54112b25df123d33dd5b253f71f8aded3d",
+    "sourceSHA256": "5ea80695e93dbd8817e709971cfee1a78f198b2e167f5bc97fc0e4a8d99147f9"
+  },
+  {
+    "slug": "2026-12-18-rag-eval-two-stages",
+    "id": "P19",
+    "l": "en",
+    "title": "A RAG answer is wrong: which half broke?",
+    "prompt": "Create a finished vertical 9:16 smartphone video thumbnail, JR Craft design. Exact only visible headline in bold modern sans serif English: “A RAG answer is wrong: which half broke?” (omit outer quotes). Set in large dark ink #1F1B2D, centered between 21% and 46% from top, break naturally over 2-4 lines within 82% width. Warm ivory #FFFEF7 dotted backdrop. Hero below title at 60%: a magnifying lens inspecting two consecutive pipeline modules, document retrieval then writing, tactile matte clay sculpture, soft rounded geometry, rich coral #FF7A66 mint #3DD9A9 sky #5DAEFF and golden yellow #FFD43B, delicate contact shadows, playful editorial art direction, clean spacious margins. No JR Academy logo, watermark, labels or any other writing.",
+    "path": "renders/covers/P19.en.png",
+    "sha256": "865ff775de4fc6d7a6159370f63725510e84fe6690c570130a76c42ae9c3244d",
+    "sourceSHA256": "0bf72e3f9612a832675e5935bbb894356b7509a24b443859707361442781ad41"
+  },
+  {
+    "slug": "2026-12-18-fine-tuning-vs-rag",
+    "id": "P13",
+    "l": "zh",
+    "title": "微调还是 RAG？先问改什么",
+    "prompt": "Create a finished vertical 9:16 smartphone video thumbnail, JR Craft design. Exact only visible headline in bold modern sans serif Simplified Chinese: “微调还是 RAG？先问改什么” (omit outer quotes). Set in large dark ink #1F1B2D, centered between 21% and 46% from top, break naturally over 2-4 lines within 82% width. Warm ivory #FFFEF7 dotted backdrop. Hero below title at 60%: a coral tuning dial versus an open blue reference book, tactile matte clay sculpture, soft rounded geometry, rich coral #FF7A66 mint #3DD9A9 sky #5DAEFF and golden yellow #FFD43B, delicate contact shadows, playful editorial art direction, clean spacious margins. No JR Academy logo, watermark, labels or any other writing.",
+    "path": "renders/covers/P13.zh.png",
+    "sha256": "b4758095561b314079604f47b29ea6528847328dcd4a4953c90f4725a99ae493",
+    "sourceSHA256": "f26318726b78cc338964451ba4d071628d2615e9a957cf16cdac2377bd5018a8"
+  },
+  {
+    "slug": "2026-12-18-fine-tuning-vs-rag",
+    "id": "P13",
+    "l": "en",
+    "title": "Fine-tuning or RAG? Ask what you're changing",
+    "prompt": "Create a finished vertical 9:16 smartphone video thumbnail, JR Craft design. Exact only visible headline in bold modern sans serif English: “Fine-tuning or RAG? Ask what you're changing” (omit outer quotes). Set in large dark ink #1F1B2D, centered between 21% and 46% from top, break naturally over 2-4 lines within 82% width. Warm ivory #FFFEF7 dotted backdrop. Hero below title at 60%: a coral tuning dial versus an open blue reference book, tactile matte clay sculpture, soft rounded geometry, rich coral #FF7A66 mint #3DD9A9 sky #5DAEFF and golden yellow #FFD43B, delicate contact shadows, playful editorial art direction, clean spacious margins. No JR Academy logo, watermark, labels or any other writing.",
+    "path": "renders/covers/P13.en.png",
+    "sha256": "b997f37fe6377d08572d9bfcbc0e92a51d83aa888ca3c7600c4b56b8a5d06add",
+    "sourceSHA256": "fc5183fe050923bf81d4fd94377056352b739b0ad2287737d3b186566d6310c0"
+  },
+  {
+    "slug": "2026-12-18-prompt-injection-guardrails",
+    "id": "P20",
+    "l": "zh",
+    "title": "Prompt 写一句，防得住注入吗？",
+    "prompt": "Create a finished vertical 9:16 smartphone video thumbnail, JR Craft design. Exact only visible headline in bold modern sans serif Simplified Chinese: “Prompt 写一句，防得住注入吗？” (omit outer quotes). Set in large dark ink #1F1B2D, centered between 21% and 46% from top, break naturally over 2-4 lines within 82% width. Warm ivory #FFFEF7 dotted backdrop. Hero below title at 60%: a shield filtering a malicious red folded note before a geared mechanism, tactile matte clay sculpture, soft rounded geometry, rich coral #FF7A66 mint #3DD9A9 sky #5DAEFF and golden yellow #FFD43B, delicate contact shadows, playful editorial art direction, clean spacious margins. No JR Academy logo, watermark, labels or any other writing.",
+    "path": "renders/covers/P20.zh.png",
+    "sha256": "8b7b76a85ce91086938ce0431eb1e71d37f8eef1e3c6da1371670437f852b863",
+    "sourceSHA256": "3daea81471a4e5837c23e0ddb870338a3b66c7ffe8527a61c8cc0602db191f6b"
+  },
+  {
+    "slug": "2026-12-18-prompt-injection-guardrails",
+    "id": "P20",
+    "l": "en",
+    "title": "Can one line in the prompt stop injection?",
+    "prompt": "Create a finished vertical 9:16 smartphone video thumbnail, JR Craft design. Exact only visible headline in bold modern sans serif English: “Can one line in the prompt stop injection?” (omit outer quotes). Set in large dark ink #1F1B2D, centered between 21% and 46% from top, break naturally over 2-4 lines within 82% width. Warm ivory #FFFEF7 dotted backdrop. Hero below title at 60%: a shield filtering a malicious red folded note before a geared mechanism, tactile matte clay sculpture, soft rounded geometry, rich coral #FF7A66 mint #3DD9A9 sky #5DAEFF and golden yellow #FFD43B, delicate contact shadows, playful editorial art direction, clean spacious margins. No JR Academy logo, watermark, labels or any other writing.",
+    "path": "renders/covers/P20.en.png",
+    "sha256": "cf6f9287a91584b472df9ce013c6569616c7767b502f97369931513b19cf7870",
+    "sourceSHA256": "dbe338e20541ca18eef3b9e284b4c5a387cfefa42cd2500adf98303e69c66442"
+  },
+  {
+    "slug": "2026-12-18-embedding-semantic-search",
+    "id": "P04",
+    "l": "zh",
+    "title": "Embedding 为什么能搜到意思？",
+    "prompt": "Create a finished vertical 9:16 smartphone video thumbnail, JR Craft design. Exact only visible headline in bold modern sans serif Simplified Chinese: “Embedding 为什么能搜到意思？” (omit outer quotes). Set in large dark ink #1F1B2D, centered between 21% and 46% from top, break naturally over 2-4 lines within 82% width. Warm ivory #FFFEF7 dotted backdrop. Hero below title at 60%: two closely aligned coral vector arrows and a blue diverging arrow, tactile matte clay sculpture, soft rounded geometry, rich coral #FF7A66 mint #3DD9A9 sky #5DAEFF and golden yellow #FFD43B, delicate contact shadows, playful editorial art direction, clean spacious margins. No JR Academy logo, watermark, labels or any other writing.",
+    "path": "renders/covers/P04.zh.png",
+    "sha256": "76f6833be1e400227247650d22515fdcd1ad07a74daf2d704e30eda2d43bdaf2",
+    "sourceSHA256": "6876f42e32b5a24b01b470f654293f9663561d55eb68039178f18eab19f7fe20"
+  },
+  {
+    "slug": "2026-12-18-embedding-semantic-search",
+    "id": "P04",
+    "l": "en",
+    "title": "How embeddings find meaning, not just words",
+    "prompt": "Create a finished vertical 9:16 smartphone video thumbnail, JR Craft design. Exact only visible headline in bold modern sans serif English: “How embeddings find meaning, not just words” (omit outer quotes). Set in large dark ink #1F1B2D, centered between 21% and 46% from top, break naturally over 2-4 lines within 82% width. Warm ivory #FFFEF7 dotted backdrop. Hero below title at 60%: two closely aligned coral vector arrows and a blue diverging arrow, tactile matte clay sculpture, soft rounded geometry, rich coral #FF7A66 mint #3DD9A9 sky #5DAEFF and golden yellow #FFD43B, delicate contact shadows, playful editorial art direction, clean spacious margins. No JR Academy logo, watermark, labels or any other writing.",
+    "path": "renders/covers/P04.en.png",
+    "sha256": "b860b4296d64d2e1ba7789cdc83e2b718b4106aa38664170fc89dfb839ead9b7",
+    "sourceSHA256": "1485e5f8d7dbac699ada6ef2eccbb43f6fd70cc7f0fcbebddc19fde2a135e8d0"
+  },
+  {
+    "slug": "2026-12-18-chunk-size",
+    "id": "P11",
+    "l": "zh",
+    "title": "Chunk 切多大才对？",
+    "prompt": "Create a finished vertical 9:16 smartphone video thumbnail, JR Craft design. Exact only visible headline in bold modern sans serif Simplified Chinese: “Chunk 切多大才对？” (omit outer quotes). Set in large dark ink #1F1B2D, centered between 21% and 46% from top, break naturally over 2-4 lines within 82% width. Warm ivory #FFFEF7 dotted backdrop. Hero below title at 60%: one stack of paper sliced into uneven chunks with a golden band crossing a cut, tactile matte clay sculpture, soft rounded geometry, rich coral #FF7A66 mint #3DD9A9 sky #5DAEFF and golden yellow #FFD43B, delicate contact shadows, playful editorial art direction, clean spacious margins. No JR Academy logo, watermark, labels or any other writing.",
+    "path": "renders/covers/P11.zh.png",
+    "sha256": "5e7d57e0ad312a400e9a66e822f3a522c88319c5c19668fc9ad2dad6af0bf377",
+    "sourceSHA256": "95fb2c91239be2f99ebc779950033be5ebee01138634229309afaed21d6e5bd7"
+  },
+  {
+    "slug": "2026-12-18-chunk-size",
+    "id": "P11",
+    "l": "en",
+    "title": "What chunk size is right for RAG?",
+    "prompt": "Create a finished vertical 9:16 smartphone video thumbnail, JR Craft design. Exact only visible headline in bold modern sans serif English: “What chunk size is right for RAG?” (omit outer quotes). Set in large dark ink #1F1B2D, centered between 21% and 46% from top, break naturally over 2-4 lines within 82% width. Warm ivory #FFFEF7 dotted backdrop. Hero below title at 60%: one stack of paper sliced into uneven chunks with a golden band crossing a cut, tactile matte clay sculpture, soft rounded geometry, rich coral #FF7A66 mint #3DD9A9 sky #5DAEFF and golden yellow #FFD43B, delicate contact shadows, playful editorial art direction, clean spacious margins. No JR Academy logo, watermark, labels or any other writing.",
+    "path": "renders/covers/P11.en.png",
+    "sha256": "374e25195b501217fa1c98f063fca48489b23dd2fc77cdf2da6f21d8acbc9460",
+    "sourceSHA256": "8d4530c689a418dd6f120fc1f9543c80dee3e2c63102b2cbfbaa274aa094f42b"
+  },
+  {
+    "slug": "2026-12-18-rag-system-design",
+    "id": "P07",
+    "l": "zh",
+    "title": "怎么从零设计一个 RAG？",
+    "prompt": "Create a finished vertical 9:16 smartphone video thumbnail, JR Craft design. Exact only visible headline in bold modern sans serif Simplified Chinese: “怎么从零设计一个 RAG？” (omit outer quotes). Set in large dark ink #1F1B2D, centered between 21% and 46% from top, break naturally over 2-4 lines within 82% width. Warm ivory #FFFEF7 dotted backdrop. Hero below title at 60%: a paper library feeding a magnifier then a speech bubble via mint tracks, tactile matte clay sculpture, soft rounded geometry, rich coral #FF7A66 mint #3DD9A9 sky #5DAEFF and golden yellow #FFD43B, delicate contact shadows, playful editorial art direction, clean spacious margins. No JR Academy logo, watermark, labels or any other writing.",
+    "path": "renders/covers/P07.zh.png",
+    "sha256": "484332036874cacabeca06bd202ccf27082387f2092bb0ebbb2a27c51ffb6129",
+    "sourceSHA256": "9312d21e24ea15121e491b55c6fbc89ddd0456e092786fe3c377a160a4f35c39"
+  },
+  {
+    "slug": "2026-12-18-rag-system-design",
+    "id": "P07",
+    "l": "en",
+    "title": "How would you design a RAG system?",
+    "prompt": "Create a finished vertical 9:16 smartphone video thumbnail, JR Craft design. Exact only visible headline in bold modern sans serif English: “How would you design a RAG system?” (omit outer quotes). Set in large dark ink #1F1B2D, centered between 21% and 46% from top, break naturally over 2-4 lines within 82% width. Warm ivory #FFFEF7 dotted backdrop. Hero below title at 60%: a paper library feeding a magnifier then a speech bubble via mint tracks, tactile matte clay sculpture, soft rounded geometry, rich coral #FF7A66 mint #3DD9A9 sky #5DAEFF and golden yellow #FFD43B, delicate contact shadows, playful editorial art direction, clean spacious margins. No JR Academy logo, watermark, labels or any other writing.",
+    "path": "renders/covers/P07.en.png",
+    "sha256": "b4095c213e5d8c5a4916bd4f85efcbad17685b4c6e24d9ca61a32db9731214a5",
+    "sourceSHA256": "f26ecbd288e160d846ac93000912f6b13258e2a42b3a76ce8275158f4ad8df61"
+  },
+  {
+    "slug": "2026-12-18-context-window-not-knowledge-base",
+    "id": "P06",
+    "l": "zh",
+    "title": "大 context 等于知识库吗？",
+    "prompt": "Create a finished vertical 9:16 smartphone video thumbnail, JR Craft design. Exact only visible headline in bold modern sans serif Simplified Chinese: “大 context 等于知识库吗？” (omit outer quotes). Set in large dark ink #1F1B2D, centered between 21% and 46% from top, break naturally over 2-4 lines within 82% width. Warm ivory #FFFEF7 dotted backdrop. Hero below title at 60%: a narrow coral window framing a fragment of a huge library of sky blue books, tactile matte clay sculpture, soft rounded geometry, rich coral #FF7A66 mint #3DD9A9 sky #5DAEFF and golden yellow #FFD43B, delicate contact shadows, playful editorial art direction, clean spacious margins. No JR Academy logo, watermark, labels or any other writing.",
+    "path": "renders/covers/P06.zh.png",
+    "sha256": "4916afea917919e009ed49dc31a4ce9fcb6812e50adab420b597d6f0abcb88f8",
+    "sourceSHA256": "5694f90934f104fa37a41288782c05303fb95ddb4a235ff403f25598dfa0bac4"
+  },
+  {
+    "slug": "2026-12-18-context-window-not-knowledge-base",
+    "id": "P06",
+    "l": "en",
+    "title": "Is a big context window a knowledge base?",
+    "prompt": "Create a finished vertical 9:16 smartphone video thumbnail, JR Craft design. Exact only visible headline in bold modern sans serif English: “Is a big context window a knowledge base?” (omit outer quotes). Set in large dark ink #1F1B2D, centered between 21% and 46% from top, break naturally over 2-4 lines within 82% width. Warm ivory #FFFEF7 dotted backdrop. Hero below title at 60%: a narrow coral window framing a fragment of a huge library of sky blue books, tactile matte clay sculpture, soft rounded geometry, rich coral #FF7A66 mint #3DD9A9 sky #5DAEFF and golden yellow #FFD43B, delicate contact shadows, playful editorial art direction, clean spacious margins. No JR Academy logo, watermark, labels or any other writing.",
+    "path": "renders/covers/P06.en.png",
+    "sha256": "5148c4c9f715d8ef60b4337a205c1d3885dfacb7abacad2d5cacf9d58f19cf6b",
+    "sourceSHA256": "7957029f06166ddb60eb6f005ceacccf26c19a7578b12be2c01e91a6a2b7a1d9"
+  },
+  {
+    "slug": "2026-12-18-structured-output-validation",
+    "id": "P16",
+    "l": "zh",
+    "title": "让模型输出 JSON，就能直接执行吗？",
+    "prompt": "Create a finished vertical 9:16 smartphone video thumbnail, JR Craft design. Exact only visible headline in bold modern sans serif Simplified Chinese: “让模型输出 JSON，就能直接执行吗？” (omit outer quotes). Set in large dark ink #1F1B2D, centered between 21% and 46% from top, break naturally over 2-4 lines within 82% width. Warm ivory #FFFEF7 dotted backdrop. Hero below title at 60%: structured data blocks passing two different mechanical validation gates, tactile matte clay sculpture, soft rounded geometry, rich coral #FF7A66 mint #3DD9A9 sky #5DAEFF and golden yellow #FFD43B, delicate contact shadows, playful editorial art direction, clean spacious margins. No JR Academy logo, watermark, labels or any other writing.",
+    "path": "renders/covers/P16.zh.png",
+    "sha256": "c1b761f9e1452ecf244658969d2db3ceb70b0ac287b254d60a8b8755287d187b",
+    "sourceSHA256": "2b69d5cd0eb212b12185250a5b6fbf150785c74ddd53260b00139dd01e9e777e"
+  },
+  {
+    "slug": "2026-12-18-structured-output-validation",
+    "id": "P16",
+    "l": "en",
+    "title": "Can you run a tool call straight from model JSON?",
+    "prompt": "Create a finished vertical 9:16 smartphone video thumbnail, JR Craft design. Exact only visible headline in bold modern sans serif English: “Can you run a tool call straight from model JSON?” (omit outer quotes). Set in large dark ink #1F1B2D, centered between 21% and 46% from top, break naturally over 2-4 lines within 82% width. Warm ivory #FFFEF7 dotted backdrop. Hero below title at 60%: structured data blocks passing two different mechanical validation gates, tactile matte clay sculpture, soft rounded geometry, rich coral #FF7A66 mint #3DD9A9 sky #5DAEFF and golden yellow #FFD43B, delicate contact shadows, playful editorial art direction, clean spacious margins. No JR Academy logo, watermark, labels or any other writing.",
+    "path": "renders/covers/P16.en.png",
+    "sha256": "8f1812312bebdc98f98bee9c55f97ebbe8d702ad33b32fa4396f3d0a008e483b",
+    "sourceSHA256": "cb5b51f6c701b0663924797585bf092c740c19921ec8be6e987815677b4baf27"
+  }
+]
