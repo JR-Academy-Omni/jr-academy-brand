@@ -37,7 +37,8 @@
           "zh": "Prompt 不是安全边界",
           "en": "The prompt is not a security boundary"
         }
-      }
+      },
+      "emotion": "tense"
     },
     {
       "id": "attack",
@@ -88,7 +89,8 @@
           }
         ],
         "failAt": 3
-      }
+      },
+      "emotion": "curious"
     },
     {
       "id": "gate",
@@ -155,7 +157,8 @@
             }
           }
         ]
-      }
+      },
+      "emotion": "curious"
     },
     {
       "id": "layers",
@@ -197,7 +200,8 @@
             "en": "Human approval for risky actions"
           }
         ]
-      }
+      },
+      "emotion": "hope"
     },
     {
       "id": "takeaway",
@@ -223,7 +227,8 @@
             "en": "The prompt isn't a security boundary"
           }
         ]
-      }
+      },
+      "emotion": "drive"
     },
     {
       "id": "end",
@@ -238,7 +243,8 @@
       "cues": [],
       "visual": {
         "type": "endcard"
-      }
+      },
+      "emotion": "warm"
     }
   ]
 }

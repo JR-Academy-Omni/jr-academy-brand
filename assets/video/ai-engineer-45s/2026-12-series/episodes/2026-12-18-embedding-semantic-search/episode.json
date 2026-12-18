@@ -37,7 +37,8 @@
           "zh": "按向量方向比意思",
           "en": "Compare meaning by direction"
         }
-      }
+      },
+      "emotion": "tense"
     },
     {
       "id": "place",
@@ -131,7 +132,8 @@
           "r": 0.9
         },
         "topK": 2
-      }
+      },
+      "emotion": "curious"
     },
     {
       "id": "rank",
@@ -158,7 +160,8 @@
         "mode": "rank",
         "points": "same-as-place",
         "topK": 2
-      }
+      },
+      "emotion": "curious"
     },
     {
       "id": "versus",
@@ -218,7 +221,8 @@
           "zh": "Embedding 给位置，不给答案",
           "en": "Embedding gives a position, not an answer"
         }
-      }
+      },
+      "emotion": "hope"
     },
     {
       "id": "takeaway",
@@ -252,7 +256,8 @@
             "en": "Test exact-code recall alone"
           }
         ]
-      }
+      },
+      "emotion": "drive"
     },
     {
       "id": "end",
@@ -267,7 +272,8 @@
       "cues": [],
       "visual": {
         "type": "endcard"
-      }
+      },
+      "emotion": "warm"
     }
   ]
 }

@@ -1,9 +1,9 @@
 import React from 'react';
 import {AbsoluteFill, Img, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {lerp, pop, prog} from './anim';
-import {EPISODES, SHARED, framesOf} from './episodes';
-import {CAPTION_BOTTOM, DEEP, DOTS, DOTS_NIGHT, FILL, FONT_BODY, FONT_HEAD, FONT_MONO, FPS, R, STAGE, T, WASH} from './theme';
-import type {Episode, Lang, Scene} from './types';
+import {EPISODES, SHARED, timingOf} from './episodes';
+import {CAPTION_BOTTOM, DEEP, DOTS, DOTS_NIGHT, FILL, FONT_BODY, FONT_HEAD, FONT_MONO, R, STAGE, T, WASH} from './theme';
+import type {Episode, Lang, Scene, SceneTiming} from './types';
 import {Checklist} from './visuals/Checklist';
 import {EndCard} from './visuals/EndCard';
 import {Gate} from './visuals/Gate';
@@ -53,13 +53,16 @@ const Header: React.FC<{ep: Episode; lang: Lang; dark: boolean}> = ({ep, lang, d
   </div>
 );
 
-const Captions: React.FC<{scene: Scene; lang: Lang; frame: number; duration: number}> = ({scene, lang, frame, duration}) => {
+/** One caption per spoken line, switched when that line starts (timing from the measured voice). */
+const Captions: React.FC<{scene: Scene; timing: SceneTiming; lang: Lang; frame: number}> = ({scene, timing, lang, frame}) => {
   const n = scene.cues.length;
   if (!n) return null;
-  const per = duration / n;
-  const idx = Math.min(n - 1, Math.floor(frame / per));
+  let idx = 0;
+  timing.lines.forEach((l, i) => {
+    if (i < n && frame >= l.from) idx = i;
+  });
   const cue = scene.cues[idx];
-  const local = frame - idx * per;
+  const local = idx === 0 ? frame : frame - timing.lines[idx].from;
   const t = prog(local, 0, 5);
   const zh = lang === 'zh';
   return (
@@ -83,7 +86,7 @@ const Captions: React.FC<{scene: Scene; lang: Lang; frame: number; duration: num
   );
 };
 
-const SceneView: React.FC<{ep: Episode; scene: Scene; lang: Lang; duration: number}> = ({ep, scene, lang, duration}) => {
+const SceneView: React.FC<{ep: Episode; scene: Scene; timing: SceneTiming; lang: Lang; duration: number}> = ({ep, scene, timing, lang, duration}) => {
   const frame = useCurrentFrame();
   const dark = scene.theme === 'night';
   const zh = lang === 'zh';
@@ -123,7 +126,7 @@ const SceneView: React.FC<{ep: Episode; scene: Scene; lang: Lang; duration: numb
           </>
         )}
       </AbsoluteFill>
-      <Captions scene={scene} lang={lang} frame={frame} duration={duration} />
+      <Captions scene={scene} timing={timing} lang={lang} frame={frame} />
     </AbsoluteFill>
   );
 };
@@ -136,20 +139,19 @@ const Progress: React.FC<{total: number}> = ({total}) => {
 export const EpisodeVideo: React.FC<EpisodeProps> = ({episodeId, lang}) => {
   const ep = EPISODES.find((e) => e.id === episodeId);
   if (!ep) throw new Error(`Unknown episode ${episodeId}`);
-  let from = 0;
+  const timing = timingOf(ep, lang);
   return (
     <AbsoluteFill style={{background: T.canvas}}>
-      {ep.scenes.map((scene) => {
-        const d = Math.round(scene.seconds * FPS);
-        const el = (
-          <Sequence key={scene.id} from={from} durationInFrames={d} name={scene.id}>
-            <SceneView ep={ep} scene={scene} lang={lang} duration={d} />
+      {ep.scenes.map((scene, i) => {
+        const st = timing.scenes[i];
+        if (st.id !== scene.id) throw new Error(`${ep.id}: timing.json is stale (scene ${scene.id}); run scripts/timing.mjs`);
+        return (
+          <Sequence key={scene.id} from={st.from} durationInFrames={st.frames} name={scene.id}>
+            <SceneView ep={ep} scene={scene} timing={st} lang={lang} duration={st.frames} />
           </Sequence>
         );
-        from += d;
-        return el;
       })}
-      <Progress total={framesOf(ep)} />
+      <Progress total={timing.frames} />
     </AbsoluteFill>
   );
 };

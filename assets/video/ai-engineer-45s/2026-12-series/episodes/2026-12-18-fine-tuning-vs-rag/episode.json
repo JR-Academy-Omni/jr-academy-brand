@@ -37,7 +37,8 @@
           "zh": "先问：改知识还是改行为",
           "en": "Ask first: knowledge or behaviour?"
         }
-      }
+      },
+      "emotion": "tense"
     },
     {
       "id": "split",
@@ -109,7 +110,8 @@
           "zh": "知识用 RAG，行为用微调",
           "en": "Knowledge: RAG. Behaviour: tuning"
         }
-      }
+      },
+      "emotion": "curious"
     },
     {
       "id": "update",
@@ -173,7 +175,8 @@
           "zh": "常变的知识别靠微调追",
           "en": "Don't chase changing facts with tuning"
         }
-      }
+      },
+      "emotion": "curious"
     },
     {
       "id": "combine",
@@ -217,7 +220,8 @@
             }
           }
         ]
-      }
+      },
+      "emotion": "hope"
     },
     {
       "id": "takeaway",
@@ -247,7 +251,8 @@
             "en": "Re-evaluate any combination"
           }
         ]
-      }
+      },
+      "emotion": "drive"
     },
     {
       "id": "end",
@@ -262,7 +267,8 @@
       "cues": [],
       "visual": {
         "type": "endcard"
-      }
+      },
+      "emotion": "warm"
     }
   ]
 }

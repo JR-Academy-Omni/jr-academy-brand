@@ -40,6 +40,8 @@ export type Visual =
   | {type: 'checklist'; items: L[]}
   | {type: 'endcard'};
 
+export type Emotion = 'tense' | 'sad' | 'curious' | 'shock' | 'hope' | 'drive' | 'climax' | 'warm';
+
 export type Scene = {
   id: string;
   seconds: number;
@@ -49,6 +51,7 @@ export type Scene = {
   headline: L;
   cues: L[];
   visual: Visual;
+  emotion: Emotion;
 };
 
 export type Episode = {
@@ -60,7 +63,7 @@ export type Episode = {
 };
 
 export type SharedCopy = {
-  endcard: {headline: L; body: L; button: L; pointer: L};
+  endcard: {headline: L; body: L; button: L; pointer: L; voice: L};
   seriesTag: L;
 };
 
@@ -72,3 +75,8 @@ export type VisualProps<V> = {
   dark: boolean;
   accent: Accent;
 };
+
+export type LineTiming = {id: string; from: number; frames: number};
+export type SceneTiming = {id: string; from: number; frames: number; lines: LineTiming[]};
+export type LangTiming = {frames: number; seconds: number; scenes: SceneTiming[]};
+export type EpisodeTiming = {episode: string; zh: LangTiming; en: LangTiming};

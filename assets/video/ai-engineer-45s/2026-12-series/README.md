@@ -38,14 +38,27 @@ Per episode in `renders/<slug>/`:
 
 The cuts are silent (`--muted`): no voiceover and no music.
 
-## Voiceover status
+## Voiceover and music (owner approved 2026-12-18: ElevenLabs, up to USD 50)
 
-The series standard is ElevenLabs `eleven_v3` with the registered `default`
-speaker, and the key is only stored in Super Admin AI Settings. The owner's
-2026-10-09 rule forbids local sessions from reading that key or calling paid
-model or TTS APIs, so no voice was generated. To add voice, the owner names the
-provider, scope and spending cap; the transcripts above are the scripts, and each
-scene's `seconds` already matches a natural reading pace.
+Pipeline, in order:
+
+1. `scripts/voice.mjs`: ElevenLabs `eleven_v3`, registered `default` speaker `amy`, through the
+   production backend TtsService (`/classroom-engine/tts/synthesize`). The key stays in Super Admin
+   AI Settings; the script sends only the owner's admin JWT from a 600 file (the repo's
+   `curriculum/.claude/skills/ai-classroom-course/scripts/voice-login.mjs` writes one after the owner
+   clicks 允许). Counts characters in `renders/voice/ledger.json` against `TTS_CHAR_CAP` before each
+   call and stops on the first error. Writes `episodes/<slug>/voice.json` (provider, model, voice ID,
+   text and audio hashes, length per line). `--dry-run` counts characters (6,259 for all 16 cuts).
+2. `scripts/timing.mjs`: scene lengths and line starts per language from the measured voice →
+   `episodes/<slug>/timing.json`. The compositions, captions, SRT and mix all read it.
+3. `scripts/render-all.mjs`: silent picture per cut, then `scripts/mix.mjs`: voice track, music from
+   `emotion-score-synth` (code synthesis, no samples, no music API; one `emotion` per scene in
+   episode.json), music ducked under the voice, -14 LUFS / -1.5 dBTP, and two masters muxed from the
+   same video stream: `<slug>.<lang>.mp4` (with music) and `<slug>.<lang>.no-bgm.mp4`.
+
+Status 2026-12-18: the pipeline ran end to end on silent test audio; no voice has been generated yet
+because the owner's sign-in was not approved, so `voice.json` / `timing.json` do not exist and the
+compositions cannot render until step 1 has run.
 
 ## Next step in every video
 
@@ -61,7 +74,8 @@ platforms. Suggested link for profiles and descriptions:
 npm install
 npm run validate      # copy limits, reading speed, banned phrases, no URL/domain
 npm run typecheck
-npm run render:all    # all 16 cuts + SRT; or: node scripts/render-all.mjs P04 P06
+TTS_JWT_FILE=~/.jr-omni/classroom-voice-jwt TTS_CHAR_CAP=20000 node scripts/voice.mjs
+npm run render:all    # timing, SRT, 16 silent pictures, then the two masters per cut
 npm run studio        # preview
 ```
 

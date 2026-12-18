@@ -37,7 +37,8 @@
           "zh": "两条流水线，两个得分点",
           "en": "Two pipelines, two scoring points"
         }
-      }
+      },
+      "emotion": "tense"
     },
     {
       "id": "ingest",
@@ -93,7 +94,8 @@
             }
           }
         ]
-      }
+      },
+      "emotion": "curious"
     },
     {
       "id": "query",
@@ -143,7 +145,8 @@
             }
           }
         ]
-      }
+      },
+      "emotion": "curious"
     },
     {
       "id": "access",
@@ -206,7 +209,8 @@
             }
           }
         ]
-      }
+      },
+      "emotion": "hope"
     },
     {
       "id": "takeaway",
@@ -244,7 +248,8 @@
             "en": "Evaluate retrieval and answer apart"
           }
         ]
-      }
+      },
+      "emotion": "drive"
     },
     {
       "id": "end",
@@ -259,7 +264,8 @@
       "cues": [],
       "visual": {
         "type": "endcard"
-      }
+      },
+      "emotion": "warm"
     }
   ]
 }

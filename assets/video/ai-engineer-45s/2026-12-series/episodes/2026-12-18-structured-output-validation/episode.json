@@ -37,7 +37,8 @@
           "zh": "执行前必须校验",
           "en": "Validate before you execute"
         }
-      }
+      },
+      "emotion": "tense"
     },
     {
       "id": "schema",
@@ -115,7 +116,8 @@
             }
           }
         ]
-      }
+      },
+      "emotion": "curious"
     },
     {
       "id": "modes",
@@ -175,7 +177,8 @@
           "zh": "输出仍可能被截断或拒答",
           "en": "Both can still be cut off or refused"
         }
-      }
+      },
+      "emotion": "curious"
     },
     {
       "id": "business",
@@ -227,7 +230,8 @@
             }
           }
         ]
-      }
+      },
+      "emotion": "hope"
     },
     {
       "id": "takeaway",
@@ -257,7 +261,8 @@
             "en": "Then check business rules"
           }
         ]
-      }
+      },
+      "emotion": "drive"
     },
     {
       "id": "end",
@@ -272,7 +277,8 @@
       "cues": [],
       "visual": {
         "type": "endcard"
-      }
+      },
+      "emotion": "warm"
     }
   ]
 }

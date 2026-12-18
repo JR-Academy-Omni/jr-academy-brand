@@ -15,6 +15,10 @@
     "pointer": {
       "zh": "链接在主页和简介",
       "en": "Link in profile and description"
+    },
+    "voice": {
+      "zh": "想接着学，就免费注册匠人学院，链接在主页和简介里。",
+      "en": "Want to keep going? Sign up free at JR Academy. The link is in the profile and description."
     }
   },
   "seriesTag": {

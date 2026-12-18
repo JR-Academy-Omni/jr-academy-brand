@@ -15,7 +15,7 @@ export const RemotionRoot: React.FC = () => (
           width={W}
           height={H}
           fps={FPS}
-          durationInFrames={framesOf(ep)}
+          durationInFrames={framesOf(ep, lang)}
           defaultProps={{episodeId: ep.id, lang} satisfies EpisodeProps}
         />
       )),

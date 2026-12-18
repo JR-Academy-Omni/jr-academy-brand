@@ -37,7 +37,8 @@
           "zh": "窗口是工作台，不是仓库",
           "en": "A workbench, not a warehouse"
         }
-      }
+      },
+      "emotion": "tense"
     },
     {
       "id": "fill",
@@ -120,7 +121,8 @@
           "zh": "最早的历史被挤出",
           "en": "Oldest history is cut"
         }
-      }
+      },
+      "emotion": "curious"
     },
     {
       "id": "versus",
@@ -188,7 +190,8 @@
           "zh": "窗口管当下，知识库管长期",
           "en": "Window for now, knowledge base for later"
         }
-      }
+      },
+      "emotion": "curious"
     },
     {
       "id": "budget",
@@ -238,7 +241,8 @@
             }
           }
         ]
-      }
+      },
+      "emotion": "hope"
     },
     {
       "id": "takeaway",
@@ -268,7 +272,8 @@
             "en": "Budget first, then summarise or retrieve"
           }
         ]
-      }
+      },
+      "emotion": "drive"
     },
     {
       "id": "end",
@@ -283,7 +288,8 @@
       "cues": [],
       "visual": {
         "type": "endcard"
-      }
+      },
+      "emotion": "warm"
     }
   ]
 }

@@ -37,7 +37,8 @@
           "zh": "用检索评测选大小",
           "en": "Pick it with a retrieval eval"
         }
-      }
+      },
+      "emotion": "tense"
     },
     {
       "id": "slice",
@@ -122,7 +123,8 @@
             }
           }
         ]
-      }
+      },
+      "emotion": "curious"
     },
     {
       "id": "overlap",
@@ -182,7 +184,8 @@
           "zh": "解析坏了，overlap 救不了",
           "en": "A bad parse can't be fixed by overlap"
         }
-      }
+      },
+      "emotion": "curious"
     },
     {
       "id": "eval",
@@ -232,7 +235,8 @@
             }
           }
         ]
-      }
+      },
+      "emotion": "hope"
     },
     {
       "id": "takeaway",
@@ -262,7 +266,8 @@
             "en": "Choose with recall@k"
           }
         ]
-      }
+      },
+      "emotion": "drive"
     },
     {
       "id": "end",
@@ -277,7 +282,8 @@
       "cues": [],
       "visual": {
         "type": "endcard"
-      }
+      },
+      "emotion": "warm"
     }
   ]
 }
