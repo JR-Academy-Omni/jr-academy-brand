@@ -1,0 +1,283 @@
+{
+  "id": "P11",
+  "slug": "2026-12-18-chunk-size",
+  "series": "ai-engineer-45s",
+  "title": {
+    "zh": "Chunk 切多大才对？",
+    "en": "What chunk size is right for RAG?"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "seconds": 5,
+      "theme": "canvas",
+      "accent": "sunshine",
+      "intent": "Hook: there is no universal chunk size; pick it with a retrieval eval.",
+      "headline": {
+        "zh": "没有万能 chunk 大小",
+        "en": "No universal chunk size"
+      },
+      "cues": [
+        {
+          "zh": "chunk 多大？别拍脑袋，跑评测。",
+          "en": "Chunk size? Don't guess, run an eval."
+        }
+      ],
+      "visual": {
+        "type": "statement",
+        "chip": {
+          "zh": "面试题",
+          "en": "Interview"
+        },
+        "strike": {
+          "zh": "chunk 越大越好",
+          "en": "Bigger chunks are better"
+        },
+        "big": {
+          "zh": "用检索评测选大小",
+          "en": "Pick it with a retrieval eval"
+        }
+      }
+    },
+    {
+      "id": "slice",
+      "seconds": 14,
+      "theme": "night",
+      "accent": "sunshine",
+      "intent": "Same document with a definition that spans a page break, cut three ways: too small splits the definition, too large drowns it in noise, cutting by structure keeps it whole.",
+      "headline": {
+        "zh": "同一份文档切三刀",
+        "en": "One document, three cuts"
+      },
+      "cues": [
+        {
+          "zh": "同一份文档里，有个定义正好跨了页。",
+          "en": "One document, with a definition that spans a page break."
+        },
+        {
+          "zh": "切太小，定义被劈开；切太大，一块里全是噪音。",
+          "en": "Too small splits the definition; too large buries it in noise."
+        },
+        {
+          "zh": "按标题结构切，定义才完整留在一块里。",
+          "en": "Cutting by heading structure keeps the definition whole."
+        }
+      ],
+      "visual": {
+        "type": "slicer",
+        "span": [
+          0.38,
+          0.6
+        ],
+        "spanLabel": {
+          "zh": "一段跨页的完整定义",
+          "en": "One definition that runs across a page break"
+        },
+        "rows": [
+          {
+            "label": {
+              "zh": "切太小",
+              "en": "Too small"
+            },
+            "cuts": [
+              0.12,
+              0.24,
+              0.36,
+              0.48,
+              0.6,
+              0.72,
+              0.84
+            ],
+            "verdict": "bad",
+            "note": {
+              "zh": "定义被切成两半",
+              "en": "Definition split in two"
+            }
+          },
+          {
+            "label": {
+              "zh": "切太大",
+              "en": "Too large"
+            },
+            "cuts": [],
+            "verdict": "bad",
+            "note": {
+              "zh": "一块里全是无关内容",
+              "en": "Mostly unrelated text"
+            }
+          },
+          {
+            "label": {
+              "zh": "按标题结构切",
+              "en": "By heading structure"
+            },
+            "cuts": [
+              0.3,
+              0.66
+            ],
+            "verdict": "ok",
+            "note": {
+              "zh": "定义完整在一块里",
+              "en": "Definition kept whole"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "overlap",
+      "seconds": 9,
+      "theme": "canvas",
+      "accent": "sky",
+      "intent": "Overlap repeats text at boundaries so a sentence is not cut; it cannot fix a broken parse (table rows scrambled, page headers inside body text).",
+      "headline": {
+        "zh": "Overlap 不是万能药",
+        "en": "Overlap isn't a cure-all"
+      },
+      "cues": [
+        {
+          "zh": "Overlap 在边界重复文字，免得句子被切断。",
+          "en": "Overlap repeats text at the boundary so no sentence is cut."
+        },
+        {
+          "zh": "表格乱了、页眉混进正文，是解析的锅。",
+          "en": "Scrambled tables and stray page headers are a parsing problem."
+        }
+      ],
+      "visual": {
+        "type": "versus",
+        "left": {
+          "title": {
+            "zh": "Overlap 能修",
+            "en": "Overlap fixes"
+          },
+          "items": [
+            {
+              "zh": "句子被切在边界",
+              "en": "Sentence cut at a boundary"
+            },
+            {
+              "zh": "相邻块衔接不上",
+              "en": "Adjacent chunks don't link"
+            }
+          ]
+        },
+        "right": {
+          "title": {
+            "zh": "Overlap 修不了",
+            "en": "Overlap can't fix"
+          },
+          "items": [
+            {
+              "zh": "表格行被打乱",
+              "en": "Scrambled table rows"
+            },
+            {
+              "zh": "页眉混进正文",
+              "en": "Page headers inside body text"
+            }
+          ]
+        },
+        "verdict": {
+          "zh": "解析坏了，overlap 救不了",
+          "en": "A bad parse can't be fixed by overlap"
+        }
+      }
+    },
+    {
+      "id": "eval",
+      "seconds": 9,
+      "theme": "canvas",
+      "accent": "mint",
+      "intent": "How to choose: write real questions with known answer passages, run each chunking strategy, compare recall@k, keep the winner.",
+      "headline": {
+        "zh": "用评测选，不用猜",
+        "en": "Choose by eval, not by feel"
+      },
+      "cues": [
+        {
+          "zh": "先写一批真实问题，标出答案在哪一段。",
+          "en": "Write real questions and mark which passage holds each answer."
+        },
+        {
+          "zh": "每种切法跑一遍，比 recall@k，留最好的。",
+          "en": "Run each chunking strategy, compare recall@k, keep the winner."
+        }
+      ],
+      "visual": {
+        "type": "pipeline",
+        "nodes": [
+          {
+            "label": {
+              "zh": "真实问题",
+              "en": "Real questions"
+            }
+          },
+          {
+            "label": {
+              "zh": "标注答案段",
+              "en": "Label answer passages"
+            }
+          },
+          {
+            "label": {
+              "zh": "试各种切法",
+              "en": "Try each strategy"
+            }
+          },
+          {
+            "label": {
+              "zh": "对比召回",
+              "en": "Compare recall@k"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "takeaway",
+      "seconds": 5,
+      "theme": "canvas",
+      "accent": "mint",
+      "intent": "Interview one-liner.",
+      "headline": {
+        "zh": "面试一句话",
+        "en": "The interview one-liner"
+      },
+      "cues": [
+        {
+          "zh": "面试这么答：先评测，再定 chunk 大小。",
+          "en": "In an interview: evaluate first, then fix the chunk size."
+        }
+      ],
+      "visual": {
+        "type": "checklist",
+        "items": [
+          {
+            "zh": "没有万能 chunk 大小",
+            "en": "No universal chunk size"
+          },
+          {
+            "zh": "用 recall@k 选切法",
+            "en": "Choose with recall@k"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "seconds": 4,
+      "theme": "night",
+      "accent": "coral",
+      "intent": "free sign-up end card (shared copy)",
+      "headline": {
+        "zh": "评测怎么做，接着学",
+        "en": "Next: how retrieval evals work"
+      },
+      "cues": [],
+      "visual": {
+        "type": "endcard"
+      }
+    }
+  ]
+}

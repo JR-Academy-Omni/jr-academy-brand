@@ -1,0 +1,268 @@
+{
+  "id": "P13",
+  "slug": "2026-12-18-fine-tuning-vs-rag",
+  "series": "ai-engineer-45s",
+  "title": {
+    "zh": "微调还是 RAG？先问改什么",
+    "en": "Fine-tuning or RAG? Ask what you're changing"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "seconds": 5,
+      "theme": "canvas",
+      "accent": "bubblegum",
+      "intent": "Hook: fine-tuning vs RAG — first ask: are you changing knowledge or behaviour?",
+      "headline": {
+        "zh": "先问改什么",
+        "en": "Ask what you're changing"
+      },
+      "cues": [
+        {
+          "zh": "微调还是 RAG？先问你要改知识还是行为。",
+          "en": "Fine-tune or RAG? First ask: knowledge or behaviour?"
+        }
+      ],
+      "visual": {
+        "type": "statement",
+        "chip": {
+          "zh": "选型",
+          "en": "Choosing"
+        },
+        "strike": {
+          "zh": "微调比 RAG 高级",
+          "en": "Fine-tuning beats RAG"
+        },
+        "big": {
+          "zh": "先问：改知识还是改行为",
+          "en": "Ask first: knowledge or behaviour?"
+        }
+      }
+    },
+    {
+      "id": "split",
+      "seconds": 12,
+      "theme": "night",
+      "accent": "bubblegum",
+      "intent": "Same customer-support assistant, two needs. Facts that change (price list, policy) → RAG. Stable behaviour (reply format, tone, category labels) → fine-tuning.",
+      "headline": {
+        "zh": "同一个客服，两种需求",
+        "en": "One support bot, two needs"
+      },
+      "cues": [
+        {
+          "zh": "同一个客服助手，有两类需求。",
+          "en": "Same support assistant, two kinds of need."
+        },
+        {
+          "zh": "价格表、政策这类会变的事实用 RAG。",
+          "en": "Facts that change, like prices and policy, go to RAG."
+        },
+        {
+          "zh": "格式、语气、标签这类稳定行为用微调。",
+          "en": "Stable behaviour like format, tone and labels goes to fine-tuning."
+        }
+      ],
+      "visual": {
+        "type": "versus",
+        "left": {
+          "title": {
+            "zh": "改知识 → RAG",
+            "en": "Change knowledge → RAG"
+          },
+          "items": [
+            {
+              "zh": "价格表",
+              "en": "Price list"
+            },
+            {
+              "zh": "政策条款",
+              "en": "Policy terms"
+            },
+            {
+              "zh": "常变的事实",
+              "en": "Facts that change"
+            }
+          ]
+        },
+        "right": {
+          "title": {
+            "zh": "改行为 → Fine-tuning",
+            "en": "Change behaviour → Fine-tuning"
+          },
+          "items": [
+            {
+              "zh": "回复格式",
+              "en": "Reply format"
+            },
+            {
+              "zh": "语气风格",
+              "en": "Tone of voice"
+            },
+            {
+              "zh": "分类标签",
+              "en": "Category labels"
+            }
+          ]
+        },
+        "verdict": {
+          "zh": "知识用 RAG，行为用微调",
+          "en": "Knowledge: RAG. Behaviour: tuning"
+        }
+      }
+    },
+    {
+      "id": "update",
+      "seconds": 11,
+      "theme": "canvas",
+      "accent": "sky",
+      "intent": "Cost of an update: RAG = edit the document and re-index, effective on the next query. Fine-tuning = prepare examples, train, evaluate, redeploy.",
+      "headline": {
+        "zh": "改一次要多少功夫",
+        "en": "What one update costs"
+      },
+      "cues": [
+        {
+          "zh": "RAG 改一次：改文档、重建索引，下次查询就生效。",
+          "en": "RAG: edit the document and re-index; it applies on the next query."
+        },
+        {
+          "zh": "微调改一次：准备样本、训练、评测、重新部署。",
+          "en": "Fine-tuning: prepare examples, train, evaluate, redeploy."
+        }
+      ],
+      "visual": {
+        "type": "versus",
+        "left": {
+          "title": {
+            "zh": "RAG 更新一次",
+            "en": "One RAG update"
+          },
+          "items": [
+            {
+              "zh": "改文档，重建索引",
+              "en": "Edit docs, re-index"
+            },
+            {
+              "zh": "下次查询就生效",
+              "en": "Live on the next query"
+            }
+          ]
+        },
+        "right": {
+          "title": {
+            "zh": "微调更新一次",
+            "en": "One fine-tune update"
+          },
+          "items": [
+            {
+              "zh": "准备样本",
+              "en": "Prepare examples"
+            },
+            {
+              "zh": "训练并评测",
+              "en": "Train and evaluate"
+            },
+            {
+              "zh": "重新部署",
+              "en": "Redeploy"
+            }
+          ]
+        },
+        "verdict": {
+          "zh": "常变的知识别靠微调追",
+          "en": "Don't chase changing facts with tuning"
+        }
+      }
+    },
+    {
+      "id": "combine",
+      "seconds": 8,
+      "theme": "night",
+      "accent": "mint",
+      "intent": "They combine: fine-tuned model fixes the format, RAG supplies today's facts, together they produce the answer.",
+      "headline": {
+        "zh": "两者可以组合",
+        "en": "They can combine"
+      },
+      "cues": [
+        {
+          "zh": "可以组合：微调管格式，RAG 供应今天的事实。",
+          "en": "They can combine: tuning fixes format, RAG brings today's facts."
+        },
+        {
+          "zh": "组合后是不是更好？要实测。",
+          "en": "Better together? Measure it."
+        }
+      ],
+      "visual": {
+        "type": "pipeline",
+        "nodes": [
+          {
+            "label": {
+              "zh": "RAG：今天的价格表",
+              "en": "RAG: today's price list"
+            }
+          },
+          {
+            "label": {
+              "zh": "微调后的模型：固定格式",
+              "en": "Fine-tuned model: fixed format"
+            }
+          },
+          {
+            "label": {
+              "zh": "回答",
+              "en": "Answer"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "takeaway",
+      "seconds": 6,
+      "theme": "canvas",
+      "accent": "mint",
+      "intent": "Decision rule.",
+      "headline": {
+        "zh": "判断规则",
+        "en": "The decision rule"
+      },
+      "cues": [
+        {
+          "zh": "改知识用 RAG，改行为用微调，组合要实测。",
+          "en": "Knowledge via RAG, behaviour via tuning; combine, then measure."
+        }
+      ],
+      "visual": {
+        "type": "checklist",
+        "items": [
+          {
+            "zh": "知识变 → RAG；行为 → 微调",
+            "en": "Knowledge: RAG. Behaviour: tuning"
+          },
+          {
+            "zh": "组合要重新评测",
+            "en": "Re-evaluate any combination"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "seconds": 4,
+      "theme": "night",
+      "accent": "coral",
+      "intent": "free sign-up end card (shared copy)",
+      "headline": {
+        "zh": "RAG 怎么搭，接着学",
+        "en": "Next: how a RAG system is built"
+      },
+      "cues": [],
+      "visual": {
+        "type": "endcard"
+      }
+    }
+  ]
+}

@@ -1,0 +1,265 @@
+{
+  "id": "P07",
+  "slug": "2026-12-18-rag-system-design",
+  "series": "ai-engineer-45s",
+  "title": {
+    "zh": "怎么从零设计一个 RAG？",
+    "en": "How would you design a RAG system?"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "seconds": 4,
+      "theme": "canvas",
+      "accent": "coral",
+      "intent": "Interview question: design a RAG system from scratch. Answer in two pipelines plus two scoring points.",
+      "headline": {
+        "zh": "设计一个 RAG",
+        "en": "Design a RAG system"
+      },
+      "cues": [
+        {
+          "zh": "设计 RAG？答两条流水线。",
+          "en": "Design RAG? Answer with two pipelines."
+        }
+      ],
+      "visual": {
+        "type": "statement",
+        "chip": {
+          "zh": "面试题",
+          "en": "Interview"
+        },
+        "strike": {
+          "zh": "背一串组件名",
+          "en": "Recite component names"
+        },
+        "big": {
+          "zh": "两条流水线，两个得分点",
+          "en": "Two pipelines, two scoring points"
+        }
+      }
+    },
+    {
+      "id": "ingest",
+      "seconds": 11,
+      "theme": "night",
+      "accent": "sky",
+      "intent": "Offline pipeline: documents → parse → chunk → embed → vector index.",
+      "headline": {
+        "zh": "离线：把文档建成索引",
+        "en": "Offline: build the index"
+      },
+      "cues": [
+        {
+          "zh": "离线这条线：文档先解析，再切成 chunk。",
+          "en": "Offline: parse the documents, then cut them into chunks."
+        },
+        {
+          "zh": "每块做 embedding，写进向量索引。",
+          "en": "Embed each chunk and write it to the vector index."
+        }
+      ],
+      "visual": {
+        "type": "pipeline",
+        "nodes": [
+          {
+            "label": {
+              "zh": "文档",
+              "en": "Documents"
+            }
+          },
+          {
+            "label": {
+              "zh": "解析",
+              "en": "Parse"
+            }
+          },
+          {
+            "label": {
+              "zh": "切块 Chunk",
+              "en": "Chunk"
+            }
+          },
+          {
+            "label": {
+              "zh": "Embedding",
+              "en": "Embed"
+            }
+          },
+          {
+            "label": {
+              "zh": "向量索引",
+              "en": "Vector index"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "query",
+      "seconds": 12,
+      "theme": "night",
+      "accent": "coral",
+      "intent": "Online pipeline: question → retrieve top-k → rerank → answer grounded in retrieved text with citations.",
+      "headline": {
+        "zh": "在线：召回、重排、回答",
+        "en": "Online: retrieve, rerank, answer"
+      },
+      "cues": [
+        {
+          "zh": "在线：先召回 top-k，再 rerank。",
+          "en": "Online: retrieve the top-k, then rerank them."
+        },
+        {
+          "zh": "最后基于检索到的原文回答，并附上引用。",
+          "en": "Then answer from the retrieved text, with citations."
+        }
+      ],
+      "visual": {
+        "type": "pipeline",
+        "nodes": [
+          {
+            "label": {
+              "zh": "用户问题",
+              "en": "Question"
+            }
+          },
+          {
+            "label": {
+              "zh": "召回 Top-k",
+              "en": "Retrieve top-k"
+            }
+          },
+          {
+            "label": {
+              "zh": "重排 Rerank",
+              "en": "Rerank"
+            }
+          },
+          {
+            "label": {
+              "zh": "基于原文回答 + 引用",
+              "en": "Grounded answer + citations"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "access",
+      "seconds": 9,
+      "theme": "canvas",
+      "accent": "mint",
+      "intent": "Scoring point 1: access control at retrieval time — chunks the user cannot see never reach the model. Scoring point 2: evaluate retrieval and answer separately.",
+      "headline": {
+        "zh": "两个得分点",
+        "en": "Two scoring points"
+      },
+      "cues": [
+        {
+          "zh": "得分点一：检索时按权限过滤，无权的块进不了模型。",
+          "en": "One: filter by permission at retrieval; hidden chunks stay out."
+        },
+        {
+          "zh": "得分点二：检索和回答分开评测。",
+          "en": "Two: evaluate retrieval and the answer separately."
+        }
+      ],
+      "visual": {
+        "type": "gate",
+        "gateLabel": {
+          "zh": "按用户权限过滤",
+          "en": "Filter by user permission"
+        },
+        "items": [
+          {
+            "label": {
+              "zh": "员工手册 · 全员可见",
+              "en": "Staff handbook · everyone"
+            },
+            "pass": true,
+            "reason": {
+              "zh": "可见",
+              "en": "Allowed"
+            }
+          },
+          {
+            "label": {
+              "zh": "薪酬表 · 仅 HR",
+              "en": "Pay table · HR only"
+            },
+            "pass": false,
+            "reason": {
+              "zh": "无权限",
+              "en": "No access"
+            }
+          },
+          {
+            "label": {
+              "zh": "产品 FAQ · 全员可见",
+              "en": "Product FAQ · everyone"
+            },
+            "pass": true,
+            "reason": {
+              "zh": "可见",
+              "en": "Allowed"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "takeaway",
+      "seconds": 6,
+      "theme": "canvas",
+      "accent": "mint",
+      "intent": "Answer skeleton for the interview in order.",
+      "headline": {
+        "zh": "面试答题顺序",
+        "en": "Your interview answer order"
+      },
+      "cues": [
+        {
+          "zh": "面试按这个顺序答：离线、在线、权限、评测。",
+          "en": "Answer in this order: offline, online, access, evaluation."
+        }
+      ],
+      "visual": {
+        "type": "checklist",
+        "items": [
+          {
+            "zh": "离线：解析、切块、建索引",
+            "en": "Offline: parse, chunk, index"
+          },
+          {
+            "zh": "在线：召回、重排、带引用回答",
+            "en": "Online: retrieve, rerank, cite"
+          },
+          {
+            "zh": "检索时按权限过滤",
+            "en": "Filter by permission at retrieval"
+          },
+          {
+            "zh": "检索和回答分开评测",
+            "en": "Evaluate retrieval and answer apart"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "seconds": 4,
+      "theme": "night",
+      "accent": "coral",
+      "intent": "free sign-up end card (shared copy)",
+      "headline": {
+        "zh": "评测怎么做，接着学",
+        "en": "Next: how to evaluate each stage"
+      },
+      "cues": [],
+      "visual": {
+        "type": "endcard"
+      }
+    }
+  ]
+}

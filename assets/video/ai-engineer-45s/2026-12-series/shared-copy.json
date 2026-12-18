@@ -1,0 +1,24 @@
+{
+  "endcard": {
+    "headline": {
+      "zh": "免费注册匠人学院，继续学",
+      "en": "Sign up free and keep learning at JR Academy"
+    },
+    "body": {
+      "zh": "账号存学习进度和云端笔记，AI Engineer 学习中心接着学",
+      "en": "Saves your progress, keeps notes in the cloud; the AI Engineer hub continues here."
+    },
+    "button": {
+      "zh": "免费注册",
+      "en": "Sign up free"
+    },
+    "pointer": {
+      "zh": "链接在主页和简介",
+      "en": "Link in profile and description"
+    }
+  },
+  "seriesTag": {
+    "zh": "AI Engineer 45 秒",
+    "en": "AI Engineer in 45s"
+  }
+}

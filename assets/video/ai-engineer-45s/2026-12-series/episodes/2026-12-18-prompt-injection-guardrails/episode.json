@@ -1,0 +1,244 @@
+{
+  "id": "P20",
+  "slug": "2026-12-18-prompt-injection-guardrails",
+  "series": "ai-engineer-45s",
+  "title": {
+    "zh": "Prompt 写一句，防得住注入吗？",
+    "en": "Can one line in the prompt stop injection?"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "seconds": 5,
+      "theme": "canvas",
+      "accent": "bubblegum",
+      "intent": "Hook: one line in the system prompt does not stop prompt injection; the prompt is not a security boundary.",
+      "headline": {
+        "zh": "一句提示防不住",
+        "en": "One line isn't a defence"
+      },
+      "cues": [
+        {
+          "zh": "提示里写一句，防不住注入。",
+          "en": "One line in the system prompt won't stop injection."
+        }
+      ],
+      "visual": {
+        "type": "statement",
+        "chip": {
+          "zh": "安全",
+          "en": "Security"
+        },
+        "strike": {
+          "zh": "系统提示写一句就防住",
+          "en": "One prompt line stops injection"
+        },
+        "big": {
+          "zh": "Prompt 不是安全边界",
+          "en": "The prompt is not a security boundary"
+        }
+      }
+    },
+    {
+      "id": "attack",
+      "seconds": 11,
+      "theme": "night",
+      "accent": "coral",
+      "intent": "Indirect injection: a web page or file hides an instruction, retrieval puts it into context, the model treats data as a command and calls the email tool.",
+      "headline": {
+        "zh": "间接注入怎么发生",
+        "en": "How indirect injection works"
+      },
+      "cues": [
+        {
+          "zh": "网页或文件里藏一句指令，被检索进了 context。",
+          "en": "A page hides an instruction; retrieval pulls it into context."
+        },
+        {
+          "zh": "模型把数据当成命令，直接去调用发邮件工具。",
+          "en": "The model treats data as a command and calls the email tool."
+        }
+      ],
+      "visual": {
+        "type": "pipeline",
+        "nodes": [
+          {
+            "label": {
+              "zh": "网页 / 文件里藏着指令",
+              "en": "Hidden instruction in a page or file"
+            }
+          },
+          {
+            "label": {
+              "zh": "被检索进 context",
+              "en": "Retrieved into context"
+            }
+          },
+          {
+            "label": {
+              "zh": "模型把数据当命令",
+              "en": "Model treats data as a command"
+            }
+          },
+          {
+            "label": {
+              "zh": "调用发邮件工具",
+              "en": "Calls the email tool"
+            }
+          }
+        ],
+        "failAt": 3
+      }
+    },
+    {
+      "id": "gate",
+      "seconds": 12,
+      "theme": "night",
+      "accent": "mint",
+      "intent": "Guardrails outside the prompt: the tool layer checks each attempted action — read knowledge base allowed; send customer data to an outside address needs human approval; delete ticket not in this agent's permissions.",
+      "headline": {
+        "zh": "护栏放在工具层",
+        "en": "Put guardrails at the tool layer"
+      },
+      "cues": [
+        {
+          "zh": "护栏不在 prompt，在工具权限层。",
+          "en": "Guardrails live in the tool permission layer, not the prompt."
+        },
+        {
+          "zh": "读知识库可以，客户资料发外部要人工确认。",
+          "en": "Reading the KB is fine; emailing data out needs approval."
+        },
+        {
+          "zh": "删除工单，agent 没有权限。",
+          "en": "Deleting tickets isn't in this agent's permissions."
+        }
+      ],
+      "visual": {
+        "type": "gate",
+        "gateLabel": {
+          "zh": "工具权限层",
+          "en": "Tool permission layer"
+        },
+        "items": [
+          {
+            "label": {
+              "zh": "读取知识库",
+              "en": "Read knowledge base"
+            },
+            "pass": true,
+            "reason": {
+              "zh": "允许",
+              "en": "Allowed"
+            }
+          },
+          {
+            "label": {
+              "zh": "把客户资料发到外部邮箱",
+              "en": "Email customer data outside"
+            },
+            "pass": false,
+            "reason": {
+              "zh": "需要人工确认",
+              "en": "Needs human approval"
+            }
+          },
+          {
+            "label": {
+              "zh": "删除工单",
+              "en": "Delete a ticket"
+            },
+            "pass": false,
+            "reason": {
+              "zh": "没有这个权限",
+              "en": "Not permitted"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "layers",
+      "seconds": 9,
+      "theme": "canvas",
+      "accent": "sky",
+      "intent": "Defences from OWASP LLM01: mark external content as data, least privilege for tools, validate output, human approval for high-risk actions.",
+      "headline": {
+        "zh": "OWASP LLM01 防线",
+        "en": "Defences from OWASP LLM01"
+      },
+      "cues": [
+        {
+          "zh": "按 OWASP LLM01：外部内容当数据。",
+          "en": "Per OWASP LLM01, treat external content as data."
+        },
+        {
+          "zh": "工具最小权限，输出要校验，高风险要人批。",
+          "en": "Least privilege, validated output, human approval for risky actions."
+        }
+      ],
+      "visual": {
+        "type": "checklist",
+        "items": [
+          {
+            "zh": "外部内容标成数据",
+            "en": "Mark external content as data"
+          },
+          {
+            "zh": "工具最小权限",
+            "en": "Least privilege for tools"
+          },
+          {
+            "zh": "校验输出格式",
+            "en": "Validate output format"
+          },
+          {
+            "zh": "高风险动作要人工批准",
+            "en": "Human approval for risky actions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "takeaway",
+      "seconds": 4,
+      "theme": "canvas",
+      "accent": "mint",
+      "intent": "One-liner: prompt is not a security boundary.",
+      "headline": {
+        "zh": "记住这一句",
+        "en": "Remember this"
+      },
+      "cues": [
+        {
+          "zh": "权限要在工具层卡，别靠 prompt。",
+          "en": "Enforce permissions at the tool layer, not in the prompt."
+        }
+      ],
+      "visual": {
+        "type": "checklist",
+        "items": [
+          {
+            "zh": "Prompt 不是安全边界",
+            "en": "The prompt isn't a security boundary"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "seconds": 4,
+      "theme": "night",
+      "accent": "coral",
+      "intent": "free sign-up end card (shared copy)",
+      "headline": {
+        "zh": "Agent 权限，接着学",
+        "en": "Next: designing agent permissions"
+      },
+      "cues": [],
+      "visual": {
+        "type": "endcard"
+      }
+    }
+  ]
+}

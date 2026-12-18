@@ -1,0 +1,278 @@
+{
+  "id": "P16",
+  "slug": "2026-12-18-structured-output-validation",
+  "series": "ai-engineer-45s",
+  "title": {
+    "zh": "让模型输出 JSON，就能直接执行吗？",
+    "en": "Can you run a tool call straight from model JSON?"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "seconds": 5,
+      "theme": "canvas",
+      "accent": "coral",
+      "intent": "Hook: asking for JSON in the prompt still yields broken JSON; before a tool call runs, the app must validate.",
+      "headline": {
+        "zh": "要了 JSON，不等于拿到",
+        "en": "Asking isn't getting"
+      },
+      "cues": [
+        {
+          "zh": "提示里要 JSON，照样拿到坏 JSON。",
+          "en": "Asking for JSON in the prompt can still return broken JSON."
+        }
+      ],
+      "visual": {
+        "type": "statement",
+        "chip": {
+          "zh": "常见误区",
+          "en": "Myth"
+        },
+        "strike": {
+          "zh": "prompt 要 JSON 就够",
+          "en": "Asking for JSON is enough"
+        },
+        "big": {
+          "zh": "执行前必须校验",
+          "en": "Validate before you execute"
+        }
+      }
+    },
+    {
+      "id": "schema",
+      "seconds": 12,
+      "theme": "night",
+      "accent": "coral",
+      "intent": "Model outputs hit a JSON Schema validator: one is cut off, one has a wrong type, one is missing a required field; only the valid one passes.",
+      "headline": {
+        "zh": "过一遍 Schema",
+        "en": "Run it through the schema"
+      },
+      "cues": [
+        {
+          "zh": "四个输出，先过 JSON Schema 校验。",
+          "en": "Four outputs hit the JSON Schema check."
+        },
+        {
+          "zh": "一个被截断，一个类型错，一个缺必填。",
+          "en": "One is cut off, one mistyped, one lacks a required field."
+        },
+        {
+          "zh": "只有完整、类型对、字段齐的能过。",
+          "en": "Only the complete, correctly typed one passes."
+        }
+      ],
+      "visual": {
+        "type": "gate",
+        "gateLabel": {
+          "zh": "JSON Schema 校验",
+          "en": "JSON Schema check"
+        },
+        "items": [
+          {
+            "label": {
+              "zh": "{\"order_id\": \"A1029\", \"amou",
+              "en": "{\"order_id\": \"A1029\", \"amou"
+            },
+            "pass": false,
+            "reason": {
+              "zh": "输出被截断",
+              "en": "Output cut off"
+            }
+          },
+          {
+            "label": {
+              "zh": "{\"order_id\": 1029, \"amount\": 120}",
+              "en": "{\"order_id\": 1029, \"amount\": 120}"
+            },
+            "pass": false,
+            "reason": {
+              "zh": "order_id 应为字符串",
+              "en": "order_id must be a string"
+            }
+          },
+          {
+            "label": {
+              "zh": "{\"amount\": 120}",
+              "en": "{\"amount\": 120}"
+            },
+            "pass": false,
+            "reason": {
+              "zh": "缺少必填 order_id",
+              "en": "Missing order_id"
+            }
+          },
+          {
+            "label": {
+              "zh": "{\"order_id\": \"A1029\", \"amount\": 120}",
+              "en": "{\"order_id\": \"A1029\", \"amount\": 120}"
+            },
+            "pass": true,
+            "reason": {
+              "zh": "通过",
+              "en": "Valid"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "modes",
+      "seconds": 9,
+      "theme": "canvas",
+      "accent": "sky",
+      "intent": "JSON mode = parseable JSON, schema not guaranteed. Structured Outputs = follows the supplied schema. Both can still be cut off or refused.",
+      "headline": {
+        "zh": "两种模式的区别",
+        "en": "JSON mode vs Structured Outputs"
+      },
+      "cues": [
+        {
+          "zh": "JSON mode 只保证能解析。",
+          "en": "JSON mode gives parseable JSON, but not schema adherence."
+        },
+        {
+          "zh": "结构化输出按 schema 约束，仍可能拒答。",
+          "en": "Structured Outputs follows the schema, yet can still be refused."
+        }
+      ],
+      "visual": {
+        "type": "versus",
+        "left": {
+          "title": {
+            "zh": "JSON mode",
+            "en": "JSON mode"
+          },
+          "items": [
+            {
+              "zh": "保证是合法 JSON",
+              "en": "Valid, parseable JSON"
+            },
+            {
+              "zh": "不保证字段对",
+              "en": "Schema not guaranteed"
+            }
+          ]
+        },
+        "right": {
+          "title": {
+            "zh": "Structured Outputs",
+            "en": "Structured Outputs"
+          },
+          "items": [
+            {
+              "zh": "按 schema 输出",
+              "en": "Output follows the schema"
+            },
+            {
+              "zh": "拒答或截断仍要处理",
+              "en": "Refusals still need handling"
+            }
+          ]
+        },
+        "verdict": {
+          "zh": "输出仍可能被截断或拒答",
+          "en": "Both can still be cut off or refused"
+        }
+      }
+    },
+    {
+      "id": "business",
+      "seconds": 10,
+      "theme": "night",
+      "accent": "mint",
+      "intent": "Schema-valid is not business-valid: a refund larger than the order total is valid JSON but must be blocked before the refund tool runs.",
+      "headline": {
+        "zh": "合法不等于合理",
+        "en": "Valid isn't the same as sensible"
+      },
+      "cues": [
+        {
+          "zh": "退款 5000，订单才 120，JSON 合法。",
+          "en": "A 5000 refund on a 120 order is perfectly valid JSON."
+        },
+        {
+          "zh": "但在调用退款工具前，必须先拦下。",
+          "en": "Schema-valid isn't business-valid: block it first."
+        }
+      ],
+      "visual": {
+        "type": "gate",
+        "gateLabel": {
+          "zh": "业务规则校验",
+          "en": "Business rule check"
+        },
+        "items": [
+          {
+            "label": {
+              "zh": "退款 5000 · 订单总额 120",
+              "en": "Refund 5000 · order total 120"
+            },
+            "pass": false,
+            "reason": {
+              "zh": "超过订单金额",
+              "en": "Exceeds order total"
+            }
+          },
+          {
+            "label": {
+              "zh": "退款 120 · 订单总额 120",
+              "en": "Refund 120 · order total 120"
+            },
+            "pass": true,
+            "reason": {
+              "zh": "执行退款工具",
+              "en": "Run refund tool"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "takeaway",
+      "seconds": 5,
+      "theme": "canvas",
+      "accent": "mint",
+      "intent": "Two checks before execution.",
+      "headline": {
+        "zh": "执行前两道关",
+        "en": "Two gates before execution"
+      },
+      "cues": [
+        {
+          "zh": "执行前两道关：schema 校验，业务规则校验。",
+          "en": "Two gates before execution: schema, then business rules."
+        }
+      ],
+      "visual": {
+        "type": "checklist",
+        "items": [
+          {
+            "zh": "先过 schema 校验",
+            "en": "Check against the schema"
+          },
+          {
+            "zh": "再过业务规则校验",
+            "en": "Then check business rules"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "seconds": 4,
+      "theme": "night",
+      "accent": "coral",
+      "intent": "free sign-up end card (shared copy)",
+      "headline": {
+        "zh": "工具调用，接着学",
+        "en": "Next: tool calling in depth"
+      },
+      "cues": [],
+      "visual": {
+        "type": "endcard"
+      }
+    }
+  ]
+}

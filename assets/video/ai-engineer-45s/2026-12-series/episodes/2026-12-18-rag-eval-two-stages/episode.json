@@ -1,0 +1,269 @@
+{
+  "id": "P19",
+  "slug": "2026-12-18-rag-eval-two-stages",
+  "series": "ai-engineer-45s",
+  "title": {
+    "zh": "RAG 答错了，先查哪一半？",
+    "en": "A RAG answer is wrong: which half broke?"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "seconds": 5,
+      "theme": "canvas",
+      "accent": "sky",
+      "intent": "Hook: a RAG answer is wrong — which half broke? Evaluate retrieval and generation separately.",
+      "headline": {
+        "zh": "答错了，哪一半坏了",
+        "en": "Which half broke?"
+      },
+      "cues": [
+        {
+          "zh": "RAG 答错了，是检索错，还是生成错？",
+          "en": "A RAG answer is wrong: retrieval or generation?"
+        }
+      ],
+      "visual": {
+        "type": "statement",
+        "chip": {
+          "zh": "排查",
+          "en": "Debugging"
+        },
+        "strike": {
+          "zh": "答错了就改 prompt",
+          "en": "Wrong answer? Rewrite the prompt"
+        },
+        "big": {
+          "zh": "检索和生成分开评测",
+          "en": "Evaluate retrieval and generation apart"
+        }
+      }
+    },
+    {
+      "id": "trace",
+      "seconds": 11,
+      "theme": "night",
+      "accent": "coral",
+      "intent": "Trace a wrong answer back along the chain: question → retrieve → generate → wrong answer.",
+      "headline": {
+        "zh": "顺着链路往回查",
+        "en": "Trace it back along the chain"
+      },
+      "cues": [
+        {
+          "zh": "问题先检索，再生成，才出了这个错误答案。",
+          "en": "Question to retrieval to generation to a wrong answer."
+        },
+        {
+          "zh": "错可能在检索，也可能在生成，得分开看。",
+          "en": "The fault is in retrieval or generation; check each apart."
+        }
+      ],
+      "visual": {
+        "type": "pipeline",
+        "nodes": [
+          {
+            "label": {
+              "zh": "问题",
+              "en": "Question"
+            }
+          },
+          {
+            "label": {
+              "zh": "检索",
+              "en": "Retrieve"
+            }
+          },
+          {
+            "label": {
+              "zh": "生成",
+              "en": "Generate"
+            }
+          },
+          {
+            "label": {
+              "zh": "错误答案",
+              "en": "Wrong answer"
+            }
+          }
+        ],
+        "failAt": 3
+      }
+    },
+    {
+      "id": "probes",
+      "seconds": 12,
+      "theme": "night",
+      "accent": "sky",
+      "intent": "Put a probe after each stage: retrieval → recall@k / precision@k against labelled relevant chunks; generation → is the answer grounded in retrieved text, is it correct.",
+      "headline": {
+        "zh": "每一段后面放探针",
+        "en": "Put a probe after each stage"
+      },
+      "cues": [
+        {
+          "zh": "检索后量 recall@k、precision@k。",
+          "en": "After retrieval, measure recall@k and precision@k."
+        },
+        {
+          "zh": "对照事先标好的相关 chunk。",
+          "en": "Compare against chunks you labelled as relevant."
+        },
+        {
+          "zh": "生成后看答案有无依据、对不对。",
+          "en": "After generation, check it's grounded in the text and correct."
+        }
+      ],
+      "visual": {
+        "type": "pipeline",
+        "nodes": [
+          {
+            "label": {
+              "zh": "问题",
+              "en": "Question"
+            }
+          },
+          {
+            "label": {
+              "zh": "检索",
+              "en": "Retrieve"
+            }
+          },
+          {
+            "label": {
+              "zh": "生成",
+              "en": "Generate"
+            }
+          },
+          {
+            "label": {
+              "zh": "答案",
+              "en": "Answer"
+            }
+          }
+        ],
+        "probes": [
+          {
+            "after": 1,
+            "label": {
+              "zh": "Recall@k · Precision@k",
+              "en": "Recall@k · Precision@k"
+            }
+          },
+          {
+            "after": 2,
+            "label": {
+              "zh": "有据可查 · 答案正确",
+              "en": "Grounded · Correct"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "fix",
+      "seconds": 9,
+      "theme": "canvas",
+      "accent": "sunshine",
+      "intent": "Two failure types, two fix lists: wrong documents → chunking, embedding, hybrid search, rerank. Right documents, wrong answer → prompt, grounding, refusal when evidence is missing.",
+      "headline": {
+        "zh": "两类错，两套修法",
+        "en": "Two failures, two fixes"
+      },
+      "cues": [
+        {
+          "zh": "文档没找对：改切块和 rerank。",
+          "en": "Wrong documents: fix chunking, embedding, rerank."
+        },
+        {
+          "zh": "找对却答错：改 prompt 和拒答。",
+          "en": "Right documents, wrong answer: fix the prompt and grounding."
+        }
+      ],
+      "visual": {
+        "type": "versus",
+        "left": {
+          "title": {
+            "zh": "文档没找对",
+            "en": "Wrong documents"
+          },
+          "items": [
+            {
+              "zh": "调 chunking",
+              "en": "Tune chunking"
+            },
+            {
+              "zh": "混合检索、rerank",
+              "en": "Hybrid search, rerank"
+            }
+          ]
+        },
+        "right": {
+          "title": {
+            "zh": "找对了却答错",
+            "en": "Right documents, wrong answer"
+          },
+          "items": [
+            {
+              "zh": "要求基于原文回答",
+              "en": "Answer from the text only"
+            },
+            {
+              "zh": "没证据就拒答",
+              "en": "Refuse without evidence"
+            }
+          ]
+        },
+        "verdict": {
+          "zh": "先定位，再对症下药",
+          "en": "Locate first, then fix"
+        }
+      }
+    },
+    {
+      "id": "takeaway",
+      "seconds": 4,
+      "theme": "canvas",
+      "accent": "mint",
+      "intent": "One-liner.",
+      "headline": {
+        "zh": "记住这一条",
+        "en": "Remember this"
+      },
+      "cues": [
+        {
+          "zh": "先定位是哪一半，再动手改。",
+          "en": "Find which half broke before you fix anything."
+        }
+      ],
+      "visual": {
+        "type": "checklist",
+        "items": [
+          {
+            "zh": "检索和生成分开测",
+            "en": "Test retrieval and generation apart"
+          },
+          {
+            "zh": "先定位再改",
+            "en": "Locate the fault, then fix"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "seconds": 4,
+      "theme": "night",
+      "accent": "coral",
+      "intent": "free sign-up end card (shared copy)",
+      "headline": {
+        "zh": "评测怎么搭，接着学",
+        "en": "Next: building the eval set"
+      },
+      "cues": [],
+      "visual": {
+        "type": "endcard"
+      }
+    }
+  ]
+}

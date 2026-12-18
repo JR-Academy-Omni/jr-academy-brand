@@ -1,0 +1,289 @@
+{
+  "id": "P06",
+  "slug": "2026-12-18-context-window-not-knowledge-base",
+  "series": "ai-engineer-45s",
+  "title": {
+    "zh": "大 context 等于知识库吗？",
+    "en": "Is a big context window a knowledge base?"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "seconds": 5,
+      "theme": "canvas",
+      "accent": "coral",
+      "intent": "Hook: a bigger context window is not a knowledge base.",
+      "headline": {
+        "zh": "窗口不是知识库",
+        "en": "A window isn't a knowledge base"
+      },
+      "cues": [
+        {
+          "zh": "窗口再大，也只是这一次请求的工作台。",
+          "en": "However big, the window is just this request's workbench."
+        }
+      ],
+      "visual": {
+        "type": "statement",
+        "chip": {
+          "zh": "常见误区",
+          "en": "Myth"
+        },
+        "strike": {
+          "zh": "窗口够大就不用知识库",
+          "en": "A big window replaces a knowledge base"
+        },
+        "big": {
+          "zh": "窗口是工作台，不是仓库",
+          "en": "A workbench, not a warehouse"
+        }
+      }
+    },
+    {
+      "id": "fill",
+      "seconds": 13,
+      "theme": "night",
+      "accent": "coral",
+      "intent": "Each request packs system prompt, chat history, retrieved passages, the question, and room for the answer into a fixed window. When it is full, the oldest history gets cut.",
+      "headline": {
+        "zh": "每次请求都在装窗口",
+        "en": "Every request fills the window"
+      },
+      "cues": [
+        {
+          "zh": "每次请求都把系统提示、历史、检索片段和问题塞进窗口。",
+          "en": "Every request packs prompt, history, passages and question in."
+        },
+        {
+          "zh": "还得给回答留位置，因为输出也算在窗口里。",
+          "en": "You must leave room for the answer too, since output counts."
+        },
+        {
+          "zh": "窗口满了，最早的历史就被挤出去。",
+          "en": "When it's full, the oldest history gets cut."
+        }
+      ],
+      "visual": {
+        "type": "window",
+        "capacity": 100,
+        "blocks": [
+          {
+            "label": {
+              "zh": "系统提示",
+              "en": "System prompt"
+            },
+            "size": 12,
+            "kind": "system"
+          },
+          {
+            "label": {
+              "zh": "聊天历史 · 第 1–20 轮",
+              "en": "History · turns 1–20"
+            },
+            "size": 26,
+            "kind": "history"
+          },
+          {
+            "label": {
+              "zh": "聊天历史 · 第 21–40 轮",
+              "en": "History · turns 21–40"
+            },
+            "size": 22,
+            "kind": "history"
+          },
+          {
+            "label": {
+              "zh": "检索片段",
+              "en": "Retrieved passages"
+            },
+            "size": 24,
+            "kind": "retrieved"
+          },
+          {
+            "label": {
+              "zh": "当前问题",
+              "en": "Question"
+            },
+            "size": 6,
+            "kind": "question"
+          },
+          {
+            "label": {
+              "zh": "留给回答",
+              "en": "Room for the answer"
+            },
+            "size": 16,
+            "kind": "answer"
+          }
+        ],
+        "overflowLabel": {
+          "zh": "最早的历史被挤出",
+          "en": "Oldest history is cut"
+        }
+      }
+    },
+    {
+      "id": "versus",
+      "seconds": 11,
+      "theme": "canvas",
+      "accent": "sky",
+      "intent": "Context window = workbench rebuilt every request, limited, includes output. Knowledge base = outside storage, updated anytime, fetched on demand.",
+      "headline": {
+        "zh": "工作台和仓库",
+        "en": "Workbench vs storage"
+      },
+      "cues": [
+        {
+          "zh": "窗口是每次重装的工作台，容量有限。",
+          "en": "The window is a workbench rebuilt every request, with limited space."
+        },
+        {
+          "zh": "知识库在窗口外，随时更新，按需检索。",
+          "en": "A knowledge base sits outside, updates any time, is fetched on demand."
+        }
+      ],
+      "visual": {
+        "type": "versus",
+        "left": {
+          "title": {
+            "zh": "Context window",
+            "en": "Context window"
+          },
+          "items": [
+            {
+              "zh": "每次请求重新装",
+              "en": "Rebuilt every request"
+            },
+            {
+              "zh": "容量有限",
+              "en": "Limited capacity"
+            },
+            {
+              "zh": "输出也占位置",
+              "en": "Output takes space"
+            }
+          ]
+        },
+        "right": {
+          "title": {
+            "zh": "知识库",
+            "en": "Knowledge base"
+          },
+          "items": [
+            {
+              "zh": "放在窗口外面",
+              "en": "Stored outside"
+            },
+            {
+              "zh": "随时可更新",
+              "en": "Update any time"
+            },
+            {
+              "zh": "按需取回",
+              "en": "Fetched on demand"
+            }
+          ]
+        },
+        "verdict": {
+          "zh": "窗口管当下，知识库管长期",
+          "en": "Window for now, knowledge base for later"
+        }
+      }
+    },
+    {
+      "id": "budget",
+      "seconds": 7,
+      "theme": "canvas",
+      "accent": "mint",
+      "intent": "Action: budget tokens first, then decide what to summarise and what to retrieve, and keep room for the answer.",
+      "headline": {
+        "zh": "先算 token 预算",
+        "en": "Budget tokens first"
+      },
+      "cues": [
+        {
+          "zh": "先估 token 预算，旧历史做摘要。",
+          "en": "Budget tokens first and summarise old history."
+        },
+        {
+          "zh": "该检索再检索，给回答留位置。",
+          "en": "Retrieve only what's needed, and keep room for the answer."
+        }
+      ],
+      "visual": {
+        "type": "pipeline",
+        "nodes": [
+          {
+            "label": {
+              "zh": "估算 token",
+              "en": "Count tokens"
+            }
+          },
+          {
+            "label": {
+              "zh": "摘要旧历史",
+              "en": "Summarise history"
+            }
+          },
+          {
+            "label": {
+              "zh": "检索要的内容",
+              "en": "Retrieve what's needed"
+            }
+          },
+          {
+            "label": {
+              "zh": "留好回答空间",
+              "en": "Reserve answer room"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "takeaway",
+      "seconds": 5,
+      "theme": "canvas",
+      "accent": "mint",
+      "intent": "One-line takeaway.",
+      "headline": {
+        "zh": "记住这一条",
+        "en": "Remember this"
+      },
+      "cues": [
+        {
+          "zh": "记住：先算预算，再决定摘要还是检索。",
+          "en": "Remember: budget first, then decide what to summarise or retrieve."
+        }
+      ],
+      "visual": {
+        "type": "checklist",
+        "items": [
+          {
+            "zh": "窗口是工作台，不是仓库",
+            "en": "Workbench, not a warehouse"
+          },
+          {
+            "zh": "先算预算，再摘要或检索",
+            "en": "Budget first, then summarise or retrieve"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "seconds": 4,
+      "theme": "night",
+      "accent": "coral",
+      "intent": "free sign-up end card (shared copy)",
+      "headline": {
+        "zh": "知识库怎么搭，接着学",
+        "en": "Next: building the knowledge base"
+      },
+      "cues": [],
+      "visual": {
+        "type": "endcard"
+      }
+    }
+  ]
+}

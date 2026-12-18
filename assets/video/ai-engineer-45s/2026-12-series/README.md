@@ -1,0 +1,73 @@
+# AI Engineer 45s · 2026-12 batch (8 episodes)
+
+Eight 1080×1920, 30fps vertical explainers, 45–46 s each, built in one Remotion
+project with shared JR Craft components. Topic choice and the fact sheet are in
+[OUTLINE.md](OUTLINE.md).
+
+| ID | Episode | Visual mechanism |
+|---|---|---|
+| P04 | `2026-12-18-embedding-semantic-search` | sentences become arrows; the query ranks by angle |
+| P06 | `2026-12-18-context-window-not-knowledge-base` | the window fills per request; the oldest history is pushed out |
+| P07 | `2026-12-18-rag-system-design` | offline and online pipelines; a permission filter at retrieval |
+| P11 | `2026-12-18-chunk-size` | one document cut three ways around a cross-page definition |
+| P13 | `2026-12-18-fine-tuning-vs-rag` | knowledge vs behaviour; cost of one update; combined pipeline |
+| P16 | `2026-12-18-structured-output-validation` | schema check, then business-rule check, before the tool runs |
+| P19 | `2026-12-18-rag-eval-two-stages` | trace a wrong answer; a probe after retrieval and after generation |
+| P20 | `2026-12-18-prompt-injection-guardrails` | indirect injection path; the tool permission layer stops actions |
+
+## Single source of truth
+
+- `episodes/<slug>/episode.json`: all on-screen text and subtitles (zh + en),
+  scene timing and visual data. The video, the SRT files and transcripts are
+  derived from it.
+- `episodes/<slug>/SOURCE.md`: claim, evidence, boundaries, narration.
+- `shared-copy.json`: series tag and the shared free sign-up end card.
+
+Copy was written by a Sonnet sub-agent from the outline; the main session fixed
+the facts, layout and checks.
+
+## Outputs (git-ignored `renders/`)
+
+Per episode in `renders/<slug>/`:
+
+- `<slug>.zh.no-voice.mp4`: Chinese on screen, Chinese subtitles with English
+  under each line.
+- `<slug>.en.no-voice.mp4`: English on screen and English subtitles.
+- `<slug>.zh.srt`, `<slug>.en.srt`, and plain transcripts (future voiceover
+  scripts).
+
+The cuts are silent (`--muted`): no voiceover and no music.
+
+## Voiceover status
+
+The series standard is ElevenLabs `eleven_v3` with the registered `default`
+speaker, and the key is only stored in Super Admin AI Settings. The owner's
+2026-10-09 rule forbids local sessions from reading that key or calling paid
+model or TTS APIs, so no voice was generated. To add voice, the owner names the
+provider, scope and spending cap; the transcripts above are the scripts, and each
+scene's `seconds` already matches a natural reading pace.
+
+## Next step in every video
+
+The end card asks for free sign-up at JR Academy (account saves learning
+progress and cloud notes) and points to the profile or description. No URL,
+domain or QR code appears in the video, so the same cut can go to non-YouTube
+platforms. Suggested link for profiles and descriptions:
+`https://jracademy.ai/user/sign-up?redirectTo=%2Flearn%2Fai-engineer&utm_source={platform}&utm_medium=social&utm_campaign=aie_45s&utm_content={ID}`.
+
+## Run
+
+```bash
+npm install
+npm run validate      # copy limits, reading speed, banned phrases, no URL/domain
+npm run typecheck
+npm run render:all    # all 16 cuts + SRT; or: node scripts/render-all.mjs P04 P06
+npm run studio        # preview
+```
+
+## Not done in this batch
+
+- Voiceover and music (see above), platform covers (series rule: covers come from
+  the image model) and the independent review gate. Because of that, these
+  episodes are not entered in the catalog's production ledger yet.
+- MCP has no catalog entry, so it was not produced.

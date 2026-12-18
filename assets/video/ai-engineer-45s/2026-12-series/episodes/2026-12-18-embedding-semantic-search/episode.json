@@ -1,0 +1,273 @@
+{
+  "id": "P04",
+  "slug": "2026-12-18-embedding-semantic-search",
+  "series": "ai-engineer-45s",
+  "title": {
+    "zh": "Embedding 为什么能搜到意思？",
+    "en": "How embeddings find meaning, not just words"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "seconds": 5,
+      "theme": "canvas",
+      "accent": "sky",
+      "intent": "Hook: users phrase the same need with different words; keyword match misses it. Embedding compares meaning by vector direction.",
+      "headline": {
+        "zh": "换个说法就搜不到",
+        "en": "New wording, no match"
+      },
+      "cues": [
+        {
+          "zh": "用户换个说法，关键词就搜不到了。",
+          "en": "Rephrase the question and keyword search misses it."
+        }
+      ],
+      "visual": {
+        "type": "statement",
+        "chip": {
+          "zh": "面试题",
+          "en": "Interview"
+        },
+        "strike": {
+          "zh": "关键词能搜到同义说法",
+          "en": "Keywords find paraphrases"
+        },
+        "big": {
+          "zh": "按向量方向比意思",
+          "en": "Compare meaning by direction"
+        }
+      }
+    },
+    {
+      "id": "place",
+      "seconds": 12,
+      "theme": "night",
+      "accent": "sky",
+      "intent": "Three pairs of sentences land in vector space; same-meaning pairs point the same way although words differ.",
+      "headline": {
+        "zh": "句子变成向量",
+        "en": "Sentences become vectors"
+      },
+      "cues": [
+        {
+          "zh": "文字变成向量，距离越近越相关。",
+          "en": "An embedding turns text into a vector; closer is more related."
+        },
+        {
+          "zh": "你看，两句退款的话，方向几乎一样。",
+          "en": "The two refund sentences point almost the same way."
+        },
+        {
+          "zh": "字面不同，意思相近的就聚在一起。",
+          "en": "Different words, similar meaning: they cluster."
+        }
+      ],
+      "visual": {
+        "type": "vectorSpace",
+        "mode": "place",
+        "points": [
+          {
+            "label": {
+              "zh": "退款多久到账",
+              "en": "How long do refunds take"
+            },
+            "angle": 20,
+            "r": 0.98,
+            "group": "sky"
+          },
+          {
+            "label": {
+              "zh": "钱什么时候退回来",
+              "en": "When is my money back"
+            },
+            "angle": 48,
+            "r": 0.78,
+            "group": "sky"
+          },
+          {
+            "label": {
+              "zh": "修改收货地址",
+              "en": "Change delivery address"
+            },
+            "angle": 78,
+            "r": 0.96,
+            "group": "mint"
+          },
+          {
+            "label": {
+              "zh": "换个地方送货",
+              "en": "Ship it somewhere else"
+            },
+            "angle": 100,
+            "r": 0.7,
+            "group": "mint"
+          },
+          {
+            "label": {
+              "zh": "API 限流怎么设",
+              "en": "Set an API rate limit"
+            },
+            "angle": 140,
+            "r": 0.95,
+            "group": "sunshine"
+          },
+          {
+            "label": {
+              "zh": "每分钟请求上限",
+              "en": "Requests per minute cap"
+            },
+            "angle": 165,
+            "r": 0.7,
+            "group": "sunshine"
+          }
+        ],
+        "query": {
+          "label": {
+            "zh": "退货后多久能收到钱？",
+            "en": "Refund timing after a return?"
+          },
+          "angle": 32,
+          "r": 0.9
+        },
+        "topK": 2
+      }
+    },
+    {
+      "id": "rank",
+      "seconds": 9,
+      "theme": "night",
+      "accent": "sky",
+      "intent": "A query becomes a vector too; cosine similarity ranks by angle, the two refund sentences come first though they share few words with the query.",
+      "headline": {
+        "zh": "查询也变成向量",
+        "en": "The query is a vector too"
+      },
+      "cues": [
+        {
+          "zh": "查询也转成向量，按余弦相似度（夹角）排序。",
+          "en": "The query becomes a vector too, ranked by cosine similarity (angle)."
+        },
+        {
+          "zh": "两句退款排最前，虽然字面几乎不重合。",
+          "en": "Both refund sentences rank first despite few shared words."
+        }
+      ],
+      "visual": {
+        "type": "vectorSpace",
+        "mode": "rank",
+        "points": "same-as-place",
+        "topK": 2
+      }
+    },
+    {
+      "id": "versus",
+      "seconds": 10,
+      "theme": "canvas",
+      "accent": "sunshine",
+      "intent": "Trade-off: keyword search is exact for product codes and names; embedding catches paraphrase but can rank exact codes poorly. Embedding gives a position, not an answer.",
+      "headline": {
+        "zh": "两种检索各有所长",
+        "en": "Each search has its strength"
+      },
+      "cues": [
+        {
+          "zh": "关键词对产品编号很准，但听不懂换种说法。",
+          "en": "Keyword search is exact on product codes but misses paraphrases."
+        },
+        {
+          "zh": "Embedding 能抓同义，但精确编号可能排靠后。",
+          "en": "Embeddings catch paraphrase but may rank exact codes low."
+        }
+      ],
+      "visual": {
+        "type": "versus",
+        "left": {
+          "title": {
+            "zh": "关键词检索",
+            "en": "Keyword search"
+          },
+          "items": [
+            {
+              "zh": "产品编号很准",
+              "en": "Exact on product codes"
+            },
+            {
+              "zh": "不懂换种说法",
+              "en": "Misses paraphrases"
+            }
+          ]
+        },
+        "right": {
+          "title": {
+            "zh": "Embedding 检索",
+            "en": "Embedding search"
+          },
+          "items": [
+            {
+              "zh": "能识别同义说法",
+              "en": "Catches paraphrases"
+            },
+            {
+              "zh": "精确编号可能排低",
+              "en": "May rank exact codes low"
+            }
+          ]
+        },
+        "verdict": {
+          "zh": "Embedding 给位置，不给答案",
+          "en": "Embedding gives a position, not an answer"
+        }
+      }
+    },
+    {
+      "id": "takeaway",
+      "seconds": 6,
+      "theme": "canvas",
+      "accent": "mint",
+      "intent": "Interview answer in one line + what to do: check paraphrase recall and exact-code recall separately.",
+      "headline": {
+        "zh": "面试一句话",
+        "en": "The interview one-liner"
+      },
+      "cues": [
+        {
+          "zh": "面试这么答：按意思排序，换说法和精确编号分开测。",
+          "en": "Rank by meaning; test paraphrases and exact codes separately."
+        }
+      ],
+      "visual": {
+        "type": "checklist",
+        "items": [
+          {
+            "zh": "Embedding：按意思排序",
+            "en": "Embedding ranks by meaning"
+          },
+          {
+            "zh": "单独测换说法的召回",
+            "en": "Test paraphrase recall alone"
+          },
+          {
+            "zh": "单独测精确编号召回",
+            "en": "Test exact-code recall alone"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "seconds": 4,
+      "theme": "night",
+      "accent": "coral",
+      "intent": "free sign-up end card (shared copy)",
+      "headline": {
+        "zh": "检索怎么搭，接着学",
+        "en": "Next: building retrieval on top"
+      },
+      "cues": [],
+      "visual": {
+        "type": "endcard"
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+renders/
+node_modules/
+# copied from jr-academy-brand/assets/logo by scripts/prepare-public.mjs
+public/brand/
